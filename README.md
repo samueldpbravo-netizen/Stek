@@ -5,15 +5,15 @@ Open `index.html` in een browser. Alles werkt zonder internet, behalve de knoppe
 ## Wat zit erin
 
 - **Hero**: het logo van Stek tekent zichzelf, lijn per lijn. Daarna verschijnt de gevel van de zaak in het blad. Zachte bladschaduwen bewegen over de achtergrond, zoals zon door de planten. Live status: open of gesloten, ook met de feestdaguren.
-- **De kaart met tafelrekenaar** (de reden om te betalen): de volledige kaart met prijzen, per onderdeel. Klanten tikken op + en zien meteen wat ze samen betalen. Omdat Stek één rekening per tafel maakt, verdeelt de site de rekening: ieder het zijne of gelijk verdelen, tot 6 personen. Met "Toon aan de bar" komt alles groot op het scherm.
+- **De kaart zonder prijzen** (keuze van Samuel, 21 december): vijf tabbladen. Ontbijt in vier korte lijstjes, schotels (op hun kaart "platters") met uitleg, lunch, één overzicht van alle dranken, en desserts. De prijzen staan alleen in de zaak. Zo komen klanten binnen zonder eerst op de prijs te letten. De tafelrekenaar is weg, want die werkt alleen met prijzen (hij zit nog in de git-geschiedenis, commit 25037b0).
 - **Uren met feestdagen**: de gewone week en de komende 10 dagen. Dagen met andere uren krijgen een bolletje. De feestdaguren van 19 december tot 3 januari staan er al in.
-- **Goed om te weten**: de vier huisregels (één rekening, max 6, reserveren tot de dag ervoor, 15 minuten).
+- **Handig om te weten**: dezelfde vier huisregels als op hun site, vriendelijker verteld en laag op de pagina.
 - **Reserveren en cadeaubonnen** via hun eigen Zenchef-links. Geen nieuw systeem.
-- Juridische info, privacy, cookies. Geen cookies. De tafelrekenaar bewaart alleen keuzes in de browser van de klant.
+- Juridische info, privacy, cookies. Geen cookies.
 - **Werken bij Stek** (`werken.html`, `css/werken.css`, `js/werken.js`): een studentenjob-pagina. De kandidaat kiest een functie, tikt de dagdelen aan waarop die kan (ma tot za, voormiddag of namiddag) en de vakanties. Een plantlabel ("stekje") vult zich live in. "Verstuur via mail" opent een kant-en-klare mail naar info@stekgent.be. De site bewaart niets. In de demo toont een venster de mail in plaats van hem te openen.
 - Logo opnieuw getekend als vector (`img/logo.svg`, `img/logo-licht.svg`, `img/favicon.svg`). Het origineel op hun site is een kleine afbeelding van 180 pixels.
 
-Alle gegevens staan in **`js/data.js`**: uren, feestdagen, huisregels en de volledige kaart. Een prijs aanpassen is één getal veranderen.
+Alle gegevens staan in **`js/data.js`**: uren, feestdagen, huisregels en de kaart. Een gerecht toevoegen of schrappen is één regel.
 
 ## Waarom dit verkoopt
 
@@ -21,14 +21,15 @@ Alle gegevens staan in **`js/data.js`**: uren, feestdagen, huisregels en de voll
 
 - Hun menukaart heet `Menukaart_27.pdf`. Ze passen de kaart dus vaak aan, en elke keer moet er een nieuwe pdf online. Hier is het één regel in `data.js`, en dat doe ik voor hen binnen het abonnement.
 - Een pdf lees je slecht op een gsm. Deze kaart is gemaakt voor de gsm.
-- "Eén rekening per tafel" zorgt voor rekenwerk aan de bar. De tafelrekenaar lost dat al aan tafel op, voor de klant aan de bar staat.
+- De sterkste punten zijn nu de jobpagina, de feestdaguren die vanzelf kloppen en een kaart die op gsm in één oogopslag leest.
 - Reserveren en cadeaubonnen blijven bij Zenchef, waar ze al voor betalen.
 
 ## Bevestigen bij de zaak (bij het bezoek)
 
 | Wat | Nu op de site | Waarom bevestigen |
 |---|---|---|
-| Kaart en prijzen | Menukaart_27 van stekgent.be | Vraag of er een nieuwere kaart is. |
+| Kaart | Menukaart_27 van stekgent.be, zonder prijzen | Vraag of er een nieuwere kaart is, en of ze akkoord zijn dat de prijzen niet online staan. |
+| Vertaalde namen | gerechten deels in het Nederlands | Hun kaart is deels Engels. Laat ze kiezen. |
 | Uren | ma tot za 09:00 tot 16:00, zo gesloten, plus de feestdaguren | Van hun site. Na 3 januari geldt weer de gewone week. |
 | Huisregels | 4 regels van hun site | Laat ze de korte uitleg nalezen. |
 | Ondernemingsnummer | niet vermeld | Niet gevonden. Wettelijk verplicht op de site: vraag het en zet het in `juridische-info.html`. |
@@ -49,13 +50,13 @@ Alle gegevens staan in **`js/data.js`**: uren, feestdagen, huisregels en de voll
 
 ## Prijsvoorstel
 
-- **€1.200 eenmalig**: site, logo in vector, kaart met tafelrekenaar, uren met feestdagen, lancering.
-- **€35 per maand**: hosting, elke nieuwe kaart en elke prijswijziging, feestdaguren, 1 kleine wijziging per maand.
+- **€1.200 eenmalig**: site, logo in vector, kaart, studentenjob-pagina, uren met feestdagen, lancering.
+- **€35 per maand**: hosting, elke nieuwe kaart, feestdaguren, 1 kleine wijziging per maand.
 - Argument: ze betalen nu al elke maand voor Squarespace en moeten de kaart zelf als pdf opladen. Hier wordt dat voor hen gedaan.
 - Ter vergelijking: een webbureau vraagt voor een site op maat met een interactieve kaart al snel €1.500 tot €3.000.
 
 ## Timing (plan 43)
 
-Niet in de feestweken (tot 3 januari). Bezoek in januari op een dinsdag of woensdag na 14 uur, als de lunch voorbij is. Toon de tafelrekenaar op je gsm: zet een paar gerechten op tafel en verdeel de rekening.
+Niet in de feestweken (tot 3 januari). Bezoek in januari op een dinsdag of woensdag na 14 uur, als de lunch voorbij is. Toon de kaart en de jobpagina op je gsm: vul samen een fiche in.
 
 Lettertypes: Bricolage Grotesque en Instrument Serif, SIL Open Font License (zie `fonts/`).

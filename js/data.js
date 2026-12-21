@@ -1,6 +1,6 @@
 /*
   Alle gegevens van Stek. Pas dit bestand aan, de site volgt vanzelf.
-  Menu en prijzen: overgenomen van de menukaart op stekgent.be (Menukaart_27).
+  Gerechten: overgenomen van de menukaart op stekgent.be (Menukaart_27), hier zonder prijzen.
 */
 window.STEK = {
   name: "Stek",
@@ -40,64 +40,46 @@ window.STEK = {
   specialLabel: "Feestdagen",
 
   rules: [
-    ["Eén rekening per tafel", "Je betaalt samen aan de bar. Verdelen doe je met de tafelrekenaar op deze site."],
-    ["Max 6 per tafel", "Een tafel is voor maximaal 6 personen."],
-    ["Reserveren tot de dag ervoor", "Voor vandaag reserveren kan niet, maar binnenwandelen wel. Er zijn altijd plaatsen voor wie zonder reservatie komt."],
-    ["Kwartier te laat?", "Na 15 minuten geven we je tafel aan iemand anders."]
+    ["Zomaar binnenlopen mag", "Voor wie niet reserveert, houden we altijd plaatsen vrij. Reserveren kan tot de dag ervoor."],
+    ["Samen aan tafel", "Onze tafels zijn er voor 1 tot 6 personen."],
+    ["Iets later?", "Geen paniek. We houden je tafel nog een kwartier vrij."],
+    ["Afrekenen aan de bar", "We maken één rekening per tafel. Verdelen doen jullie onderling."]
   ],
 
-  /* Menukaart. price in euro. note = korte uitleg zoals op de kaart. */
+  /* De kaart, zonder prijzen (keuze van 21 december). Elk onderdeel is een tabblad.
+     groups = korte lijstjes, items = gerechten met uitleg. */
   menu: [
-    { id: "koffie", name: "Koffie", items: [
-      ["Espresso", 3.4], ["Americano single", 3.4], ["Americano double", 4.4], ["Doppio", 4.2], ["Cappuccino", 4.2],
-      ["Flat white", 4.8], ["Latte macchiato", 4.6], ["Salted honey latte", 5.0], ["Gingerbread latte", 5.0],
-      ["Pumpkin spiced latte", 5.0], ["Chai latte", 5.4], ["Matcha latte", 5.6], ["Hot milk with honey", 3.0], ["Hot chocolate milk", 5.5]
-    ], extras: "Oat milk +0,50. Vanille, hazelnut of caramel +0,50. Make it iced (altijd double shot) +0,80." },
-    { id: "thee", name: "Thee", items: [
-      ["Sencha ginger & lemon", 4.0], ["Gunpowder Chinese green", 4.0], ["Darjeeling Nagri Farm black", 4.0],
-      ["Zorgeloos", 4.0, "fennel seeds, chamomile, orange, apple, ginger, linden, nettle, cloves"],
-      ["Bloedappelsien", 4.0, "blood orange, hibiscus, rosehip, apple, thistle flower aroma"],
-      ["Forest fruit", 4.0, "hibiscus, rosehip, apple, orange peel, strawberry, raspberry"],
-      ["Fresh mint tea", 5.0], ["Fresh ginger tea", 5.0], ["Refill", 1.5]
+    { id: "ontbijt", name: "Ontbijt", when: "van 09:00 tot 15:00", groups: [
+      ["Zoet", ["Croissant", "Cinnamon bun", "Crispy honey fried croissant", "Carrot cake", "Banana bread"]],
+      ["Bowls en pancakes", ["Granola bowl", "Acaï bowl", "Banana crumble", "Pancakes met blauwe bes", "Pancakes met aardbei"]],
+      ["Eieren", ["Zachtgekookt met soldaatjes", "Spiegeleieren met toast", "Roerei met toast"]],
+      ["Toast", ["Champignons", "Huisgemaakte hummus", "Bacon", "Gerookte zalm"]]
     ] },
-    { id: "fris", name: "Fris", items: [
-      ["Water, glas", 2.3, "still of sparkling"], ["Water, 50 cl", 5.6, "still of sparkling"], ["Roman cola", 3.5], ["Cola zero", 3.5],
-      ["Lipton ice tea", 3.8], ["Almdudler", 5.2], ["Ginger beer", 4.6], ["Appelaere", 4.5], ["Fresh orange juice", 5.0],
-      ["Homemade iced tea", 5.0, "blood orange"], ["Homemade lemonade", 4.5, "lemon ginger of forest fruit"],
-      ["Kombucha Jarr", 5.0, "lemon ginger of peach yuzu"], ["Kult Passion water kefir", 4.5],
-      ["El Tony Mate", 4.6, "cold brew tea met natuurlijke cafeïne"], ["Citrus Drift", 6.2, "homemade yuzu syrup, tonic, espresso shot, lemon"]
+    { id: "platters", name: "Schotels", when: "van 09:00 tot 15:00", intro: "Eén bord met van alles wat, altijd met koffie of thee. Op de kaart in de zaak heten ze platters.", items: [
+      ["The Guilty Pleasure", "Croissant, brood, zachtgekookt ei, brie, serrano en toast met bacon"],
+      ["The Guilty Pleasure Veggie", "Croissant, brood, zachtgekookt ei, brie, kaas, walnoten en toast met champignons"],
+      ["The Daily Dose", "Croissant, brood, kaas, serrano en chocopasta"],
+      ["Lazy Mornings", "Vers sinaasappelsap, croissant, brood, kaas, serrano, gerookte zalm, ei en granola met fruit"],
+      ["Sweet 'n Salty", "Vers sinaasappelsap, croissant, pancakes, granola met fruit en toast met hummus, ei en champignons"]
     ] },
-    { id: "apero", name: "Bier & apero", items: [
-      ["Vedett", 4.6, "5,2%"], ["Saison Dupont", 4.0, "6,5%"], ["Unwanted Tattoo IPA", 6.0, "6,2%"],
-      ["Wijn wit of rosé, glas", 5.5], ["Wijn wit of rosé, fles", 24], ["Cava, glas", 6.8], ["Cava, fles", 32], ["Aperol Spritz", 9.5]
+    { id: "lunch", name: "Lunch", when: "van 11:00 tot 15:00", items: [
+      ["Ciabatta kip", "Gesmolten kaas, paprika, koriander en honing-mosterdsaus"],
+      ["Ciabatta geitenkaas", "Appel, honing en pijnboompitten"],
+      ["Toast kip", "Huisgemaakte guacamole, gebakken paprika, koriander, rode ui en parmezaan"],
+      ["Toast aubergine", "Huisgemaakte hummus, champignons, feta, gebakken paprika, rode ui en balsamico"],
+      ["Toast carpaccio", "Kappertjes, dragonmayonaise, gepekelde ui, gedroogde ui en parmezaan"]
     ] },
-    { id: "ontbijt", name: "Ontbijt", when: "09:00 tot 15:00", items: [
-      ["Croissant", 3.0], ["Cinnamon bun", 5.6], ["Crispy honey fried croissant", 7.6, "brie, pine nuts, thyme. Extra serrano +1"],
-      ["Homemade carrot cake", 6.6], ["Homemade banana bread", 9.0, "Greek yogurt, blueberries, almond flakes"],
-      ["Banana crumble", 13.8, "Greek yogurt, agave syrup, granola, peanut butter, apple"], ["Granola bowl", 13.2, "Greek yogurt, fresh fruits"],
-      ["Acaï bowl", 14.8, "acaï berry sorbet, granola, fresh fruit"],
-      ["Blueberry American pancakes", 14.8, "Greek yogurt, agave syrup, blueberry coulis, almond flakes"],
-      ["Strawberry American pancakes", 14.5, "strawberry coulis, agave syrup, almond flakes"],
-      ["Boiled egg with soldiers", 3.8], ["Sunny side up eggs", 10, "2 eggs, toast, salad, butter"], ["Scrambled eggs", 11.8, "3 eggs, toast, salad, butter"],
-      ["Toast mushrooms", 14.2, "homemade guacamole, sesame seeds"], ["Toast homemade hummus", 16.6, "avocado, fried bell pepper, pine nuts"],
-      ["Toast bacon", 16.0, "homemade guacamole, sunny side up egg"], ["Toast smoked salmon", 19.5, "homemade guacamole, feta, red onions, sunny side up egg"]
-    ], extras: "Spice up your eggs: bacon +3,50, salmon +4,60, feta +2, half avocado +3,20, mushrooms +2. Glutenvrije granola of brood, of soja yoghurt +1." },
-    { id: "platters", name: "Platters", when: "09:00 tot 15:00", items: [
-      ["The Guilty Pleasure", 25, "americano of sencha tea, croissant, two bread slices, soft boiled egg, brie, serrano, toast bacon"],
-      ["The Guilty Pleasure Veggie", 25, "americano of sencha tea, croissant, two bread slices, soft boiled egg, brie, cheese, walnuts, toast mushroom"],
-      ["The Daily Dose", 14.5, "americano of sencha tea, croissant, two bread slices, cheese, serrano, chocolate spread"],
-      ["Lazy Mornings", 30, "fresh orange juice, americano of sencha tea, croissant, two bread slices, chocolate spread, cheese, serrano, smoked salmon, boiled egg, granola with fruit"],
-      ["Sweet 'n Salty", 30, "fresh orange juice, americano of sencha tea, croissant, American pancakes with Greek yogurt and blueberry coulis, granola with fruit, toast hummus with sunny side up egg and mushrooms"]
-    ], extras: "Aan de platters wordt niets veranderd, zo blijft de service vlot." },
-    { id: "lunch", name: "Lunch", when: "11:00 tot 15:00", items: [
-      ["Ciabatta chicken", 13.8, "melted cheese, bell pepper, cilantro, honey-mustard sauce"], ["Ciabatta goat cheese", 14.6, "apple, honey, pine nuts"],
-      ["Toast chicken", 17.5, "homemade guacamole, baked bell pepper, cilantro, red onion, parmesan"],
-      ["Toast eggplant", 16.8, "homemade hummus, mushroom, feta, baked bell pepper, red onion, balsamico"],
-      ["Toast carpaccio", 18.0, "capers, tarragon mayo, pickled onion, dried onion, parmesan"]
+    { id: "dranken", name: "Dranken", drinks: [
+      ["Koffie", "Van espresso en flat white tot latte met gezouten honing. Ook met havermelk of koud."],
+      ["Warm, zonder koffie", "Chai latte, matcha latte, warme chocolademelk."],
+      ["Thee", "Groene, zwarte en kruidenthee, of vers met munt of gember."],
+      ["Fris", "Water, cola, ice tea, vers sinaasappelsap, huisgemaakte limonade en kombucha."],
+      ["Bier", "Vedett, Saison Dupont en een IPA."],
+      ["Apero", "Wijn, cava en Aperol Spritz."]
     ] },
     { id: "dessert", name: "Dessert", items: [
-      ["Cinnamon bun", 5.6], ["Homemade banana bread", 6.6], ["Homemade carrot cake", 6.6], ["Homemade white chocolate cheesecake", 7.0],
-      ["Apple crumble with ice cream", 6.8, "tot 15:00"], ["Moelleux lava cake with ice cream", 7.0, "tot 15:00"]
+      ["Cinnamon bun", ""], ["Banana bread", "Huisgemaakt"], ["Carrot cake", "Huisgemaakt"], ["Cheesecake met witte chocolade", "Huisgemaakt"],
+      ["Appelcrumble", "Met ijs, tot 15:00"], ["Moelleux", "Met ijs, tot 15:00"]
     ] }
   ]
 };

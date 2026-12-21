@@ -2,9 +2,9 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Stek | Breakfast & lunch, Nederkouter 129, Gent</title>
-<meta name="description" content="Stek in Gent: koffie, ontbijt, brunch en lunch in de Nederkouter. Bekijk de kaart, verdeel de rekening en reserveer een tafel.">
+<meta name="description" content="Stek in Gent: koffie, ontbijt, brunch en lunch in de Nederkouter. Bekijk wat er op de kaart staat en reserveer een tafel.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f4efe6">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
@@ -20,9 +20,6 @@
   <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></g></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 3v18M4 3v5a2 2 0 0 0 4 0V3M17 21V3c-2.5 1.5-3.5 4-3.5 8h3.5"/></g></symbol>
   <symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="12.5" rx="2"/><path d="M3.5 12h17M12 8v12.5M12 8C10 4 6.5 4.5 7 7c.3 1 2 1 5 1zM12 8c2-4 5.5-3.5 5-1-.3 1-2 1-5 1z"/></g></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
-  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
-  <symbol id="i-table" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="9" rx="9" ry="3.5"/><path d="M12 12.5V20M8 20h8"/></g></symbol>
 </svg>
 
 <div class="demo" id="demo" role="note">Voorstel / demo door Samuel, <b>geen officiële website</b> van Stek. <button type="button" aria-label="Melding sluiten" data-close-demo>&times;</button></div>
@@ -31,9 +28,9 @@
   <a class="brand" href="#top" aria-label="Stek, naar boven"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span>stek</span></a>
   <ul>
     <li><a href="#kaart">Kaart</a></li>
-    <li><a href="#goed-om-te-weten">Goed om te weten</a></li>
     <li><a href="#uren">Uren</a></li>
     <li><a href="#cadeau">Cadeaubon</a></li>
+    <li><a href="#langskomen">Langskomen</a></li>
     <li><a href="werken.html">Werken</a></li>
   </ul>
   <a class="btn btn-ink btn-sm" data-booking href="#" target="_blank" rel="noopener">Reserveer</a>
@@ -93,34 +90,13 @@
       <div class="kaart-head reveal">
         <div>
           <p class="eyebrow">De kaart</p>
-          <h2 class="h2" id="kaart-title">Kies, tel op, <em>verdeel</em></h2>
+          <h2 class="h2" id="kaart-title">Wat je bij Stek <em>eet en drinkt</em></h2>
         </div>
-        <p class="lead">Tik op <b>+</b> om iets op je tafel te zetten. Zo zie je meteen wat het kost en wie wat betaalt. Bij Stek is er één rekening per tafel. Dit is geen bestelling: bestellen doe je in de zaak.</p>
+        <a class="btn btn-line" data-booking href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Reserveer een tafel</a>
       </div>
-      <div class="kaart-grid">
-        <div class="tabs" role="tablist" aria-label="Onderdelen van de kaart" data-tabs></div>
-        <div class="items" data-items aria-live="polite"></div>
-        <aside class="tafel" id="tafel" aria-label="Jouw tafel" data-tafel>
-          <div class="tafel-head">
-            <h3><svg aria-hidden="true"><use href="#i-table"/></svg>Jouw tafel</h3>
-            <button type="button" class="close-sheet" data-close-sheet aria-label="Tafel sluiten">&times;</button>
-          </div>
-          <div class="tafel-body" data-tafel-body></div>
-        </aside>
-      </div>
-    </div>
-    <button type="button" class="tafel-fab" data-open-sheet aria-controls="tafel"><svg aria-hidden="true"><use href="#i-table"/></svg><span data-fab-text>Jouw tafel</span></button>
-  </section>
-
-  <section class="sec weten" id="goed-om-te-weten" aria-labelledby="weten-title">
-    <div class="dapple dark" aria-hidden="true" data-dapple></div>
-    <div class="wrap">
-      <p class="eyebrow">Goed om te weten</p>
-      <h2 class="h2 reveal" id="weten-title">Vier afspraken, <em>zodat het vlot blijft</em></h2>
-      <div class="rules" data-rules></div>
-      <div class="weten-cta reveal">
-        <a class="btn btn-orange" data-booking href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Reserveer een tafel</a>
-        <a class="btn btn-ghost" data-tel href="#"><svg aria-hidden="true"><use href="#i-phone"/></svg>09 224 06 51</a>
+      <div class="kaart-grid reveal">
+        <div class="tabs" role="tablist" aria-label="Onderdelen van de kaart" data-tabs><i class="ink" aria-hidden="true"></i></div>
+        <div class="panels" data-panels></div>
       </div>
     </div>
   </section>
@@ -136,7 +112,7 @@
       <div class="days reveal">
         <h3>De komende dagen</h3>
         <ol data-days></ol>
-        <p class="small">Dagen met een bolletje hebben andere uren dan normaal.</p>
+        <p class="small">Dagen met een bolletje hebben andere uren dan normaal.<span class="normaal" data-normaal></span></p>
       </div>
     </div>
   </section>
@@ -150,6 +126,13 @@
         <p>Een cadeaubon van Stek koop je online. Voor een verjaardag, een bedankje of zomaar.</p>
         <a class="btn btn-butter" data-gift href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gift"/></svg>Koop een cadeaubon</a>
       </div>
+    </div>
+  </section>
+
+  <section class="handig" id="goed-om-te-weten" aria-labelledby="weten-title">
+    <div class="wrap">
+      <h2 id="weten-title">Handig om te weten</h2>
+      <div class="handig-grid" data-rules></div>
     </div>
   </section>
 
@@ -184,15 +167,6 @@
   <a class="main" data-booking href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Reserveer</a>
   <a href="#kaart"><svg aria-hidden="true"><use href="#i-menu"/></svg>Kaart</a>
 </nav>
-
-<div class="bar-view" id="bar-view" hidden role="dialog" aria-modal="true" aria-labelledby="bar-title">
-  <div class="bar-box">
-    <button type="button" class="bar-close" data-close-bar aria-label="Sluiten">&times;</button>
-    <p class="eyebrow">Voor aan de bar</p>
-    <h3 id="bar-title">Onze tafel</h3>
-    <div data-bar-list></div>
-  </div>
-</div>
 
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>

@@ -75,19 +75,29 @@
   }
   paint(); setInterval(paint, 60000);
 
-  /* ---------- Regels ---------- */
+  /* Gewone week in één zin, voor de gsm */
+  var nm = $("[data-normaal]");
+  if (nm) {
+    var openDays = [1, 2, 3, 4, 5, 6, 0].filter(function (d) { return D.hours[d]; });
+    var same = openDays.every(function (d) { return D.hours[d].join() === D.hours[openDays[0]].join(); });
+    if (same) nm.textContent = " Normaal: " + DAYS[openDays[0]] + " tot " + DAYS[openDays[openDays.length - 1]] + " van " + D.hours[openDays[0]][0] + " tot " + D.hours[openDays[0]][1] + ".";
+  }
+
+  /* ---------- Handig om te weten ---------- */
   var rl = $("[data-rules]");
   if (rl) {
-    var big = ["1", "6", "1 dag", "15 min"];
-    rl.innerHTML = D.rules.map(function (r, i) {
-      return '<article class="rule reveal"><b aria-hidden="true">' + big[i] + "</b><h3>" + esc(r[0]) + "</h3><p>" + esc(r[1]) + "</p></article>";
+    rl.innerHTML = D.rules.map(function (r) {
+      return '<div class="handig-item"><svg aria-hidden="true"><use href="#i-leaf"/></svg><h3>' + esc(r[0]) + "</h3><p>" + esc(r[1]) + "</p></div>";
     }).join("");
   }
+
+  /* Niet inzoomen op gsm (iOS negeert de viewport-regel) */
+  ["gesturestart", "gesturechange"].forEach(function (n) { document.addEventListener(n, function (e) { e.preventDefault(); }, { passive: false }); });
 
   /* ---------- Ticker met gerechten van de kaart ---------- */
   var tk = $("[data-ticker]");
   if (tk) {
-    var pick = ["Flat white", "Cinnamon bun", "Acaï bowl", "Blueberry American pancakes", "Toast smoked salmon", "Salted honey latte", "Lazy Mornings", "Homemade carrot cake", "Citrus Drift", "Crispy honey fried croissant"];
+    var pick = ["Flat white", "Cinnamon bun", "Acaï bowl", "Pancakes met blauwe bes", "Toast met zalm", "Salted honey latte", "Lazy Mornings", "Carrot cake", "Matcha latte", "Crispy honey fried croissant"];
     var one = pick.map(function (n) { return "<span>" + esc(n) + '</span><svg aria-hidden="true"><use href="#i-leaf"/></svg>'; }).join("");
     tk.innerHTML = one + one;
   }

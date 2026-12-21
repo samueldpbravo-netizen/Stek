@@ -138,16 +138,27 @@
   .dag .dicht { grid-column: 2 / 4; min-height: 48px; }
 }
 @media (max-width: 640px) {
-  .werk-hero { padding: 26px 0 64px; }
-  .werk-hero h1 { font-size: 21vw; }
-  .werk-hero .hero-mark { max-width: 56vw; }
-  .rollen, .velden { grid-template-columns: 1fr; }
-  .stap { margin-bottom: 52px; }
-  .stap > legend { font-size: 30px; }
-  .nr { width: 40px; height: 40px; font-size: 24px; }
-  .tag-naam { font-size: 40px; }
-  .mail-box { padding: 24px 20px; }
-  .mail-box h3 { font-size: 32px; }
+  .werk-hero { padding: 18px 0 28px; }
+  .werk-hero h1 { font-size: 17vw; }
+  .werk-hero .hero-mark { display: none; }
+  .feiten { padding: 12px 0; } .feiten div { padding: 7px 0; grid-template-columns: 84px 1fr; } .feiten dt { font-size: 10.5px; margin-top: 4px; } .feiten dd { font-size: 16px; } .feiten dd.sub { font-size: 14.5px; margin-top: 0; }
+  .solli-head { margin-bottom: 22px; gap: 6px; }
+  .rollen { grid-template-columns: 1fr 1fr; gap: 7px; }
+  .rol { padding: 11px 11px 11px 36px; border-radius: 14px; gap: 2px; } .rol b { font-size: 14px; } .rol span { font-size: 12px; line-height: 1.35; }
+  .rol::before { left: 11px; top: 12px; width: 17px; height: 17px; } .rol::after { left: 17px; top: 15px; width: 4px; height: 8px; border-width: 0 2px 2px 0; }
+  .velden { gap: 11px 10px; } .veld { gap: 3px; } .veld > span, .veld > legend { font-size: 13px; }
+  .veld input:not([type=radio]):not([type=checkbox]), .veld textarea { padding: 9px 11px; border-radius: 10px; font-size: 16px; } .veld textarea { min-height: 74px; } .veld small { font-size: 12px; }
+  .chips { gap: 6px; } .chip span { font-size: 13px; padding: 7px 12px; }
+  .hint { font-size: 13px; margin-bottom: 12px; line-height: 1.4; }
+  .stap { margin-bottom: 28px; }
+  .stap > legend { font-size: 21px; gap: 9px; margin-bottom: 5px; }
+  .nr { width: 28px; height: 28px; font-size: 17px; }
+  .week-kies { gap: 4px; } .dag { grid-template-columns: 34px 1fr 1fr; gap: 5px; } .dag-naam { font-size: 19px; } .dag button { min-height: 36px; padding: 6px 4px; font-size: 13px; border-radius: 10px; } .dag .dicht { min-height: 34px; font-size: 12.5px; border-radius: 10px; }
+  .snel { margin: 10px 0 18px; gap: 4px 14px; } .snel button { font-size: 13px; }
+  .tag-wrap { max-width: 290px; } .tag { padding: 36px 18px 14px; margin-bottom: 52px; } .tag::after { height: 50px; bottom: -48px; } .tag-naam { font-size: 28px; margin-bottom: 8px; } .tag-kop { font-size: 10.5px; }
+  .tag dl div { padding: 6px 0; grid-template-columns: 74px 1fr; } .tag dt { font-size: 10px; } .tag dd { font-size: 13px; } .tag dd.is-leeg { font-size: 14.5px; } .tag-noot, .tag-fout { font-size: 12.5px; }
+  .werk-weten .h2 { font-size: 27px; } .werk-weten .rules { margin: 16px 0 18px; gap: 8px; } .werk-weten .rule { display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; padding: 13px 14px; border-radius: 14px; } .rule-ico { width: 34px; height: 34px; margin: 0; grid-row: 1 / 3; } .rule-ico svg { width: 17px; height: 17px; } .werk-weten .rule h3 { font-size: 15px; margin-bottom: 2px; } .werk-weten .rule p { font-size: 13px; line-height: 1.4; }
+  .mail-box { padding: 20px 16px; border-radius: 18px; } .mail-box h3 { font-size: 24px; } .mail-box pre { font-size: 13.5px; padding: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tag.wiebel { animation: none; }
