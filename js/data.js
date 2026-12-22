@@ -69,13 +69,14 @@ window.STEK = {
       ["Toast aubergine", "Huisgemaakte hummus, champignons, feta, gebakken paprika, rode ui en balsamico"],
       ["Toast carpaccio", "Kappertjes, dragonmayonaise, gepekelde ui, gedroogde ui en parmezaan"]
     ] },
+    /* Dranken: het cijfer op de site is het aantal namen in de lijst, dus het klopt altijd. Tussen haakjes staat uitleg. */
     { id: "dranken", name: "Dranken", drinks: [
-      ["Koffie", "Van espresso en flat white tot latte met gezouten honing. Ook met havermelk of koud."],
-      ["Warm, zonder koffie", "Chai latte, matcha latte, warme chocolademelk."],
-      ["Thee", "Groene, zwarte en kruidenthee, of vers met munt of gember."],
-      ["Fris", "Water, cola, ice tea, vers sinaasappelsap, huisgemaakte limonade en kombucha."],
-      ["Bier", "Vedett, Saison Dupont en een IPA."],
-      ["Apero", "Wijn, cava en Aperol Spritz."]
+      { word: "koffies", list: ["Espresso", "Doppio", "Americano", "Cappuccino", "Flat white", "Latte macchiato", "Salted honey latte", "Gingerbread latte", "Pumpkin spiced latte"], note: "Kan ook met havermelk, met vanille, hazelnoot of karamel, of met ijs." },
+      { word: "warme melkdranken", list: ["Chai latte", "Matcha latte", "Warme chocolademelk", "Warme melk met honing"], note: "Kan ook met havermelk." },
+      { word: "theeën", list: ["Sencha met gember en citroen", "Gunpowder, groen", "Darjeeling, zwart", "Zorgeloos, met venkel en kamille", "Bloedappelsien", "Bosvruchten", "Verse munt", "Verse gember"] },
+      { word: "frisdranken", list: ["Water, plat of bruisend", "Roman cola", "Cola zero", "Lipton ice tea", "Almdudler", "Ginger beer", "Appelaere", "Vers sinaasappelsap", "Huisgemaakte ice tea", "Huisgemaakte limonade", "Kombucha Jarr", "Kult waterkefir", "El Tony Mate", "Citrus Drift, met espresso"] },
+      { word: "bieren", list: ["Vedett, 5,2%", "Saison Dupont, 6,5%", "Unwanted Tattoo IPA, 6,2%"] },
+      { word: "apero's", list: ["Witte wijn", "Rosé", "Cava", "Aperol Spritz"], note: "Wijn en cava per glas of per fles." }
     ] },
     { id: "dessert", name: "Dessert", items: [
       ["Cinnamon bun", ""], ["Banana bread", "Huisgemaakt"], ["Carrot cake", "Huisgemaakt"], ["Cheesecake met witte chocolade", "Huisgemaakt"],

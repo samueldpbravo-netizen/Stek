@@ -17,9 +17,28 @@
     var body = "";
     if (c.groups) body = '<div class="groepen">' + c.groups.map(function (g) { return "<div><h4>" + esc(g[0]) + "</h4><ul>" + g[1].map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul></div>"; }).join("") + "</div>";
     if (c.items) body = '<ul class="gerechten">' + c.items.map(function (i) { return "<li><b>" + esc(i[0]) + "</b>" + (i[1] ? "<span>" + esc(i[1]) + "</span>" : "") + "</li>"; }).join("") + "</ul>";
-    if (c.drinks) body = '<div class="dranken"><img src="img/latte.jpg" alt="Een latte met latte art tussen groene bladeren" loading="lazy" width="1080" height="696"><dl>' + c.drinks.map(function (i) { return "<div><dt>" + esc(i[0]) + "</dt><dd>" + esc(i[1]) + "</dd></div>"; }).join("") + "</dl></div>";
+    if (c.drinks) body = '<div class="dranken"><img src="img/latte.jpg" alt="Een latte met latte art tussen groene bladeren" loading="lazy" width="1080" height="696"><div class="telling" data-telling>' +
+      c.drinks.map(function (d, i) { return '<button type="button" data-soort="' + i + '" aria-controls="soort-' + i + '"><b>' + d.list.length + "</b> <span>" + esc(d.word) + "</span></button>"; }).join("") + '</div><div class="soorten">' +
+      c.drinks.map(function (d, i) { return '<div class="soort' + (d.list.length > 6 ? " veel" : "") + '" id="soort-' + i + '" data-lijst="' + i + '"><ul>' + d.list.map(function (n, k) { return '<li style="--k:' + k + '">' + esc(n) + "</li>"; }).join("") + "</ul>" + (d.note ? "<p>" + esc(d.note) + "</p>" : "") + "</div>"; }).join("") + "</div></div>";
     return '<section class="panel" role="tabpanel" id="panel-' + c.id + '" aria-labelledby="tab-' + c.id + '" data-panel="' + c.id + '"><header><h3>' + esc(c.name) + "</h3>" + (c.when ? "<p>" + esc(c.when) + "</p>" : "") + "</header>" + (c.intro ? '<p class="intro">' + esc(c.intro) + "</p>" : "") + body + "</section>";
   }).join("") + "";
+
+  /* Dranken: tik op een cijfer en je ziet welke. Alle lijsten liggen op dezelfde plek, de hoogte schuift mee. */
+  var telling = box.querySelector("[data-telling]"), lijsten = box.querySelector(".soorten");
+  function soort(n) {
+    Array.prototype.forEach.call(telling.children, function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-soort") === n); });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-lijst]"), function (l) { var on = l.getAttribute("data-lijst") === n; l.classList.toggle("on", on); l.setAttribute("aria-hidden", !on); });
+    past();
+  }
+  function past() {
+    var was = lijsten.offsetHeight, on = lijsten.querySelector(".on");
+    lijsten.style.height = on.offsetHeight + "px";
+    if (current === "dranken") box.style.height = panel("dranken").offsetHeight - was + Math.max(on.offsetHeight, parseFloat(getComputedStyle(lijsten).minHeight) || 0) + "px";
+  }
+  if (telling) {
+    telling.addEventListener("click", function (e) { var b = e.target.closest("[data-soort]"); if (b) soort(b.getAttribute("data-soort")); });
+    soort("0");
+  }
 
   function panel(id) { return box.querySelector('[data-panel="' + id + '"]'); }
   function moveInk() {
@@ -42,7 +61,7 @@
     show(ids[(ids.indexOf(current) + step + ids.length) % ids.length]);
     tabs.querySelector("[aria-selected=true]").focus();
   });
-  function fit() { box.classList.add("still"); show(current); void box.offsetHeight; box.classList.remove("still"); }
+  function fit() { box.classList.add("still"); if (telling) past(); show(current); void box.offsetHeight; box.classList.remove("still"); }
   window.addEventListener("resize", fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   fit();
