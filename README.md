@@ -4,6 +4,7 @@ Open `index.html` in een browser. Alles werkt zonder internet, behalve de knoppe
 
 ## Wat zit erin
 
+- **Laadscherm** (`js/laad.js`, `css/laad.css`): een stek schiet wortel in een glas water, daarna groeit het blad open tot je in de site staat. Duurt minstens anderhalve seconde en hoogstens 6,5 seconden. Niet bij "minder beweging", bij een link met # of als je van een andere pagina van deze site komt.
 - **Hero**: het logo van Stek tekent zichzelf, lijn per lijn. Daarna verschijnt de gevel van de zaak in het blad. Zachte bladschaduwen bewegen over de achtergrond, zoals zon door de planten. Live status: open of gesloten, ook met de feestdaguren.
 - **De kaart zonder prijzen** (keuze van Samuel, 21 december): vijf tabbladen. Ontbijt in vier korte lijstjes, schotels (op hun kaart "platters") met uitleg, lunch, de dranken met hun aantal (9 koffies, 8 theeën, 14 frisdranken, 3 bieren en zo verder; tik op een cijfer en je ziet welke), en desserts. De prijzen staan alleen in de zaak. Zo komen klanten binnen zonder eerst op de prijs te letten. De tafelrekenaar is weg, want die werkt alleen met prijzen (hij zit nog in de git-geschiedenis, commit 25037b0).
 - **Uren met feestdagen**: de gewone week en de komende 10 dagen. Dagen met andere uren krijgen een bolletje. De feestdaguren van 19 december tot 3 januari staan er al in.

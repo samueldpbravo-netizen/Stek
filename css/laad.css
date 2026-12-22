@@ -1,0 +1,28 @@
+/* Laadscherm: een stek schiet wortel, zie js/laad.js */
+.laad { display: none; }
+.laadt .laad, .opent .laad { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; pointer-events: none; }
+.laadt .laad { pointer-events: auto; touch-action: none; }
+/* de hero wacht tot het laadscherm opengaat */
+.laadt .hero, .laadt .hero *, .laadt .hero *::before, .laadt .hero *::after { animation-play-state: paused !important; }
+/* groen scherm, het blad heeft al de kleur van de site: als het groeit, staat u erin */
+.laad { background: var(--green-2); color: var(--cream); }
+.laad .teken { width: min(40vw, 27vh, 280px); height: auto; overflow: visible; }
+.laad [pathLength] { stroke-dasharray: 1 1.2; stroke-dashoffset: 1; }
+.laad .water { fill: #6d9468; opacity: 0; }
+.laad .blad { fill: var(--cream); stroke: var(--cream); }
+.laad [data-nerf], .laad [data-steel].in { stroke: var(--green-2); }
+.laad .venster { display: none; position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--green-2); }
+.laad.venster-open { background: none; }
+.laad.venster-open .teken { opacity: 0; transition: opacity .18s ease; }
+/* na het laadscherm hoeft de opening niet meer te wachten */
+.metlaad .kicker { animation-delay: .3s; }
+.metlaad .hero h1 { animation-delay: .25s; }
+.metlaad .mark .l1 { animation-delay: .25s !important; animation-duration: 1.3s !important; }
+.metlaad .mark .l2 { animation-delay: .7s !important; }
+.metlaad .mark .l3 { animation-delay: 1.15s !important; }
+.metlaad .mark .l4 { animation-delay: 1.4s !important; }
+.metlaad .mark .photo { animation-delay: 1.4s; }
+.metlaad .def { animation-delay: .8s; }
+.metlaad .hero .lead { animation-delay: .95s; }
+.metlaad .ctas { animation-delay: 1.1s; }
+.metlaad .status { animation-delay: 1.25s; }
