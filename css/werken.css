@@ -163,3 +163,7 @@
 @media (prefers-reduced-motion: reduce) {
   .tag.wiebel { animation: none; }
 }
+
+/* iOS: datumveld binnen zijn vak houden */
+input[type=date] { -webkit-appearance: none; appearance: none; min-width: 0; text-align: left; }
+input[type=date]::-webkit-date-and-time-value { text-align: left; }
