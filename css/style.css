@@ -365,3 +365,6 @@ footer { background: var(--ink); color: var(--cream); padding: 60px 0 50px; }
 @media print {
   .nav, .demo, .mbar, .dapple, .ticker { display: none !important; }
 }
+
+/* geen los woord op de laatste regel */
+p, li, dd, figcaption { text-wrap: pretty; }
