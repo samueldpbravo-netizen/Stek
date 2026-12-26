@@ -49,22 +49,24 @@
   }
 
   function teken() {
+    var klaar = ik.bonnen.filter(function (b) { return b.status === "aangevraagd"; }), gegeven = ik.bonnen.filter(function (b) { return b.status !== "aangevraagd"; });
     var n = ik.volgend, s = ik.stap, naam = ik.naam ? " " + ik.naam.split(" ")[0] : "", h = "";
     if (ik.vandaag) {
       var v = null; for (var k = n; k < n + 8 && !v; k++) if (stapVan(k)) v = [k, stapVan(k)];
       h = '<p class="eyebrow">Bezoek ' + ik.bezoeken + '</p><h1 class="mijn-t">Tot de <em>volgende keer</em></h1><p>' + (v ? "Bij bezoek " + v[0] + ": " + esc(v[1].titel.toLowerCase()) + "." : "Er is een blad bij.") + "</p>";
     } else if (ik.aanmelding) {
-      h = '<p class="eyebrow">Zeg dit aan de bar</p><p class="mijn-code">' + esc(ik.aanmelding.code) + "</p><p>" + (s ? "Voor jou vandaag: <b>" + esc(s.titel.toLowerCase()) + "</b>" + (s.uitleg ? ", " + esc(s.uitleg) : "") + "." : "Vandaag komt er een blad bij.") + '</p><button type="button" class="link" data-weg>Toch niet</button>' +
-        (S.demo ? '<p class="demo-tip">In het voorbeeld: open het <a href="beheer.html#bar" target="_blank" rel="noopener">scherm aan de bar</a> en tik daar op Klopt.</p>' : "");
+      h = '<p class="eyebrow">Zeg dit aan de bar</p><p class="mijn-code">' + esc(ik.aanmelding.code) + "</p><p>" + (s ? "Voor jou vandaag: <b>" + esc(s.titel.toLowerCase()) + "</b>" + (s.uitleg ? ", " + esc(s.uitleg) : "") + "." : "Vandaag komt er een blad bij.") + "</p>" + klaar.map(function (b) { return '<p class="mijn-ook">Wil je de cadeaubon van ' + S.euro(b.bedrag) + " voor " + esc(b.voor) + " nu betalen? Zeg het erbij.</p>"; }).join("") + '<button type="button" class="link" data-weg>Toch niet</button>' +
+        (S.demo ? '<p class="demo-tip">In het voorbeeld: open het <a href="beheer.html#bar" target="_blank" rel="noopener">de stempelkaart in het beheer</a> en tik daar op Cijfer klopt, stempel.</p>' : "");
     } else {
       h = '<p class="eyebrow">' + (n === 1 ? "Welkom" + esc(naam) : "Dag" + esc(naam) + ", dit is bezoek " + n) + '</p><h1 class="mijn-t">' + (s ? esc(s.titel) : "Een blad <em>erbij</em>") + "</h1><p>" + (s ? esc(s.uitleg) : volgendeTekst(n)) + '</p><button type="button" class="btn btn-klei mijn-hier" data-hier>Ik ben er</button><p>Tik hierop als je afrekent.</p>';
     }
     $("[data-stand]").innerHTML = h;
+    $("[data-klaarbon]").innerHTML = klaar.length ? '<section class="mijn-blok mijn-bon"><h2>Cadeaubon, staat klaar</h2><ul class="mijn-lijst">' + klaar.map(function (b) { return "<li><b>" + S.euro(b.bedrag) + " voor " + esc(b.voor) + "</b><span>Nummer " + esc(b.nummer) + '. Betaal hem aan de bar, dan maken we de bon. <button type="button" class="link" data-bonweg="' + b.id + '">Toch niet</button></span></li>'; }).join("") + "</ul></section>" : "";
     $("[data-bezoeken]").innerHTML = '<h2>Je bezoeken</h2>' + window.STEK_KALENDER(rij.st, { na: rij.na, was: ik.bezoeken - rij.na, nu: ik.volgend }) + '<p class="mijn-klein">' + esc(zaak.reis.regel) + "</p>";
     $("[data-open]").innerHTML = ik.open.length ? '<section class="mijn-blok"><h2>Staat voor je klaar</h2><ul class="mijn-lijst">' + ik.open.map(function (o) { return "<li><b>" + esc(o.titel) + "</b><span>" + esc(o.uitleg) + ", tot " + S.datum(o.geldig_tot) + "</span></li>"; }).join("") + "</ul></section>" : "";
     var l = "";
     l += '<section class="mijn-blok"><h2>Je tafels</h2>' + (ik.reservaties.length ? '<ul class="mijn-lijst">' + ik.reservaties.map(function (r) { return "<li><b>" + S.datum(r.dag) + " om " + r.uur + "</b><span>" + r.personen + (r.personen === 1 ? " persoon" : " personen") + ' <button type="button" class="link" data-resweg="' + r.id + '">Annuleer</button></span></li>'; }).join("") + "</ul>" : "") + '<a class="btn btn-line" href="reserveren.html">Reserveer een tafel</a></section>';
-    if (ik.bonnen.length) l += '<section class="mijn-blok"><h2>Bonnen die je gaf</h2><ul class="mijn-lijst">' + ik.bonnen.map(function (b) { return "<li><b>" + S.euro(b.bedrag) + " voor " + esc(b.voor) + "</b><span>" + (b.status === "aangevraagd" ? "nummer " + b.nummer + ", nog te betalen aan de bar" : b.status === "actief" ? "werkt" : b.status) + "</span></li>"; }).join("") + "</ul></section>";
+    if (gegeven.length) l += '<section class="mijn-blok"><h2>Bonnen die je gaf</h2><ul class="mijn-lijst">' + gegeven.map(function (b) { return "<li><b>" + S.euro(b.bedrag) + " voor " + esc(b.voor) + "</b><span>" + (b.status === "actief" ? "werkt" : b.status) + "</span></li>"; }).join("") + "</ul></section>";
     $("[data-lijsten]").innerHTML = l;
   }
   function volgendeTekst(n) { for (var k = n + 1; k < n + 9; k++) if (stapVan(k)) return "En bij bezoek " + k + ": " + esc(stapVan(k).titel.toLowerCase()) + "."; return ""; }
@@ -74,6 +76,7 @@
     if (b.matches("[data-hier]")) { b.disabled = true; S.roep("/api/ik/hier", {}).then(haal).then(function () { teken(); kijk(); }, function (f) { b.disabled = false; S.fout(f); }); }
     if (b.matches("[data-weg]")) S.roep("/api/ik/hier", { weg: true }).then(haal).then(teken, S.fout);
     if (b.matches("[data-resweg]")) { if (b.dataset.zeker) S.roep("/api/ik/reservatie-weg", { id: b.dataset.resweg }).then(haal).then(function () { teken(); S.meld("Geannuleerd. Dankjewel om het te laten weten."); }, S.fout); else { b.dataset.zeker = 1; b.textContent = "Zeker? Tik nog eens"; } }
+    if (b.matches("[data-bonweg]")) { if (b.dataset.zeker) S.roep("/api/ik/bon-weg", { id: b.dataset.bonweg }).then(haal).then(function () { teken(); S.meld("Weg. Je kan altijd een nieuwe klaarzetten."); }, S.fout); else { b.dataset.zeker = 1; b.textContent = "Zeker? Tik nog eens"; } }
     if (b.matches("[data-naar-mij]")) $("#ik").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
     if (b.matches("[data-uit]")) S.roep("/api/uit", { doel: "klant" }).then(function () { location.href = "welkom.html"; }, S.fout);
     if (b.matches("[data-alles]")) S.roep("/api/ik/alles").then(function (u) { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(u, null, 2)], { type: "application/json" })); a.download = "mijn-gegevens-bij-stek.json"; a.click(); }, S.fout);

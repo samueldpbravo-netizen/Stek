@@ -24,7 +24,7 @@
   function maat() { var h = held.getBoundingClientRect(); W = h.width; H = h.height; laag.setAttribute("viewBox", "0 0 " + W + " " + H); }
 
   if (stil) {
-    if (nav) nav.classList.add("vol");
+    var kleurNav = function () { if (nav) nav.classList.toggle("vol", scrollY > held.offsetHeight * .82); }; kleurNav(); addEventListener("scroll", kleurNav, { passive: true });
     var rust = pad("var(--paper)"), leg = function () { maat(); rust.setAttribute("d", lijn([[-10, H * .955], [W * .24, H * .985], [W * .58, H * .925], [W * .86, H * .975], [W + 10, H * .94]])); };
     leg(); addEventListener("resize", leg); return;
   }

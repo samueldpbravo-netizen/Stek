@@ -19,7 +19,7 @@
     $("[data-plek]").innerHTML = knop("plek", "binnen", "Binnen") + (inst.buiten ? knop("plek", "buiten", "Buiten") : "") + knop("plek", "maakt niet uit", "Maakt niet uit");
     form.personen.value = "2"; form.plek.value = "maakt niet uit"; teken();
     if (!open1(maand)) { maand = volgende(maand, 1); teken(); } bij();
-    S.roep("/api/ik").then(function (ik) { form.naam.value = form.naam.value || ik.naam; form.email.value = form.email.value || ik.email; }, function () { /* niet ingelogd, hoeft niet */ });
+    S.roep("/api/ik").then(function (ik) { var n = ik.naam.trim(), i = n.indexOf(" "); if (!form.voornaam.value && !form.achternaam.value) { form.voornaam.value = i < 0 ? n : n.slice(0, i); form.achternaam.value = i < 0 ? "" : n.slice(i + 1).trim(); } form.email.value = form.email.value || ik.email; }, function () { /* niet ingelogd, hoeft niet */ });
   }, S.fout);
 
   /* ---------- maandblad ---------- */
@@ -65,11 +65,11 @@
     if (e) e.preventDefault();
     var n = [], f = form;
     if (!k.dag) n.push("een dag"); if (k.dag && k.min === null) n.push("een uur");
-    if (f.naam.value.trim().length < 2) n.push("je naam"); if (f.tel.value.replace(/\D/g, "").length < 9) n.push("je telefoonnummer"); if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim())) n.push("je e-mailadres");
+    if (!f.voornaam.value.trim()) n.push("je voornaam"); if (!f.achternaam.value.trim()) n.push("je achternaam"); if (f.tel.value.replace(/\D/g, "").length < 9) n.push("je telefoonnummer"); if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim())) n.push("je e-mailadres");
     var w = $("[data-fout]"); w.hidden = !n.length; w.textContent = n.length ? "Nog nodig: " + (n.length > 1 ? n.slice(0, -1).join(", ") + " en " : "") + n[n.length - 1] + "." : "";
     if (n.length) return;
     var b = $("[data-verstuur]"); b.disabled = true;
-    S.roep("/api/reserveer", { dag: k.dag, min: k.min, personen: k.personen, plek: k.plek, naam: f.naam.value, tel: f.tel.value, email: f.email.value, opmerking: f.opmerking.value, website: f.website.value }).then(function (u) { klaar(u.reservatie, u.code, true); }, function (x) { b.disabled = false; w.hidden = false; w.textContent = x.message; if (x.status === 409) uren(); });
+    S.roep("/api/reserveer", { dag: k.dag, min: k.min, personen: k.personen, plek: k.plek, naam: f.voornaam.value.trim() + " " + f.achternaam.value.trim(), tel: f.tel.value, email: f.email.value, opmerking: f.opmerking.value, website: f.website.value }).then(function (u) { klaar(u.reservatie, u.code, true); }, function (x) { b.disabled = false; w.hidden = false; w.textContent = x.message; if (x.status === 409) uren(); });
   }
   form.addEventListener("submit", stuur); $("[data-verstuur]").addEventListener("click", stuur);
 

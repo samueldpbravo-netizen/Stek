@@ -34,10 +34,12 @@
     if (!DEMO) { location.href = "/api/google/start?doel=" + doel; return; }
     var team = doel === "team";
     var wie = team ? [["Eigenaar", "eigenaar@example.com", "ziet en mag alles"], ["Team", "team@example.com", "alleen reservaties, de bar en bonnen"]]
-      : [["Lotte", "lotte@example.com", "was hier al één keer"], ["Emre", "emre@example.com", "was hier al drie keer"]];
+      : [["Lotte Maes", "lotte@example.com", "was hier al één keer"], ["Emre Yilmaz", "emre@example.com", "was hier al drie keer"]];
+    /* wie net een bon klaarzette, vindt zijn eigen adres terug */
+    var net = null; try { net = JSON.parse(localStorage.getItem("stek-demo-gast")); } catch (e) { /* dan niet */ } if (net && !team) wie.unshift([net[0], net[1], "zette net een cadeaubon klaar"]);
     var d = venster('<p class="eyebrow">Voorbeeld</p><h2 class="vens-t">Hier opent straks Google</h2><p class="vens-p">In het echt kies je je Google-account en ben je binnen. Nu kies je een testpersoon. Niets verlaat dit toestel.</p>' +
-      (team ? "" : '<form class="demo-nieuw"><label class="veld"><span>Nieuwe gast, met jouw voornaam</span><input name="naam" maxlength="30" required autocomplete="off" placeholder="Voornaam"></label><button class="btn btn-klei">Log in</button></form>') +
-      '<div class="demo-wie">' + wie.map(function (w) { return '<button type="button" data-n="' + w[0] + '" data-m="' + w[1] + '"><b>' + w[0] + "</b><span>" + w[2] + "</span></button>"; }).join("") + "</div>");
+      (team ? "" : '<form class="demo-nieuw"><label class="veld"><span>Nieuwe gast, met jouw naam</span><input name="naam" maxlength="50" required autocomplete="off" placeholder="Voornaam en achternaam"></label><button class="btn btn-klei">Log in</button></form>') +
+      '<div class="demo-wie">' + wie.map(function (w) { return '<button type="button" data-n="' + esc(w[0]) + '" data-m="' + esc(w[1]) + '"><b>' + esc(w[0]) + "</b><span>" + w[2] + "</span></button>"; }).join("") + "</div>");
     function in_(naam, mail) { roep("/api/demo/in", { naam: naam, email: mail, doel: doel }).then(function (u) { d.close(); binnen(u, opKlaar); }, function (f) { meld(f.message, true); }); }
     d.addEventListener("click", function (e) { var b = e.target.closest("[data-m]"); if (b) in_(b.dataset.n, b.dataset.m); });
     var f = $("form", d); if (f) f.addEventListener("submit", function (e) { e.preventDefault(); var n = f.naam.value.trim(); in_(n, (n.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "") || "gast") + "." + Date.now().toString(36) + "@example.com"); });

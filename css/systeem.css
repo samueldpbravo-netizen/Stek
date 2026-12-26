@@ -215,3 +215,10 @@
 @media print { .bon-knoppen, .demo { display: none !important; } }
 
 .tabel { overflow-x: auto; margin: 18px 0; } .tabel table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 16px; line-height: 1.45; } .tabel th { text-align: left; padding: 8px 18px 8px 0; font-size: 14px; } .tabel td { padding: 14px 18px 14px 0; border-top: 1px dashed var(--line); vertical-align: top; color: #5a4839; } .tabel td:first-child { width: 40%; } .tabel b { color: var(--ink); }
+
+/* cadeaubon: klaargezet tot het volgende bezoek */
+.res-zin { max-width: 46ch; margin: 14px 0 0; font-size: 18px; line-height: 1.5; color: var(--brown); text-wrap: pretty; } .bon-klaar .ticket .btn { margin-top: 18px; } .mijn-bon .mijn-lijst { margin: 0; } .mijn-bon li { padding-bottom: 0; } .bon-straks > p { margin: 0 0 12px; font: italic 400 24px/1.1 var(--serif); }
+.mijn-kaart .mijn-ook { margin: 14px 0 12px; padding: 11px 15px; border-radius: 14px; background: #ecd6a6; color: var(--ink); font-size: 15.5px; line-height: 1.4; }
+/* de kaart bewaren op de gsm */
+.bewaar p { margin: 0 0 14px; } .bewaar-doe { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; } .bewaar .btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.bewaar-zo { margin: 4px 0 22px; padding: 0; list-style: none; counter-reset: bz; } .bewaar-zo li { position: relative; padding: 14px 0 14px 48px; border-top: 1px dashed #cdbca3; line-height: 1.45; counter-increment: bz; } .bewaar-zo li::before { content: counter(bz); position: absolute; left: 6px; top: 8px; font: italic 400 40px/1 var(--serif); color: var(--klei); } .bewaar-zo svg { width: 22px; height: 22px; vertical-align: -5px; fill: none; stroke: var(--klei); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
