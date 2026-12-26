@@ -1,89 +1,85 @@
 /*
-  De overgang op de startpagina: het blad uit het logo groeit terwijl je scrolt, tot het de volgende sectie is.
-  Eerst een groen blad, dan een blad waar je hun tuin door ziet, dan het papier van "Binnen bij het hout".
-  Bij "minder beweging" en tijdens het aanpassen van de site gebeurt er niets: dan staat alles gewoon onder elkaar.
+  De overgang op de startpagina: van de avond aan de gevel naar de ochtend binnen.
+  Terwijl je scrolt, waaien het woord, de zin, de knop en het logo weg en komen er vier golvende lagen naar boven,
+  van donker hout tot het papier van "Binnen bij het hout". Elke laag heeft haar eigen vorm en blijft zacht bewegen.
+  Bij "minder beweging" en tijdens het aanpassen van de site staat alles gewoon onder elkaar, met één stille golf.
 */
 (function () {
   "use strict";
   var d = document.documentElement, begin = document.querySelector("[data-begin]");
   if (!begin) return;
-  var held = begin.querySelector(".hero-vol"), foto = held.querySelector(".hero-foto"), mark = held.querySelector("[data-mark]"), licht = mark.querySelector("[data-licht]"), laag = held.querySelector("[data-uitgroei]"), nav = document.getElementById("nav");
-  var stil = matchMedia("(prefers-reduced-motion: reduce)").matches || /[?&]bewerk\b/.test(location.search);
-
-  /* In het blad van het logo zie je dezelfde foto, op dezelfde plek, maar met het licht aan */
-  function lijnUit() {
-    if (!foto.naturalWidth) return;
-    /* staand scherm: het logo staat op de straat, daar tonen we hun terras in het blad, tenzij de eigenaar zelf een foto koos */
-    var eigen = licht.getAttribute("href").indexOf("img/") !== 0, staand = !eigen && innerWidth <= 980 && innerHeight > innerWidth;
-    if (!eigen) licht.setAttribute("href", staand ? "img/boog-terras.jpg" : "img/zaak-1500.webp"); licht.setAttribute("preserveAspectRatio", staand ? "xMidYMid slice" : "none");
-    if (staand) { licht.setAttribute("x", 10); licht.setAttribute("y", 0); licht.setAttribute("width", 172); licht.setAttribute("height", 160); return; }
-    var h = held.getBoundingClientRect(), m = mark.getBoundingClientRect(), k = m.width / 186, op = getComputedStyle(foto).objectPosition.split(" ").map(parseFloat);
-    var fh = foto.offsetHeight, c = Math.max(h.width / foto.naturalWidth, fh / foto.naturalHeight), w = foto.naturalWidth * c, hh = foto.naturalHeight * c;
-    licht.setAttribute("x", ((h.left + (h.width - w) * op[0] / 100 - m.left) / k - 3).toFixed(2));
-    licht.setAttribute("y", ((h.top + (fh - hh) * op[1] / 100 - m.top) / k - 3).toFixed(2));
-    licht.setAttribute("width", (w / k).toFixed(2)); licht.setAttribute("height", (hh / k).toFixed(2));
+  var held = begin.querySelector(".hero-vol"), laag = held.querySelector("[data-golf]"), nav = document.getElementById("nav"), huis = document.querySelector(".huis-grid"), sectie = huis.closest("section");
+  var stil = matchMedia("(prefers-reduced-motion: reduce)").matches || /[?&]bewerk\b/.test(location.search), NS = "http://www.w3.org/2000/svg", W, H;
+  function tussen(v) { return Math.max(0, Math.min(1, v)); }
+  function pad(kleur) { var p = document.createElementNS(NS, "path"); p.setAttribute("fill", kleur); laag.appendChild(p); return p; }
+  /* een vloeiende lijn door de punten, daaronder is alles gevuld. Alleen een top of een dal ligt plat, zo krijgt een golf nooit een trapje */
+  function lijn(pt) {
+    var n = pt.length, h = pt.map(function (p, i) {
+      if (!i || i === n - 1) return 0; var a = (p[1] - pt[i - 1][1]) / (p[0] - pt[i - 1][0]), b = (pt[i + 1][1] - p[1]) / (pt[i + 1][0] - p[0]);
+      return a * b <= 0 ? 0 : 3 * a * b / (a + b + (Math.abs(a) > Math.abs(b) ? b : a));
+    }), s = "M" + pt[0][0].toFixed(1) + " " + pt[0][1].toFixed(1);
+    for (var i = 1; i < n; i++) { var a = pt[i - 1], b = pt[i], m = (b[0] - a[0]) * .42; s += "C" + (a[0] + m).toFixed(1) + " " + (a[1] + m * h[i - 1]).toFixed(1) + " " + (b[0] - m).toFixed(1) + " " + (b[1] - m * h[i]).toFixed(1) + " " + b[0].toFixed(1) + " " + b[1].toFixed(1); }
+    return s + "V" + (H + 60) + "H" + pt[0][0].toFixed(1) + "Z";
   }
-  if (foto.complete) lijnUit(); foto.addEventListener("load", lijnUit);
+  function maat() { var h = held.getBoundingClientRect(); W = h.width; H = h.height; laag.setAttribute("viewBox", "0 0 " + W + " " + H); }
 
-  if (stil) { if (nav) nav.classList.add("vol"); window.addEventListener("resize", lijnUit); return; }
+  if (stil) {
+    if (nav) nav.classList.add("vol");
+    var rust = pad("var(--paper)"), leg = function () { maat(); rust.setAttribute("d", lijn([[-10, H * .955], [W * .24, H * .985], [W * .58, H * .925], [W * .86, H * .975], [W + 10, H * .94]])); };
+    leg(); addEventListener("resize", leg); return;
+  }
   d.classList.add("groeit");
 
-  var NS = "http://www.w3.org/2000/svg", BLAD = "M89 5 L152.5 105 L89.5 155.5 L33 103 C46 72 64 40 89 5 Z", HART = [90, 92];
-  var HOEK = [[89, 5], [152.5, 105], [89.5, 155.5], [33, 103]];
-  var NERF = "M89.5 14 L89.5 154 M89.5 60 L103 44 M89.5 84 L117 58 M89.5 108 L132 76 M89.5 130 L128 106 M89.5 66 L76 52 M89.5 92 L62 70 M89.5 116 L47 90 M89.5 136 L56 115";
-  var lagen = [{ kleur: "#3d4524", nerf: "#7f8c4b", start: 0, draai: -16 }, { tuin: 1, nerf: "#faf4ea", start: .11, draai: 10 }, { kleur: "#faf4ea", nerf: "#d9c39d", start: .33, draai: -5 }];
-  lagen.forEach(function (l) {
-    var g = l.g = document.createElementNS(NS, "g"); laag.appendChild(g);
-    if (l.tuin) {
-      /* een venster in de vorm van het blad: de foto staat stil, het blad groeit eroverheen */
-      var knip = document.createElementNS(NS, "clipPath"), kp = document.createElementNS(NS, "path"), vak = document.createElementNS(NS, "g"); knip.id = "tuinblad"; kp.setAttribute("d", BLAD); knip.appendChild(kp); laag.insertBefore(knip, g);
-      l.foto = document.createElementNS(NS, "image"); l.foto.setAttribute("preserveAspectRatio", "xMidYMid slice"); vak.setAttribute("clip-path", "url(#tuinblad)"); vak.appendChild(l.foto); laag.insertBefore(vak, g); l.vak = vak; l.knip = kp;
-    }
-    [[BLAD, l.kleur || "none", "none"], [NERF, "none", l.nerf]].forEach(function (x, i) {
-      var p = document.createElementNS(NS, "path"); p.setAttribute("d", x[0]); p.setAttribute("fill", x[1]); p.setAttribute("stroke", x[2]); if (i) { p.setAttribute("stroke-width", ".55"); p.setAttribute("stroke-linecap", "round"); l.lijn = p; } g.appendChild(p);
-    });
-  });
+  /* van: wanneer de laag vertrekt, tot: wanneer ze boven is, uit: hoe ver de bulten uit elkaar lopen */
+  var LAGEN = [{ kleur: "#5f4231", van: 0, tot: .6, f: 5.2, s: .4, uit: .46 }, { kleur: "#a5522f", van: .1, tot: .74, f: 4.1, s: 3.5, uit: .5 }, { kleur: "#dba964", van: .23, tot: .87, f: 5.7, s: 1.9, uit: .46 }, { kleur: "#faf4ea", van: .36, tot: 1, f: 3.7, s: 5.1, uit: .42 }];
+  LAGEN.forEach(function (l) { l.pad = pad(l.kleur); });
+  var letters = [].slice.call(held.querySelectorAll("h1 i")), zin = held.querySelector(".hero-def"), knop = held.querySelector(".hero-knop"), mark = held.querySelector("[data-mark]"), lijnen = [].slice.call(mark.querySelectorAll(".lines path")), beeldvak = held.querySelector(".hero-beeld");
+  var top0, weg, nu = 0, bezig = false, los = false, aantal = 5;
 
-  var W, H, pad, top0, mx, my, k0, nu = 0, bezig = false;
-  /* binnen(k): ligt het hele scherm in een blad van deze grootte? */
-  function binnen(k, r) {
-    var c = Math.cos(-r), s = Math.sin(-r);
-    return [[0, 0], [W, 0], [W, H], [0, H]].every(function (p) {
-      var x = p[0] - W / 2, y = p[1] - H / 2, a = (x * c - y * s) / k + HART[0], b = (x * s + y * c) / k + HART[1];
-      return HOEK.every(function (q, i) { var z = HOEK[(i + 1) % 4]; return (z[0] - q[0]) * (b - q[1]) - (z[1] - q[1]) * (a - q[0]) >= 0; });
-    });
-  }
   function meet() {
-    var oud = scrollY, h = held.getBoundingClientRect(); W = h.width; H = h.height;
-    pad = begin.offsetHeight - H; top0 = begin.getBoundingClientRect().top + oud;
-    var m = mark.getBoundingClientRect(); k0 = m.width / 186; mx = m.left - h.left + (HART[0] + 3) * k0; my = m.top - h.top + (HART[1] + 3) * k0;
-    laag.setAttribute("viewBox", "0 0 " + W + " " + H);
-    lagen.forEach(function (l) { var a = 1, b = 200, r = l.draai * Math.PI / 180, i; for (i = 0; i < 24; i++) { var c = (a + b) / 2; if (binnen(c, r)) b = c; else a = c; } l.k1 = b * 1.03; });
-    var t = lagen[1].foto, kk = Math.max(W / 1200, H / 1600), tw = 1200 * kk, th = 1600 * kk; t.setAttribute("width", tw); t.setAttribute("height", th); t.setAttribute("x", (W - tw) / 2); t.setAttribute("y", (H - th) * .72);
-    lijnUit(); zet(nu = doel());
+    maat(); sectie.style.setProperty("--over", Math.min(H, sectie.offsetHeight + H * .11).toFixed(0) + "px"); weg = (begin.offsetHeight - H) * .88; top0 = begin.getBoundingClientRect().top + scrollY; aantal = W > H * 2 ? 7 : W > H ? 5 : 4;
+    zet(nu = doel(), performance.now()); trek();
   }
-  function doel() { return Math.max(0, Math.min(1, (scrollY - top0) / (pad * .86))); }
-  function zet(p) {
-    laag.style.visibility = p > .001 ? "visible" : "hidden";
-    lagen.forEach(function (l) {
-      var q = Math.max(0, Math.min(1, (p - l.start) / (1 - l.start))), e = q * q * (3 - 2 * q), f = 1 - Math.pow(1 - p, 2.2), kiem = 1 - Math.pow(1 - Math.min(1, q * 4.5), 3);
-      var k = Math.max(.001, k0 * kiem * Math.pow(l.k1 / k0, e)), x = mx + (W / 2 - mx) * f, y = my + (H / 2 - my) * f;
-      var tr = "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ") rotate(" + (l.draai * e).toFixed(2) + ") scale(" + k.toFixed(4) + ") translate(" + -HART[0] + " " + -HART[1] + ")";
-      l.g.setAttribute("transform", tr); if (l.tuin) l.knip.setAttribute("transform", tr);
-      l.lijn.style.opacity = (Math.min(1, q * 5) * Math.max(0, 1 - Math.max(0, q - .62) * 4)).toFixed(3);
-    });
-    var was = d.classList.contains("blad-vol"), vol = p > (was ? .8 : .84);
+  function doel() { return tussen((scrollY - top0) / weg); }
+  function zacht(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2; }
+
+  /* hoogste en laagste punt van de laag, zo weten we wat al bedekt is */
+  function golf(l, p, ms) {
+    var q = tussen((p - l.van) / (l.tot - l.van)), pt = [], laagst = -1e9, som = 0;
+    if (q <= 0) { l.pad.setAttribute("d", ""); return [H * 2, H * 2]; }
+    for (var i = 0; i < aantal; i++) {
+      var x = i / (aantal - 1), vert = (.5 + .5 * Math.sin(x * l.f + l.s)) * l.uit, t = tussen((q - vert) / (1 - l.uit)), leven = Math.sin(Math.PI * t);
+      var y = H * 1.03 - H * 1.1 * zacht(t) + Math.sin(ms * .0011 + i * 1.9 + l.s) * H * .02 * leven, rand = i === 0 || i === aantal - 1;
+      pt.push([rand ? (i ? W + 20 : -20) : x * W + Math.cos(ms * .0008 + i * 2.3 + l.s) * W * .018 * leven, y]); laagst = Math.max(laagst, y); som += y;
+    }
+    l.pad.setAttribute("d", lijn(pt)); return [laagst, som / aantal];
+  }
+  /* wat bovenaan stond, waait weg: elke letter op haar eigen moment, de zin wordt geveegd, het logo tekent zichzelf terug */
+  function waai(p) {
+    if (p > .002 && !los) { los = true; held.classList.add("los"); }
+    if (!los) return;
+    letters.forEach(function (e, i) { var t = tussen((p - (3 - i) * .035) / .3), z = t * t * (3 - 2 * t); e.style.translate = (z * (.1 + i * .09)).toFixed(3) + "em " + (-z * (.62 + (i % 2) * .22)).toFixed(3) + "em"; e.style.rotate = (z * (i - 1.2) * 11).toFixed(2) + "deg"; e.style.opacity = (1 - Math.pow(t, 1.6)).toFixed(3); });
+    var a = tussen((p - .03) / .24), b = tussen((p - .0) / .2); a = a * a * (3 - 2 * a); b = b * b * (3 - 2 * b);
+    zin.style.clipPath = "inset(-20% " + (a * 104).toFixed(1) + "% -30% -4%)"; zin.style.translate = (a * 26).toFixed(1) + "px 0";
+    knop.style.opacity = (1 - b).toFixed(3); knop.style.scale = (1 - b * .3).toFixed(3); knop.style.translate = "0 " + (b * 34).toFixed(1) + "px"; knop.style.pointerEvents = b > .4 ? "none" : "";
+    [3, 2, 1, 0].forEach(function (n, i) { var t = tussen((p - .02 - i * .055) / .2); lijnen[n].style.strokeDashoffset = (t * t * (3 - 2 * t)).toFixed(3); });
+    var m = tussen(p / .42); mark.style.translate = "0 " + (-m * 7).toFixed(2) + "%"; mark.style.rotate = (m * 5).toFixed(2) + "deg";
+    beeldvak.style.scale = (1 + p * .09).toFixed(4);
+  }
+  function zet(p, ms) {
+    var r = LAGEN.map(function (l) { return golf(l, p, ms); }); waai(p);
+    var was = d.classList.contains("blad-vol"), vol = p > .5 && r[3][0] < huis.getBoundingClientRect().top - held.getBoundingClientRect().top - (was ? -30 : 10);
     if (vol !== was) { d.classList.toggle("blad-vol", vol); document.dispatchEvent(new Event("blad-vol")); }
-    if (nav) nav.classList.toggle("vol", p >= .5);
+    if (nav) nav.classList.toggle("vol", r[2][1] < 60);
   }
-  /* loopt de muis met stapjes, dan groeit het blad toch vloeiend */
-  function beeld() { var t = doel(); nu += (t - nu) * .2; if (Math.abs(t - nu) < .0008) nu = t; zet(nu); if (nu !== t) requestAnimationFrame(beeld); else bezig = false; }
+  /* loopt de muis met stapjes, dan komen de golven toch vloeiend. Halverwege stoppen mag: ze blijven zacht deinen */
+  function beeld(ms) {
+    var t = doel(); nu += (t - nu) * .15; if (Math.abs(t - nu) < .0006) nu = t; zet(nu, ms);
+    if (nu !== t || nu > 0 && nu < 1 && !document.hidden) requestAnimationFrame(beeld); else bezig = false;
+  }
   function trek() { if (!bezig) { bezig = true; requestAnimationFrame(beeld); } }
-  addEventListener("scroll", trek, { passive: true }); addEventListener("resize", meet); foto.addEventListener("load", meet);
+  addEventListener("scroll", trek, { passive: true }); addEventListener("resize", meet); document.addEventListener("visibilitychange", trek);
   if (document.fonts) document.fonts.ready.then(meet);
   var demo = document.getElementById("demo"); if (demo) demo.addEventListener("click", function () { setTimeout(meet, 0); });
   meet();
-  /* de tuin laadt pas als de rest er is */
-  function laadTuin() { lagen[1].foto.setAttribute("href", "img/tuin.webp"); }
-  if (document.readyState === "complete") laadTuin(); else addEventListener("load", laadTuin);
 })();

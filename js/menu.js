@@ -15,12 +15,12 @@
 
   box.innerHTML = D.menu.map(function (c) {
     var body = "";
-    if (c.groups) body = '<div class="groepen">' + c.groups.map(function (g, i) { return '<div><h4 style="--k:' + i * 3 + '">' + esc(g[0]) + "</h4><ul>" + g[1].map(function (n, k) { return '<li style="--k:' + (i * 3 + k + 1) + '">' + esc(n) + "</li>"; }).join("") + "</ul></div>"; }).join("") + "</div>";
-    if (c.items) body = '<ul class="gerechten">' + c.items.map(function (i, k) { return '<li style="--k:' + k * 2 + '"><b>' + esc(i[0]) + "</b>" + (i[1] ? "<span>" + esc(i[1]) + "</span>" : "") + "</li>"; }).join("") + "</ul>";
+    if (c.groups) body = '<div class="groepen">' + c.groups.map(function (g, i) { return '<div style="--c:' + i + '"><h4 class="op">' + esc(g[0]) + "</h4><ul>" + g[1].map(function (n) { return '<li class="op">' + esc(n) + "</li>"; }).join("") + "</ul></div>"; }).join("") + "</div>";
+    if (c.items) body = '<ul class="gerechten">' + c.items.map(function (i, k) { return '<li class="op" style="--c:' + k % 2 + '"><b>' + esc(i[0]) + "</b>" + (i[1] ? "<span>" + esc(i[1]) + "</span>" : "") + "</li>"; }).join("") + "</ul>";
     if (c.drinks) body = '<div class="dranken"><img src="img/latte.jpg" alt="Een latte met latte art tussen groene bladeren" loading="lazy" width="1080" height="696"><div class="telling" data-telling>' +
-      c.drinks.map(function (d, i) { return '<button type="button" data-soort="' + i + '" aria-controls="soort-' + i + '"><b>' + d.list.length + "</b> <span>" + esc(d.word) + "</span></button>"; }).join("") + '</div><div class="soorten">' +
+      c.drinks.map(function (d, i) { return '<button type="button" class="op" style="--c:' + i % 2 + '" data-soort="' + i + '" aria-controls="soort-' + i + '"><b>' + d.list.length + "</b> <span>" + esc(d.word) + "</span></button>"; }).join("") + '</div><div class="soorten">' +
       c.drinks.map(function (d, i) { return '<div class="soort' + (d.list.length > 6 ? " veel" : "") + '" id="soort-' + i + '" data-lijst="' + i + '"><ul>' + d.list.map(function (n, k) { return '<li style="--k:' + k + '">' + esc(n) + "</li>"; }).join("") + "</ul>" + (d.note ? "<p>" + esc(d.note) + "</p>" : "") + "</div>"; }).join("") + "</div></div>";
-    return '<section class="panel" role="tabpanel" id="panel-' + c.id + '" aria-labelledby="tab-' + c.id + '" data-panel="' + c.id + '"><header><h3>' + esc(c.name) + "</h3>" + (c.when ? "<p>" + esc(c.when) + "</p>" : "") + "</header>" + (c.intro ? '<p class="intro">' + esc(c.intro) + "</p>" : "") + body + "</section>";
+    return '<section class="panel" role="tabpanel" id="panel-' + c.id + '" aria-labelledby="tab-' + c.id + '" data-panel="' + c.id + '"><header><h3 class="op">' + esc(c.name) + "</h3>" + (c.when ? "<p>" + esc(c.when) + "</p>" : "") + "</header>" + (c.intro ? '<p class="intro">' + esc(c.intro) + "</p>" : "") + body + "</section>";
   }).join("") + "";
 
   /* Dranken: tik op een cijfer en je ziet welke. Alle lijsten liggen op dezelfde plek, de hoogte schuift mee. */
@@ -47,11 +47,12 @@
     ink.style.transform = "translate(" + b.offsetLeft + "px," + b.offsetTop + "px)";
   }
   function show(id) {
-    current = id;
+    var nieuw = id !== current; current = id;
     Array.prototype.forEach.call(tabs.querySelectorAll("[data-cat]"), function (b) { var on = b.getAttribute("data-cat") === id; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
     Array.prototype.forEach.call(box.querySelectorAll("[data-panel]"), function (p) { var on = p.getAttribute("data-panel") === id; p.classList.toggle("on", on); p.inert = !on; });
     box.style.height = panel(id).offsetHeight + "px";
     moveInk();
+    if (nieuw && window.STEK_OPNIEUW) window.STEK_OPNIEUW(panel(id).querySelectorAll(".op"));
   }
   tabs.addEventListener("click", function (e) { var b = e.target.closest("[data-cat]"); if (b) show(b.getAttribute("data-cat")); });
   tabs.addEventListener("keydown", function (e) {
@@ -65,4 +66,5 @@
   window.addEventListener("resize", fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   fit();
+  if (window.STEK_BINNEN) window.STEK_BINNEN(box.querySelectorAll(".op"));
 })();

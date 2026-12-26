@@ -61,12 +61,11 @@
   }
   var wk = $("[data-week]");
   if (wk) {
-    var td = new Date().getDay();
-    /* de steel loopt van het uur van openen tot het uur van sluiten, op dezelfde schaal voor elke dag */
-    var alle = [0, 1, 2, 3, 4, 5, 6].map(function (d) { return D.hours[d]; }).filter(Boolean), van = Math.min.apply(null, alle.map(function (h) { return mins(h[0]); })), tot = Math.max.apply(null, alle.map(function (h) { return mins(h[1]); }));
+    /* heeft vandaag andere uren, dan staat vandaag alleen rechts aangeduid */
+    var vd = new Date(), td = isSpecial(vd) ? -1 : vd.getDay();
     wk.innerHTML = [1, 2, 3, 4, 5, 6, 0].map(function (d, k) {
-      var h = D.hours[d], st = h ? ' style="--van:' + ((mins(h[0]) - van) / (tot - van) * 88).toFixed(1) + "%;--lang:" + ((mins(h[1]) - mins(h[0])) / (tot - van) * 88).toFixed(1) + '%"' : "";
-      return '<tr class="' + (d === td ? "now" : "") + '" style="--k:' + k + '"><td>' + cap(DAYS[d]) + '</td><td class="wk-s" aria-hidden="true">' + (h ? "<i" + st + "></i><svg" + st + '><use href="#i-leaf"/></svg>' : "") + "</td><td>" + (h ? h[0] + " tot " + h[1] : "gesloten") + "</td></tr>";
+      var h = D.hours[d];
+      return '<tr class="' + (d === td ? "now" : "") + '" style="--k:' + k + '"><td><span>' + cap(DAYS[d]) + (d === td ? " <small>vandaag</small>" : "") + "</span></td><td><span>" + (h ? h[0] + " tot " + h[1] : "gesloten") + "</span></td></tr>";
     }).join("");
   }
   var dl = $("[data-days]");
@@ -92,11 +91,8 @@
   /* ---------- Handig om te weten ---------- */
   var rl = $("[data-rules]");
   if (rl) {
-    /* vier echte foto's van de zaak: de deur, een tafel binnen, het terras en de bar */
-    var RAAM = [["boog-deur.jpg", "De deur van Stek, met licht binnen"], ["boog-tafel.jpg", "Houten tafels en stoelen binnen bij Stek"], ["boog-terras.jpg", "Oranje stoelen op het terras van Stek"], ["boog-bar.jpg", "De bar van Stek achter het raam"]];
-    rl.innerHTML = D.rules.map(function (r, i) {
-      var f = RAAM[i % 4];
-      return '<article class="boog" style="--k:' + i + '"><figure><img src="img/' + f[0] + '" alt="' + f[1] + '" loading="lazy"></figure><div><h3>' + esc(r[0]) + "</h3><p>" + esc(r[1]) + "</p></div></article>";
+    rl.innerHTML = D.rules.map(function (r) {
+      return '<div class="handig-item"><svg aria-hidden="true"><use href="#i-leaf"/></svg><h3>' + esc(r[0]) + "</h3><p>" + esc(r[1]) + "</p></div>";
     }).join("");
   }
 
@@ -134,18 +130,31 @@
     })(el);
   }
   $$(".rij").forEach(function (r) { [].forEach.call(r.children, function (c, i) { c.style.setProperty("--k", i); }); });
-  if (!reduce && !bewerkt && "IntersectionObserver" in window) {
+  /* Komt iets van onderen in beeld, dan speelt de animatie. Is het weer helemaal onder het scherm verdwenen, dan zetten we het klaar voor de volgende keer.
+     Zo beweegt er niets als je naar boven scrolt, en alles opnieuw als je weer naar beneden gaat. */
+  var d0 = document.documentElement, lijst = [], bezig = false;
+  function kijk() {
+    bezig = false; var H = window.innerHeight, dicht = d0.classList.contains("groeit") && !d0.classList.contains("blad-vol"), eind = window.scrollY + H >= d0.scrollHeight - 4, aan = [], uit = [];
+    lijst.forEach(function (x) {
+      var el = x.el, r = el.getBoundingClientRect(), in_ = el.classList.contains("in"); if (!r.height && !r.width) return;
+      if (dicht && x.huis || r.top > H + 40) { if (in_) uit.push(el); } else if (!in_ && (r.top < H * x.lijn || eind)) aan.push(el);
+    });
+    aan.forEach(function (el) { el.classList.add("in"); });
+    if (uit.length) { uit.forEach(function (el) { el.classList.add("stil"); el.classList.remove("in"); }); void d0.offsetHeight; uit.forEach(function (el) { el.classList.remove("stil"); }); }
+  }
+  function straks() { if (!bezig) { bezig = true; requestAnimationFrame(kijk); } }
+  /* ook de kaart meldt haar gerechten hier aan */
+  window.STEK_BINNEN = function (els) {
+    if (reduce || bewerkt) { [].forEach.call(els, function (el) { el.classList.add("in"); }); return; }
+    [].forEach.call(els, function (el) { if (!lijst.some(function (x) { return x.el === el; })) lijst.push({ el: el, huis: !!el.closest(".huis"), lijn: el.matches(".op") ? .95 : .88 }); }); straks();
+  };
+  window.STEK_OPNIEUW = function (els) { if (reduce || bewerkt) return; [].forEach.call(els, function (el) { el.classList.add("stil"); el.classList.remove("in"); }); void d0.offsetHeight; [].forEach.call(els, function (el) { el.classList.remove("stil"); }); straks(); };
+  if (!reduce && !bewerkt) {
     $$("[data-woord]").forEach(woorden);
-    var kijk = function (o) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, o); return io; };
-    var gewoon = kijk({ threshold: .12, rootMargin: "0px 0px -7% 0px" });
-    $$(IN).forEach(function (el, i) { if (el.classList.contains("reveal")) el.style.transitionDelay = (i % 4) * 90 + "ms"; if (!el.matches(".foto-in, .komt")) gewoon.observe(el); });
-    /* wat nog dichtgeknipt is, telt voor de browser als onzichtbaar: dan kijken we naar het vak eromheen */
-    var dicht = $$(".foto-in, .komt"), kijkDicht = function () {
-      dicht = dicht.filter(function (el) { var r = el.getBoundingClientRect(), H = window.innerHeight; if (r.top < H * .88 && r.bottom > 0 && getComputedStyle(el).visibility !== "hidden") { el.classList.add("in"); return false; } return true; });
-      if (!dicht.length) { window.removeEventListener("scroll", kijkDicht); window.removeEventListener("resize", kijkDicht); }
-    };
-    window.addEventListener("scroll", kijkDicht, { passive: true }); window.addEventListener("resize", kijkDicht); window.addEventListener("load", kijkDicht); document.addEventListener("blad-vol", kijkDicht); setTimeout(kijkDicht, 60);
-  } else { $$(IN).forEach(function (el) { el.classList.add("in"); }); }
+    $$(IN).forEach(function (el, i) { if (el.classList.contains("reveal")) el.style.transitionDelay = (i % 4) * 90 + "ms"; });
+    ["scroll", "resize"].forEach(function (n) { window.addEventListener(n, straks, { passive: true }); }); window.addEventListener("load", straks); document.addEventListener("blad-vol", straks);
+  }
+  window.STEK_BINNEN($$(IN));
 
   /* ---------- Logo volgt de muis een beetje ---------- */
   var mark = $(".werk-hero .mark"), img = mark && mark.querySelector(".photo image");

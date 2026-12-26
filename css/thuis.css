@@ -1,4 +1,4 @@
-/* ---------- Startpagina: foto over het hele scherm, het blad dat uitgroeit, en hoe alles binnenkomt ---------- */
+/* ---------- Startpagina: zachte foto over het hele scherm, de golven naar de ochtend, en hoe alles binnenkomt ---------- */
 .thuis .nav { height: 72px; margin-bottom: -72px; }
 .thuis .nav:not(.vol) { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; color: var(--cream); }
 .thuis .nav:not(.vol) .btn-ink { background: var(--cream); color: var(--ink); }
@@ -8,11 +8,10 @@
 
 .begin { position: relative; background: var(--paper); }
 .hero-vol { position: relative; overflow: hidden; height: 100vh; height: 100lvh; min-height: 560px; background: #1d140d; color: var(--cream); }
-.hero-beeld { position: absolute; inset: 0; isolation: isolate; animation: foto-los 2.4s var(--ease) both; }
-.hero-beeld img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
-/* dezelfde foto twee keer over elkaar: het wordt avond, maar de lampen blijven branden. Werkt ook als de eigenaar een andere foto zet */
-.hero-beeld img + img { mix-blend-mode: multiply; }
-.hero-vol::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(22, 13, 7, .78) 0%, rgba(22, 13, 7, .5) 45%, rgba(22, 13, 7, .22) 100%), linear-gradient(0deg, rgba(22, 13, 7, .92), rgba(22, 13, 7, .5) 12%, rgba(22, 13, 7, 0) 45%, rgba(22, 13, 7, .5)); }
+/* hun foto is te klein om scherp over een groot scherm te staan. Zacht gemaakt is ze licht en kleur, en blijven het woord en het logo scherp. Werkt met elke foto die de eigenaar kiest */
+.hero-beeld { position: absolute; inset: 0; animation: foto-los 2.4s var(--ease) both; }
+.hero-beeld img { position: absolute; inset: -5%; width: 110%; height: 110%; object-fit: cover; object-position: 50% 20%; filter: blur(clamp(7px, .75vw, 18px)) brightness(.98) saturate(1.05) sepia(.12) hue-rotate(-9deg); }
+.hero-vol::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(22, 13, 7, .62) 0%, rgba(22, 13, 7, .42) 50%, rgba(22, 13, 7, .3) 100%), linear-gradient(0deg, rgba(22, 13, 7, .7), rgba(22, 13, 7, .1) 40%, rgba(22, 13, 7, .45)); }
 @keyframes foto-los { from { transform: scale(1.09); } }
 .hero-in { position: relative; z-index: 1; height: 100vh; height: 100svh; min-height: 560px; padding: 84px 0 60px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 50px; align-items: center; }
 .hero-vol h1 { margin: 0 0 0 -.03em; font: 800 clamp(130px, 17.5vw, 300px)/.8 var(--sans); font-variation-settings: "opsz" 96, "wdth" 75; letter-spacing: -.045em; }
@@ -26,22 +25,24 @@
 /* de rechterkant van het logo blijft links van de naam die op hun raam staat */
 .hero-vol .mark { color: var(--cream); width: min(620px, 72vh, 36vw); max-width: none; justify-self: end; margin: 0 max(0px, min(20vw - 24px, 640px - 30vw)) 0 0; }
 .hero-vol .mark .lines path { stroke-width: 2.4; }
-.hero-vol .mark .photo { transform: none; animation-name: licht-aan; animation-duration: 1.3s; animation-timing-function: ease; }
-@keyframes licht-aan { 0% { opacity: 0; } 30% { opacity: .5; } 42% { opacity: .22; } 100% { opacity: 1; } }
-.uitgroei { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; visibility: hidden; pointer-events: none; }
+.golf { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* zodra je scrolt, neemt js/groei.js het over van het binnenkomen */
+.los h1 span { clip-path: none; } .los h1 i { transform: none; animation: none; } .los .hero-def, .los .hero-knop { opacity: 1; animation: none; } .los .mark .lines path { stroke-dashoffset: 0; animation: none !important; }
 
-/* vastzetten: de foto blijft staan terwijl het blad groeit, de volgende sectie schuift er al onder */
-.groeit .begin { height: calc(100vh + 85vh); height: calc(100lvh + 85vh); min-height: 1000px; }
+/* vastzetten: de foto blijft staan terwijl de golven stijgen, de volgende sectie schuift er al onder */
+.groeit .begin { height: calc(100vh + 95vh); height: calc(100lvh + 95vh); min-height: 1000px; }
 .groeit .hero-vol { position: sticky; top: 0; }
-.groeit .huis { z-index: 2; margin-top: -80vh; background: linear-gradient(transparent 80vh, var(--paper) 80vh); pointer-events: none; }
+.groeit .huis { z-index: 2; --over: 100vh; margin-top: calc(var(--over) * -1); background: linear-gradient(transparent var(--over), var(--paper) var(--over)); pointer-events: none; }
 .groeit .huis > * { pointer-events: auto; }
+.groeit .kaart { position: relative; z-index: 2; background: var(--cream) url("../img/spikkel.png") 0 0 / 420px; }
 .groeit:not(.blad-vol) .huis > * { visibility: hidden; }
 
-/* gsm: bovenaan staat al een knop, de balk onderaan komt pas als het blad open is */
+/* gsm: bovenaan staat al een knop, de balk onderaan komt pas na de golven */
 .mbar { transition: translate .6s var(--ease); }
 .groeit:not(.blad-vol) .mbar { translate: 0 160%; }
 
-/* ---------- binnenkomen bij het scrollen ---------- */
+/* ---------- binnenkomen bij het scrollen: telkens je naar beneden gaat, nooit naar boven (js/main.js) ---------- */
+.stil, .stil * { transition: none !important; animation: none !important; }
 [data-woord] .w { display: inline-block; clip-path: inset(-.14em -.3em -.2em -.3em); }
 [data-woord] .w > span { display: inline-block; transform: translateY(118%) rotate(5deg); transform-origin: 0 100%; transition: transform 1s calc(var(--i) * 65ms) var(--ease); }
 [data-woord].in .w > span { transform: none; }
@@ -55,29 +56,31 @@
 .rij.in > * { opacity: 1; translate: none; }
 .tabs.rij > .ink { translate: none; transition: opacity .6s .1s, transform .45s var(--ease), width .45s var(--ease), height .45s var(--ease); }
 
-/* de kaart rolt open, de gerechten volgen */
-.panels.komt { clip-path: inset(0 0 100% 0 round 28px); transition: clip-path 1.2s var(--ease), height .5s var(--ease); }
-.panels.komt.in { clip-path: inset(-10px -80px -120px -80px round 28px); }
-.panels.komt.in .panel.on li, .panels.komt.in .panel.on h4 { animation: gerecht .6s calc(var(--k, 0) * 28ms + 60ms) var(--ease) backwards; }
-@keyframes gerecht { from { opacity: 0; transform: translateY(16px); } }
+/* de kaart komt omhoog als een blad papier, daarna schuift elk gerecht binnen op het moment dat je het tegenkomt */
+.panels.komt { opacity: 0; translate: 0 110px; rotate: 1.6deg; transform-origin: 0 100%; transition: opacity .7s, translate 1.1s var(--ease), rotate 1.1s var(--ease), height .5s var(--ease); }
+.panels.komt.in { opacity: 1; translate: none; rotate: none; }
+.op { opacity: 0; translate: 0 34px; transition: opacity .6s calc(var(--c, 0) * 85ms), translate .85s calc(var(--c, 0) * 85ms) var(--ease); }
+.op.in { opacity: 1; translate: none; }
+.groepen h4.op { background: linear-gradient(var(--honing), var(--honing)) 0 100% / 0 2px no-repeat; border-bottom-color: transparent; background-origin: border-box; transition: opacity .6s calc(var(--c, 0) * 85ms), translate .85s calc(var(--c, 0) * 85ms) var(--ease), background-size 1.1s calc(var(--c, 0) * 85ms + .15s) var(--ease); }
+.groepen h4.op.in { background-size: 100% 2px; }
+.panel h3.op { translate: -46px 0; } .panel h3.op.in { translate: none; }
 
-/* de week: elke dag is een steel die groeit van openen tot sluiten */
-.week .wk-s { position: relative; width: 46%; }
-.week .wk-s i { position: absolute; top: 50%; left: var(--van); width: var(--lang); height: 2px; margin-top: -1px; border-radius: 9px; background: var(--blad); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.3s calc(var(--k) * 95ms + .15s) var(--ease); }
-.week .wk-s svg { position: absolute; top: 50%; left: calc(var(--van) + var(--lang)); width: 19px; height: 19px; margin: -10px 0 0 -4px; color: var(--blad); rotate: 58deg; scale: 0; transition: scale .7s calc(var(--k) * 95ms + 1.05s) cubic-bezier(.3, 1.7, .5, 1); }
-.week tr.now .wk-s i { background: var(--klei); } .week tr.now .wk-s svg { color: var(--klei); }
-.week td { opacity: 0; transition: opacity .6s calc(var(--k) * 95ms); }
-.week.in td { opacity: 1; } .week.in .wk-s i { transform: none; } .week.in .wk-s svg { scale: 1; }
+/* uren: eerst of ze nu open zijn, dan de gewone week */
+.week-kop { margin: 26px 0 6px; font: italic 400 32px/1 var(--serif); }
+.nu-open { margin: 0 0 18px; font-size: 21px; } .nu-open > span { display: inline-flex; align-items: center; gap: 12px; } .nu-open i { width: 11px; height: 11px; border-radius: 50%; background: var(--blad); box-shadow: 0 0 0 5px rgba(91, 103, 49, .18); } .nu-open.closed i { background: var(--klei); box-shadow: 0 0 0 5px rgba(165, 82, 47, .18); } .nu-open b { font-weight: 600; }
+.week tr.now td:first-child small { margin-left: 10px; padding: 3px 10px; border-radius: 99px; background: var(--klei); color: #fff; font-size: 13px; font-weight: 600; }
+.week td > span { display: inline-block; opacity: 0; translate: -26px 0; transition: opacity .6s calc(var(--k) * 70ms), translate .8s calc(var(--k) * 70ms) var(--ease); } .week td:last-child > span { translate: 26px 0; }
+.week.in td > span { opacity: 1; translate: none; }
 .days.groeit-in { opacity: 0; transform: translateY(70px) rotate(2.2deg); transform-origin: 100% 100%; transition: opacity .8s, transform 1.1s var(--ease); }
 .days.groeit-in.in { opacity: 1; transform: none; }
 .days.groeit-in li { opacity: 0; translate: 34px 0; transition: opacity .6s calc(var(--k) * 60ms + .3s), translate .8s calc(var(--k) * 60ms + .3s) var(--ease); }
 .days.groeit-in.in li { opacity: 1; translate: none; }
 .days.groeit-in li i { scale: 0; transition: scale .6s calc(var(--k) * 60ms + .8s) cubic-bezier(.3, 1.9, .5, 1); } .days.groeit-in.in li i { scale: 1; }
 
-/* cadeaubon en de ramen: de kleur zelf schuift mee open */
+/* cadeaubon: de kleur zelf schuift mee open. Alleen hier, twee keer dezelfde overgang is er een te veel */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    html:not(.bewerkt) .cadeau, html:not(.bewerkt) .handig { animation: sectie-open linear both; animation-timeline: view(); animation-range: entry 0% entry 95%; }
+    html:not(.bewerkt) .cadeau { animation: sectie-open linear both; animation-timeline: view(); animation-range: entry 0% entry 95%; }
     .collage .c1 { animation: drijf-op linear both; animation-timeline: view(); } .collage .c3 { animation: drijf-neer linear both; animation-timeline: view(); }
     .visit-photo.in img { animation: foto-schuif linear both; animation-timeline: view(); }
   }
@@ -87,35 +90,15 @@
 @keyframes drijf-neer { from { translate: 0 -14px; } to { translate: 0 20px; } }
 @keyframes foto-schuif { from { object-position: 50% 20%; } to { object-position: 50% 80%; } }
 
-/* ---------- Handig om te weten: vier ramen van de zaak ---------- */
-.handig { position: relative; padding: clamp(80px, 9vw, 130px) 0 clamp(80px, 8vw, 120px); background: var(--blad-2); color: var(--cream); overflow: hidden; }
-.handig .h2 { margin: 0 0 clamp(30px, 4vw, 60px); color: var(--cream); }
-.handig .h2 em { color: var(--honing); }
-.bogen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(18px, 2.2vw, 36px); align-items: end; grid-template-rows: auto auto; }
-.boog { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
-.boog figure { align-self: end; height: var(--h); border-radius: 300px 300px 0 0; overflow: hidden; clip-path: inset(100% 0 0 0 round 300px 300px 0 0); transition: clip-path 1.25s calc(var(--k) * 150ms) var(--ease); }
-.boog img { filter: saturate(.78); width: 100%; height: 112%; object-fit: cover; scale: 1.35; transition: scale 1.8s calc(var(--k) * 150ms) var(--ease), translate .8s var(--ease); }
-.boog:nth-child(1) { --h: clamp(280px, 27vw, 420px); } .boog:nth-child(2) { --h: clamp(210px, 20vw, 320px); } .boog:nth-child(3) { --h: clamp(250px, 24vw, 370px); } .boog:nth-child(4) { --h: clamp(190px, 18vw, 290px); }
-.boog div { position: relative; padding: 24px 4px 0 0; border-top: 2px solid rgba(239, 230, 215, .28); }
-.boog div::before { content: ""; position: absolute; left: 0; top: -2px; width: 100%; height: 2px; background: var(--honing); transform: scaleX(0); transform-origin: 0 50%; transition: transform .8s var(--ease); }
-.boog:hover div::before { transform: none; } .boog:hover img { translate: 0 -8%; }
-.boog h3 { margin: 0 0 8px; font: 700 clamp(22px, 1.75vw, 28px)/1.08 var(--sans); font-variation-settings: "opsz" 48, "wdth" 84; letter-spacing: -.015em; text-wrap: balance; }
-.boog p { margin: 0; font-size: 16.5px; line-height: 1.5; color: rgba(239, 230, 215, .82); }
-.boog div > * { opacity: 0; translate: 0 18px; transition: opacity .7s calc(var(--k) * 150ms + .5s), translate .8s calc(var(--k) * 150ms + .5s) var(--ease); }
-.bogen.in figure { clip-path: inset(0 0 0 0 round 300px 300px 0 0); } .bogen.in img { scale: 1; } .bogen.in .boog div > * { opacity: 1; translate: none; }
-
 @media (max-width: 980px) {
   .hero-in { grid-template-columns: 1fr 42%; gap: 30px; }
-  .bogen { grid-template-columns: 1fr 1fr; grid-template-rows: none; row-gap: 40px; align-items: start; } .boog { grid-template-rows: auto auto; grid-row: auto; }
-  .boog:nth-child(n) { --h: clamp(150px, 34vw, 300px); }
 }
 /* staand scherm: de foto toont bijna de hele gevel, het woord en het logo staan onderaan op de straat */
 @media (max-width: 980px) and (orientation: portrait) {
   .hero-beeld img { object-position: 72% 50%; }
   .hero-vol .mark { width: 100%; margin-right: 0; }
-  .hero-vol::after { background: linear-gradient(0deg, rgba(22, 13, 7, .94) 0%, rgba(22, 13, 7, .82) 38%, rgba(22, 13, 7, .3) 66%, rgba(22, 13, 7, .42) 100%); }
+  .hero-vol::after { background: linear-gradient(0deg, rgba(22, 13, 7, .8) 0%, rgba(22, 13, 7, .62) 38%, rgba(22, 13, 7, .22) 70%, rgba(22, 13, 7, .42) 100%); }
   .hero-in { align-content: end; align-items: end; padding-bottom: 60px; }
-  .hero-beeld img { height: 86%; }
 }
 @media (max-width: 640px) {
   .thuis .nav { height: 58px; margin-bottom: -58px; }
@@ -127,11 +110,8 @@
   .hero-def { grid-area: 2 / 1 / 3 / 3; margin: 24px 0 22px; font-size: 20px; }
   .hero-knop { grid-area: 3 / 1 / 4 / 3; justify-self: start; padding: 13px 20px; font-size: 15px; }
   .foto-in.in { clip-path: inset(0 0 0 0 round 14px); } .c1.foto-in.in { clip-path: inset(0 0 0 0 round 90px 90px 14px 14px); } .cadeau .foto-in.in { clip-path: inset(0 0 0 0 round 80px 80px 12px 12px); }
-  .panels.komt.in { clip-path: inset(-10px -20px -60px -20px round 18px); }
+  .panels.komt { translate: 0 60px; rotate: 0deg; } .nu-open { font-size: 16px; margin: 4px 0 12px; } .week-kop { display: none; }
   .groeit .huis.sec { padding-top: 90px; }
-  .handig { padding: 60px 0 62px; } .handig .h2 { margin-bottom: 26px; }
-  .bogen { gap: 30px 16px; } .boog:nth-child(n) { --h: 42vw; }
-  .boog div { padding-top: 14px; } .boog h3 { font-size: 17.5px; margin-bottom: 4px; } .boog p { font-size: 13.5px; line-height: 1.45; }
 }
 
 @media (min-width: 2000px) { .hero-vol .mark { width: min(800px, 66vh); margin-right: max(0px, 780px - 30vw); } .hero-vol h1 { font-size: min(14vw, 29vh, 440px); } .hero-def { font-size: 42px; } .hero-knop { font-size: 20px; padding: 20px 34px; } }
@@ -143,11 +123,10 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-vol h1 i, [data-woord] .w > span { transform: none !important; } .hero-def, .hero-knop { opacity: 1; }
   .hero-in { padding-bottom: 104px; }
-  .foto-in, .panels.komt, .boog figure { clip-path: none !important; } .foto-in img, .boog img { scale: 1; }
-  .rij > *, .week td, .days.groeit-in, .days.groeit-in li, .boog div > * { opacity: 1; translate: none; transform: none; }
-  .week .wk-s i { transform: none; } .week .wk-s svg, .days.groeit-in li i { scale: 1; }
+  .foto-in { clip-path: none !important; } .foto-in img, .days.groeit-in li i { scale: 1; }
+  .rij > *, .op, .panels.komt, .week td > span, .days.groeit-in, .days.groeit-in li { opacity: 1; translate: none !important; rotate: none; transform: none; } .groepen h4.op { background-size: 100% 2px; }
 }
 /* tijdens het aanpassen staat alles er gewoon */
-.bewerkt .foto-in, .bewerkt .panels.komt, .bewerkt .boog figure { clip-path: none !important; } .bewerkt .foto-in img, .bewerkt .boog img { scale: 1; }
-.bewerkt .rij > *, .bewerkt .week td, .bewerkt .days.groeit-in, .bewerkt .days.groeit-in li, .bewerkt .boog div > * { opacity: 1; translate: none; transform: none; }
+.bewerkt .foto-in { clip-path: none !important; } .bewerkt .foto-in img { scale: 1; }
+.bewerkt .rij > *, .bewerkt .op, .bewerkt .panels.komt, .bewerkt .week td > span, .bewerkt .days.groeit-in, .bewerkt .days.groeit-in li { opacity: 1; translate: none; rotate: none; transform: none; }
 @media print { .begin { height: auto !important; } .hero-vol { height: 40vh; } .huis { margin-top: 0 !important; } }
