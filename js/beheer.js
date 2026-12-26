@@ -37,8 +37,10 @@
   function zetTel(k, n) { tel[k] = n; var e = $('[data-tel="' + k + '"]'); if (e) { e.hidden = !n; e.textContent = n; } }
   function tellen() { if (ik.modules.indexOf("klanten") >= 0 && scherm !== "bar") S.roep("/api/team/bar").then(function (b) { zetTel("bar", b.wacht.length); }, function () { /* volgende keer */ }); if (ik.modules.indexOf("bonnen") >= 0 && scherm !== "bonnen") S.roep("/api/team/bonnen").then(function (b) { zetTel("bonnen", b.bonnen.filter(function (x) { return x.status === "aangevraagd"; }).length); }, function () { /* volgende keer */ }); }
   /* de knop voor de rondleiding staat op elk scherm op dezelfde plek, rechtsboven */
-  function kop(t, k, p, knoppen) { return '<header class="bh-kop" data-uitleg="' + k + '"><div class="bh-titel"><h1>' + t + " " + L.knop(k) + "</h1>" + (p ? "<p>" + p + "</p>" : "") + '</div><button type="button" class="btn btn-line bh-rond" data-rond><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Rondleiding</button>' + (knoppen ? '<div class="bh-knoppen"' + (k === "blad" ? ' data-uitleg="toevoegen"' : "") + ">" + knoppen + "</div>" : "") + "</header>"; }
-  function h2(t, k) { return "<h2>" + t + " " + L.knop(k) + "</h2>"; }
+  function kop(t, k, p, knoppen) { return '<header class="bh-kop" data-uitleg="' + k + '"><div class="bh-titel"><h1>' + samen(t, k) + "</h1>" + (p ? "<p>" + p + "</p>" : "") + '</div><button type="button" class="btn btn-line bh-rond" data-rond><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Rondleiding</button>' + (knoppen ? '<div class="bh-knoppen"' + (k === "blad" ? ' data-uitleg="toevoegen"' : "") + ">" + knoppen + "</div>" : "") + "</header>"; }
+  function h2(t, k) { return "<h2>" + samen(t, k) + "</h2>"; }
+  /* het uitroepteken blijft bij het laatste woord, nooit alleen op een nieuwe regel */
+  function samen(t, k) { var i = t.lastIndexOf(" ") + 1; return t.slice(0, i) + '<span class="bijeen">' + t.slice(i) + " " + L.knop(k) + "</span>"; }
   function volgendScherm() { var l = ALLES.filter(mag), i = l.findIndex(function (x) { return x[0] === scherm; }); return l[i + 1]; }
   /* loopt over het hele beheer: na de laatste halte van een scherm gaat hij door naar het volgende */
   function rondleiding(menu) {
