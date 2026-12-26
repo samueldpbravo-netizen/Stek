@@ -1,4 +1,4 @@
-/* Algemeen: demobalk, links, uren met feestdagen, bladschaduw, regels, ticker. */
+/* Algemeen: demobalk, links, het menu dat wegschuift, uren met feestdagen, bladschaduw, regels, binnenkomen bij het scrollen. */
 (function () {
   "use strict";
   var D = window.STEK;
@@ -25,7 +25,16 @@
   $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
   var nav = $("#nav");
-  if (nav) { var onScroll = function () { nav.classList.toggle("scrolled", window.scrollY > 20); }; window.addEventListener("scroll", onScroll, { passive: true }); onScroll(); }
+  /* naar beneden scrollen: het menu schuift weg. Naar boven: het komt terug */
+  if (nav) {
+    var vorigeY = window.scrollY;
+    var onScroll = function () {
+      var y = Math.max(0, window.scrollY); nav.classList.toggle("scrolled", y > 20);
+      if (y < 90) nav.classList.remove("weg"); else if (Math.abs(y - vorigeY) > 5) nav.classList.toggle("weg", y > vorigeY); else return;
+      vorigeY = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  }
 
   /* ---------- Uren ---------- */
   function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
@@ -49,18 +58,15 @@
     var now = new Date(), s = status(now);
     var pill = $("[data-status]");
     if (pill) { pill.classList.toggle("closed", !s.open); $("[data-status-text]", pill).textContent = s.text; }
-    var t = $("[data-today]");
-    if (t) {
-      var h = hoursOn(day(0));
-      t.textContent = "Vandaag, " + DAYS[now.getDay()] + " " + now.getDate() + " " + MONTHS[now.getMonth()] + ": " + (h ? "open van " + h[0] + " tot " + h[1] : "gesloten") + ".";
-    }
   }
   var wk = $("[data-week]");
   if (wk) {
     var td = new Date().getDay();
-    wk.innerHTML = [1, 2, 3, 4, 5, 6, 0].map(function (d) {
-      var h = D.hours[d];
-      return '<tr class="' + (d === td ? "now" : "") + '"><td>' + cap(DAYS[d]) + "</td><td>" + (h ? h[0] + " tot " + h[1] : "gesloten") + "</td></tr>";
+    /* de steel loopt van het uur van openen tot het uur van sluiten, op dezelfde schaal voor elke dag */
+    var alle = [0, 1, 2, 3, 4, 5, 6].map(function (d) { return D.hours[d]; }).filter(Boolean), van = Math.min.apply(null, alle.map(function (h) { return mins(h[0]); })), tot = Math.max.apply(null, alle.map(function (h) { return mins(h[1]); }));
+    wk.innerHTML = [1, 2, 3, 4, 5, 6, 0].map(function (d, k) {
+      var h = D.hours[d], st = h ? ' style="--van:' + ((mins(h[0]) - van) / (tot - van) * 88).toFixed(1) + "%;--lang:" + ((mins(h[1]) - mins(h[0])) / (tot - van) * 88).toFixed(1) + '%"' : "";
+      return '<tr class="' + (d === td ? "now" : "") + '" style="--k:' + k + '"><td>' + cap(DAYS[d]) + '</td><td class="wk-s" aria-hidden="true">' + (h ? "<i" + st + "></i><svg" + st + '><use href="#i-leaf"/></svg>' : "") + "</td><td>" + (h ? h[0] + " tot " + h[1] : "gesloten") + "</td></tr>";
     }).join("");
   }
   var dl = $("[data-days]");
@@ -69,7 +75,7 @@
     for (var i = 0; i < 10; i++) {
       var d = day(i), h = hoursOn(d), sp = isSpecial(d);
       var label = i === 0 ? "Vandaag" : i === 1 ? "Morgen" : cap(DAYS[d.getDay()]);
-      rows.push('<li class="' + (sp ? "sp " : "") + (h ? "" : "off ") + (i === 0 ? "first" : "") + '"><i></i><span>' + label + " " + d.getDate() + " " + MONTHS[d.getMonth()] + "</span><b>" + (h ? h[0] + " tot " + h[1] : "gesloten") + "</b></li>");
+      rows.push('<li class="' + (sp ? "sp " : "") + (h ? "" : "off ") + (i === 0 ? "first" : "") + '" style="--k:' + i + '"><i></i><span>' + label + " " + d.getDate() + " " + MONTHS[d.getMonth()] + "</span><b>" + (h ? h[0] + " tot " + h[1] : "gesloten") + "</b></li>");
     }
     dl.innerHTML = rows.join("");
   }
@@ -86,21 +92,16 @@
   /* ---------- Handig om te weten ---------- */
   var rl = $("[data-rules]");
   if (rl) {
-    rl.innerHTML = D.rules.map(function (r) {
-      return '<div class="handig-item"><svg aria-hidden="true"><use href="#i-leaf"/></svg><h3>' + esc(r[0]) + "</h3><p>" + esc(r[1]) + "</p></div>";
+    /* vier echte foto's van de zaak: de deur, een tafel binnen, het terras en de bar */
+    var RAAM = [["boog-deur.jpg", "De deur van Stek, met licht binnen"], ["boog-tafel.jpg", "Houten tafels en stoelen binnen bij Stek"], ["boog-terras.jpg", "Oranje stoelen op het terras van Stek"], ["boog-bar.jpg", "De bar van Stek achter het raam"]];
+    rl.innerHTML = D.rules.map(function (r, i) {
+      var f = RAAM[i % 4];
+      return '<article class="boog" style="--k:' + i + '"><figure><img src="img/' + f[0] + '" alt="' + f[1] + '" loading="lazy"></figure><div><h3>' + esc(r[0]) + "</h3><p>" + esc(r[1]) + "</p></div></article>";
     }).join("");
   }
 
   /* Niet inzoomen op gsm (iOS negeert de viewport-regel) */
   ["gesturestart", "gesturechange"].forEach(function (n) { document.addEventListener(n, function (e) { e.preventDefault(); }, { passive: false }); });
-
-  /* ---------- Ticker met gerechten van de kaart ---------- */
-  var tk = $("[data-ticker]");
-  if (tk) {
-    var pick = ["Flat white", "Cinnamon bun", "Acaï bowl", "Pancakes met blauwe bes", "Toast met zalm", "Salted honey latte", "Lazy Mornings", "Carrot cake", "Matcha latte", "Crispy honey fried croissant"];
-    var one = pick.map(function (n) { return "<span>" + esc(n) + '</span><svg aria-hidden="true"><use href="#i-leaf"/></svg>'; }).join("");
-    tk.innerHTML = one + one;
-  }
 
   /* ---------- Bladschaduw ---------- */
   $$("[data-dapple]").forEach(function (box, n) {
@@ -113,16 +114,43 @@
     box.innerHTML = html;
   });
 
-  /* ---------- Verschijnen bij scrollen ---------- */
-  if (!reduce && "IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: .12, rootMargin: "0px 0px -40px 0px" });
-    $$(".reveal").forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 90 + "ms"; io.observe(el); });
-  } else { $$(".reveal").forEach(function (el) { el.classList.add("in"); }); }
+  /* ---------- Binnenkomen bij het scrollen ---------- */
+  var bewerkt = /[?&]bewerk\b/.test(location.search), IN = ".reveal, .foto-in, .rij, .groeit-in, .komt, [data-woord]";
+  function woorden(el) {
+    /* elk woord in een eigen vakje, zodat het van onder de lijn omhoog groeit. De tekst zelf blijft dezelfde */
+    var n = 0;
+    (function loop(o) {
+      [].slice.call(o.childNodes).forEach(function (k) {
+        if (k.nodeType === 1) return loop(k);
+        if (k.nodeType !== 3) return;
+        var f = document.createDocumentFragment();
+        k.nodeValue.split(/(\s+)/).forEach(function (w) {
+          if (!w) return;
+          if (/^\s+$/.test(w)) return f.appendChild(document.createTextNode(" "));
+          var a = document.createElement("span"), b = document.createElement("span"); a.className = "w"; b.style.setProperty("--i", n++); b.textContent = w; a.appendChild(b); f.appendChild(a);
+        });
+        o.replaceChild(f, k);
+      });
+    })(el);
+  }
+  $$(".rij").forEach(function (r) { [].forEach.call(r.children, function (c, i) { c.style.setProperty("--k", i); }); });
+  if (!reduce && !bewerkt && "IntersectionObserver" in window) {
+    $$("[data-woord]").forEach(woorden);
+    var kijk = function (o) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, o); return io; };
+    var gewoon = kijk({ threshold: .12, rootMargin: "0px 0px -7% 0px" });
+    $$(IN).forEach(function (el, i) { if (el.classList.contains("reveal")) el.style.transitionDelay = (i % 4) * 90 + "ms"; if (!el.matches(".foto-in, .komt")) gewoon.observe(el); });
+    /* wat nog dichtgeknipt is, telt voor de browser als onzichtbaar: dan kijken we naar het vak eromheen */
+    var dicht = $$(".foto-in, .komt"), kijkDicht = function () {
+      dicht = dicht.filter(function (el) { var r = el.getBoundingClientRect(), H = window.innerHeight; if (r.top < H * .88 && r.bottom > 0 && getComputedStyle(el).visibility !== "hidden") { el.classList.add("in"); return false; } return true; });
+      if (!dicht.length) { window.removeEventListener("scroll", kijkDicht); window.removeEventListener("resize", kijkDicht); }
+    };
+    window.addEventListener("scroll", kijkDicht, { passive: true }); window.addEventListener("resize", kijkDicht); window.addEventListener("load", kijkDicht); document.addEventListener("blad-vol", kijkDicht); setTimeout(kijkDicht, 60);
+  } else { $$(IN).forEach(function (el) { el.classList.add("in"); }); }
 
   /* ---------- Logo volgt de muis een beetje ---------- */
-  var mark = $(".mark"), img = mark && mark.querySelector(".photo image");
+  var mark = $(".werk-hero .mark"), img = mark && mark.querySelector(".photo image");
   if (mark && img && !reduce && window.matchMedia("(pointer: fine)").matches) {
-    var hero = $(".hero");
+    var hero = $(".hero") || mark;
     hero.addEventListener("pointermove", function (e) {
       var r = mark.getBoundingClientRect();
       var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;

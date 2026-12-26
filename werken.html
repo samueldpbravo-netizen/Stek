@@ -42,15 +42,10 @@
   <div class="dapple" aria-hidden="true" data-dapple></div>
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <p class="kicker">Werken bij Stek <span>Nederkouter 129, Gent</span></p>
       <h1>Werken bij <em>Stek</em></h1>
-      <p class="def"><em>stek</em> (de): een stukje plant dat wortel schiet.</p>
-      <p class="lead" data-t="werk-lead">Koffie, ontbijt en lunch, zes dagen per week. Zoek je een studentenjob in Gent? Kies wat je wil doen en wanneer je kan.</p>
-      <div class="ctas">
-        <a class="btn btn-klei" href="#solliciteer"><svg aria-hidden="true"><use href="#i-pen"/></svg>Solliciteer</a>
-        <a class="btn btn-line" href="index.html"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Naar de site</a>
-      </div>
-      <p class="status" data-vacature><span class="dot"></span><span data-vacature-tekst>We zoeken nu studenten</span></p>
+      <p class="lead" data-t="werk-lead">Kies wat je wil doen en wanneer je kan. Past het, dan spreken we af voor een gesprek.</p>
+      <a class="btn btn-klei werk-knop" href="#solliciteer"><svg aria-hidden="true"><use href="#i-pen"/></svg>Solliciteer</a>
+      <p class="status closed" data-vacature hidden><span class="dot"></span>Nu geen vacature. Je mag je fiche toch sturen, voor later.</p>
     </div>
     <div class="hero-mark">
       <svg class="mark" viewBox="-3 -3 186 178" role="img" aria-label="Het logo van Stek met de zaak vanbinnen erin">
@@ -158,7 +153,9 @@
                   <label class="chip"><input type="checkbox" name="taal" value="Nederlands"><span>Nederlands</span></label>
                   <label class="chip"><input type="checkbox" name="taal" value="Engels"><span>Engels</span></label>
                   <label class="chip"><input type="checkbox" name="taal" value="Frans"><span>Frans</span></label>
+                  <label class="chip"><input type="checkbox" name="taal" value="" data-andere><span>Andere</span></label>
                 </div>
+                <label class="veld andere" data-andere-veld hidden><span>Welke taal?</span><input type="text" name="andere" maxlength="60" placeholder="Arabisch, Turks"></label>
               </fieldset>
               <label class="veld veld--breed"><span>Waarom Stek?</span><textarea name="waarom" maxlength="300" rows="4" data-waarom></textarea><small class="teller"><span data-teller>0</span> van 300</small></label>
             </div>

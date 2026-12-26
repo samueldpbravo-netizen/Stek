@@ -10,5 +10,5 @@ window.STEK_BASIS = JSON.parse(JSON.stringify(window.STEK));
   /* teksten en foto's die in het beheer zijn aangepast. Gewone tekst, *zo* wordt schuin */
   window.STEK_OPMAAK = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }).replace(/\*([^*\n]+)\*/g, "<em>$1</em>").replace(/\n/g, "<br>"); };
   document.querySelectorAll("[data-t]").forEach(function (el) { var v = i["t-" + el.dataset.t]; if (v !== undefined) el.innerHTML = window.STEK_OPMAAK(v); });
-  document.querySelectorAll("[data-b]").forEach(function (el) { var v = i["b-" + el.dataset.b]; if (v) el.setAttribute(el.tagName === "image" ? "href" : "src", v); });
+  document.querySelectorAll("[data-b]").forEach(function (el) { var v = i["b-" + el.dataset.b]; if (v) { el.removeAttribute("srcset"); el.setAttribute(el.tagName === "image" ? "href" : "src", v); } });
 })();

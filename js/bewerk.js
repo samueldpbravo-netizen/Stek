@@ -35,12 +35,12 @@
   function hulp(t) { balk.querySelector("[data-bw]").textContent = t; }
   function tel() { var n = Object.keys(w).length; balk.querySelector("[data-bewaar]").disabled = !n; hulp(n ? n + (n === 1 ? " aanpassing" : " aanpassingen") + " nog niet bewaard." : "Tik op een tekst of een foto met een rand."); }
   function foto(b, el, k) {
-    /* verkleinen in de browser: hooguit 1600 px. Zo verdwijnen ook de plaats en de gegevens die een gsm in de foto stopt */
+    /* verkleinen in de browser: hooguit 1600 px, de grote foto bovenaan 2400. Zo verdwijnen ook de plaats en de gegevens die een gsm in de foto stopt */
     var u = URL.createObjectURL(b), i = new Image(); i.onerror = function () { S.meld("Deze foto kan ik niet openen.", true); };
     i.onload = function () {
-      var s = Math.min(1, 1600 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement("canvas"), q = .84, d; c.width = Math.round(i.naturalWidth * s); c.height = Math.round(i.naturalHeight * s); var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0, c.width, c.height);
+      var s = Math.min(1, (el.dataset.b === "hero" ? 2400 : 1600) / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement("canvas"), q = .84, d; c.width = Math.round(i.naturalWidth * s); c.height = Math.round(i.naturalHeight * s); var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0, c.width, c.height);
       do { d = c.toDataURL("image/jpeg", q); q -= .1; } while (d.length > 1300000 && q > .3);
-      hulp("Foto opladen"); S.roep("/api/team/beeld", { data: d.split(",")[1] }).then(function (r) { w[k] = r.id; el.removeAttribute("srcset"); el.setAttribute(el.tagName === "image" ? "href" : "src", d); tel(); }, S.fout); URL.revokeObjectURL(u);
+      hulp("Foto opladen"); S.roep("/api/team/beeld", { data: d.split(",")[1] }).then(function (r) { w[k] = r.id; $$('[data-b="' + el.dataset.b + '"]').forEach(function (e) { e.removeAttribute("srcset"); e.setAttribute(e.tagName === "image" ? "href" : "src", d); }); tel(); }, S.fout); URL.revokeObjectURL(u);
     }; i.src = u;
   }
   function bewaar(knop) { if (document.activeElement) document.activeElement.blur(); knop.disabled = true; S.roep("/api/team/site", { wijzigingen: w }).then(function () { w = {}; was = {}; tel(); S.meld("Staat online"); }, function (f) { knop.disabled = false; S.fout(f); }); }

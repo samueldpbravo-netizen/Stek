@@ -34,10 +34,7 @@
   var open = VOLGORDE.filter(function (d) { return D.hours[d]; });
 
   /* ---------- Vacature en korte feiten ---------- */
-  if (!JOB.open) {
-    $("[data-vacature]").classList.add("closed");
-    $("[data-vacature-tekst]").textContent = "Nu geen vacature. Je mag je fiche toch sturen, voor later.";
-  }
+  $("[data-vacature]").hidden = JOB.open;
   $("[data-feit-wat]").textContent = cap(lijst(JOB.functies.map(function (f) { return f.naam.toLowerCase(); })).replace(/ en ([^ ]+)$/, " of $1"));
   (function () {
     var aaneen = open.every(function (d, i) { return i === 0 || d === open[i - 1] + 1; });
@@ -136,6 +133,9 @@
   var fout = $("[data-fout]");
 
   function radio(n) { var el = $('input[name="' + n + '"]:checked', form); return el ? el.value : ""; }
+  /* bij "Andere" typt iemand zelf de taal, met komma's als het er meer zijn */
+  function talen() { return vinkjes("taal").filter(Boolean).concat($("[data-andere]").checked ? form.elements.andere.value.split(/[,;]| en /).map(function (t) { return cap(t.trim()); }).filter(Boolean).slice(0, 5) : []); }
+  $("[data-andere]").addEventListener("change", function () { $("[data-andere-veld]").hidden = !this.checked; if (this.checked) form.elements.andere.focus(); });
   function vinkjes(n) { return $$('input[name="' + n + '"]:checked', form).map(function (i) { return i.value; }); }
   function veld(n) { return form.elements[n].value.trim(); }
   function datum(v) {
@@ -202,7 +202,7 @@
     var knop = $("button[type=submit]", form); knop.disabled = true;
     S.roep("/api/solliciteer", {
       naam: veld("naam"), tel: veld("tel"), mail: veld("mail"), functies: vinkjes("functie"), wanneer: gekozenDagen(), vakanties: vinkjes("vakantie"), vaak: radio("vaak"), vanaf: vanaf.value,
-      leeftijd: radio("leeftijd"), student: radio("student"), uren: radio("student") === "ja" ? veld("uren") : "", ervaring: radio("ervaring"), talen: vinkjes("taal"), waarom: veld("waarom"), bewaar: form.elements.bewaar.checked, website: veld("website")
+      leeftijd: radio("leeftijd"), student: radio("student"), uren: radio("student") === "ja" ? veld("uren") : "", ervaring: radio("ervaring"), talen: talen(), waarom: veld("waarom"), bewaar: form.elements.bewaar.checked, website: veld("website")
     }).then(function () {
       var kop = $(".solli-head"), kaart = $(".tag", form).cloneNode(true), vak = document.createElement("div");
       vak.className = "solli-klaar"; vak.innerHTML = '<div><h3>Je fiche ligt bij Stek</h3><p></p></div>';

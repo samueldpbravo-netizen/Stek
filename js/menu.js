@@ -9,14 +9,14 @@
   var ink = tabs.querySelector(".ink"), ids = D.menu.map(function (c) { return c.id; });
   var h = new Date().getHours(), current = h >= 11 && h < 15 ? "lunch" : "ontbijt";
 
-  tabs.insertAdjacentHTML("beforeend", D.menu.map(function (c) {
-    return '<button type="button" role="tab" id="tab-' + c.id + '" aria-controls="panel-' + c.id + '" data-cat="' + c.id + '">' + esc(c.name) + "</button>";
+  tabs.insertAdjacentHTML("beforeend", D.menu.map(function (c, i) {
+    return '<button type="button" role="tab" style="--k:' + (i + 1) + '" id="tab-' + c.id + '" aria-controls="panel-' + c.id + '" data-cat="' + c.id + '">' + esc(c.name) + "</button>";
   }).join(""));
 
   box.innerHTML = D.menu.map(function (c) {
     var body = "";
-    if (c.groups) body = '<div class="groepen">' + c.groups.map(function (g) { return "<div><h4>" + esc(g[0]) + "</h4><ul>" + g[1].map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul></div>"; }).join("") + "</div>";
-    if (c.items) body = '<ul class="gerechten">' + c.items.map(function (i) { return "<li><b>" + esc(i[0]) + "</b>" + (i[1] ? "<span>" + esc(i[1]) + "</span>" : "") + "</li>"; }).join("") + "</ul>";
+    if (c.groups) body = '<div class="groepen">' + c.groups.map(function (g, i) { return '<div><h4 style="--k:' + i * 3 + '">' + esc(g[0]) + "</h4><ul>" + g[1].map(function (n, k) { return '<li style="--k:' + (i * 3 + k + 1) + '">' + esc(n) + "</li>"; }).join("") + "</ul></div>"; }).join("") + "</div>";
+    if (c.items) body = '<ul class="gerechten">' + c.items.map(function (i, k) { return '<li style="--k:' + k * 2 + '"><b>' + esc(i[0]) + "</b>" + (i[1] ? "<span>" + esc(i[1]) + "</span>" : "") + "</li>"; }).join("") + "</ul>";
     if (c.drinks) body = '<div class="dranken"><img src="img/latte.jpg" alt="Een latte met latte art tussen groene bladeren" loading="lazy" width="1080" height="696"><div class="telling" data-telling>' +
       c.drinks.map(function (d, i) { return '<button type="button" data-soort="' + i + '" aria-controls="soort-' + i + '"><b>' + d.list.length + "</b> <span>" + esc(d.word) + "</span></button>"; }).join("") + '</div><div class="soorten">' +
       c.drinks.map(function (d, i) { return '<div class="soort' + (d.list.length > 6 ? " veel" : "") + '" id="soort-' + i + '" data-lijst="' + i + '"><ul>' + d.list.map(function (n, k) { return '<li style="--k:' + k + '">' + esc(n) + "</li>"; }).join("") + "</ul>" + (d.note ? "<p>" + esc(d.note) + "</p>" : "") + "</div>"; }).join("") + "</div></div>";

@@ -5,10 +5,13 @@
 
 /* Hero */
 .werk-hero { min-height: 0; padding: 56px 0 90px; }
-.werk-hero h1 { font-size: clamp(66px, 9.4vw, 158px); line-height: .86; }
+.werk-hero h1 { font-size: clamp(64px, 9vw, 152px); line-height: .9; font-variation-settings: "opsz" 96, "wdth" 79; letter-spacing: -.018em; }
 .werk-hero h1 em { font: italic 400 1.04em/1 var(--serif); letter-spacing: -.01em; color: var(--blad); }
 .werk-hero .mark { max-width: 520px; }
-.werk-hero .status.closed .dot { background: var(--klei); box-shadow: 0 0 0 4px rgba(165, 82, 47, .2); }
+.werk-hero .lead { max-width: 30ch; margin: 30px 0 34px; font-size: clamp(19px, 1.5vw, 23px); line-height: 1.5; color: var(--brown); }
+.werk-knop { padding: 17px 30px; font-size: 17.5px; opacity: 0; animation: up .9s 1.4s var(--ease) forwards; }
+.werk-hero .status { display: flex; width: fit-content; }
+.andere { max-width: 340px; margin-top: 6px; }
 
 /* Kort */
 .werk-feiten { background: var(--ink); color: var(--cream); }

@@ -14,7 +14,8 @@
     inst = z.reservatie;
     if (!inst.aan) { form.innerHTML = "<p>Online reserveren staat even uit. Bel ons op " + esc(D.phone) + ", of loop gewoon binnen.</p>"; $(".ticket").hidden = true; return; }
     var h = ""; for (var i = 1; i <= inst.maxPersonen; i++) h += knop("personen", i, i);
-    $("[data-personen]").innerHTML = h + '<p class="leeg">Met meer? Bel <a href="tel:' + esc(D.phoneIntl) + '">' + esc(D.phone) + "</a></p>";
+    $("[data-personen]").innerHTML = h + knop("personen", "meer", "Meer"); $("[data-personen]").classList.toggle("kort", inst.maxPersonen === 6);
+    $("[data-meer]").innerHTML = "<div><b>Met meer dan " + inst.maxPersonen + '?</b><span>Bel ons even, dan bekijken we het samen.</span></div><a class="btn btn-ink" href="tel:' + esc(D.phoneIntl) + '">' + esc(D.phone) + "</a>";
     $("[data-plek]").innerHTML = knop("plek", "binnen", "Binnen") + (inst.buiten ? knop("plek", "buiten", "Buiten") : "") + knop("plek", "maakt niet uit", "Maakt niet uit");
     form.personen.value = "2"; form.plek.value = "maakt niet uit"; teken();
     if (!open1(maand)) { maand = volgende(maand, 1); teken(); } bij();
@@ -49,7 +50,7 @@
     }, S.fout);
   }
   form.addEventListener("change", function (e) {
-    if (e.target.name === "personen") { k.personen = +e.target.value; uren(); }
+    if (e.target.name === "personen") { var veel = e.target.value === "meer"; $("[data-form-vak]").classList.toggle("meer", veel); $("[data-meer]").hidden = !veel; if (veel) return; k.personen = +e.target.value; uren(); }
     if (e.target.name === "uur") k.min = +e.target.value;
     if (e.target.name === "plek") k.plek = e.target.value;
     bij();

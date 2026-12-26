@@ -17,7 +17,7 @@
   function boodschap(t, p) { document.body.appendChild(S.maak('<main class="leeg-pagina"><h1 class="h1">' + esc(t) + "</h1><p>" + esc(p) + '</p><a class="btn btn-ink" href="welkom.html">Naar je kaart</a></main>')); }
   function fout(t) { boodschap("Dat lukte niet", t); }
 
-  var zaak, ik, P = null, groei = 0, doel = 0, eerste = true, wacht = null;
+  var zaak, ik, P = null, groei = 0, doel = 0, eerste = true, wacht = null, rij;
   var nieuw = hash === "#nieuw"; if (nieuw) history.replaceState(null, "", location.pathname);
 
   function stapVan(n) { var r = zaak.reis, s = r.stappen, L = s.length; if (!L) return null; if (n <= L) return s[n - 1]; var h = r.herbegin; return s[h - 1 + (n - h) % (L - h + 1)]; }
@@ -33,7 +33,7 @@
     var af = ik.vandaag && ik.bezoeken % Math.max(4, Math.min(8, zaak.reis.stappen.length)) === 0 && ik.bezoeken ? 1 : 0;
     var b = vak(ik.bezoeken - af), L = Math.max(4, Math.min(8, zaak.reis.stappen.length)), st = [];
     for (var i = 1; i <= L; i++) st.push(b + i === ik.volgend ? ik.stap : stapVan(b + i));
-    var n = ik.bezoeken - b;
+    var n = ik.bezoeken - b; rij = { na: b, st: st };
     if (P && P.b === b) { doel = n; return; }
     P = window.STEK_PLANT(st, { groot: 1.5, klein: .85, dicht: .8 }); P.b = b; P.omtrek(n);
     var box = $("[data-plant]"); box.textContent = ""; box.appendChild(P.svg);
@@ -57,9 +57,10 @@
       h = '<p class="eyebrow">Zeg dit aan de bar</p><p class="mijn-code">' + esc(ik.aanmelding.code) + "</p><p>" + (s ? "Voor jou vandaag: <b>" + esc(s.titel.toLowerCase()) + "</b>" + (s.uitleg ? ", " + esc(s.uitleg) : "") + "." : "Vandaag komt er een blad bij.") + '</p><button type="button" class="link" data-weg>Toch niet</button>' +
         (S.demo ? '<p class="demo-tip">In het voorbeeld: open het <a href="beheer.html#bar" target="_blank" rel="noopener">scherm aan de bar</a> en tik daar op Klopt.</p>' : "");
     } else {
-      h = '<p class="eyebrow">' + (n === 1 ? "Welkom" + esc(naam) : "Dag" + esc(naam) + ", dit is bezoek " + n) + '</p><h1 class="mijn-t">' + (s ? esc(s.titel) : "Een blad <em>erbij</em>") + "</h1><p>" + (s ? esc(s.uitleg) : volgendeTekst(n)) + '</p><button type="button" class="btn btn-klei mijn-hier" data-hier>Ik ben er</button><p class="mijn-klein">Tik hierop als je afrekent. ' + esc(zaak.reis.regel) + "</p>";
+      h = '<p class="eyebrow">' + (n === 1 ? "Welkom" + esc(naam) : "Dag" + esc(naam) + ", dit is bezoek " + n) + '</p><h1 class="mijn-t">' + (s ? esc(s.titel) : "Een blad <em>erbij</em>") + "</h1><p>" + (s ? esc(s.uitleg) : volgendeTekst(n)) + '</p><button type="button" class="btn btn-klei mijn-hier" data-hier>Ik ben er</button><p>Tik hierop als je afrekent.</p>';
     }
     $("[data-stand]").innerHTML = h;
+    $("[data-bezoeken]").innerHTML = '<h2>Je bezoeken</h2>' + window.STEK_KALENDER(rij.st, { na: rij.na, was: ik.bezoeken - rij.na, nu: ik.volgend }) + '<p class="mijn-klein">' + esc(zaak.reis.regel) + "</p>";
     $("[data-open]").innerHTML = ik.open.length ? '<section class="mijn-blok"><h2>Staat voor je klaar</h2><ul class="mijn-lijst">' + ik.open.map(function (o) { return "<li><b>" + esc(o.titel) + "</b><span>" + esc(o.uitleg) + ", tot " + S.datum(o.geldig_tot) + "</span></li>"; }).join("") + "</ul></section>" : "";
     var l = "";
     l += '<section class="mijn-blok"><h2>Je tafels</h2>' + (ik.reservaties.length ? '<ul class="mijn-lijst">' + ik.reservaties.map(function (r) { return "<li><b>" + S.datum(r.dag) + " om " + r.uur + "</b><span>" + r.personen + (r.personen === 1 ? " persoon" : " personen") + ' <button type="button" class="link" data-resweg="' + r.id + '">Annuleer</button></span></li>'; }).join("") + "</ul>" : "") + '<a class="btn btn-line" href="reserveren.html">Reserveer een tafel</a></section>';

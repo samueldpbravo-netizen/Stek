@@ -20,10 +20,12 @@
     <div class="film-korrel" aria-hidden="true"></div>
     <div class="film-plant" data-plant></div>
     <div class="film-kop">
-      <div class="segm" data-segm></div>
       <div class="film-merk"><span class="brand"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span>stek</span></span><button type="button" class="film-stop" data-stop aria-label="Pauze"></button></div>
     </div>
-    <div class="film-tekst" data-tekst aria-live="off"></div>
+    <div class="film-boven" data-boven>
+      <div data-strook></div>
+      <div class="film-tekst" data-tekst aria-live="off"></div>
+    </div>
     <div class="paneel" data-paneel>
       <div class="inloggen" data-inloggen="klant"></div>
       <p>Gratis. We bewaren je naam, je e-mailadres en wanneer je komt. <a href="privacy.html">Privacy</a></p>
@@ -31,13 +33,14 @@
   </section>
   <section class="hoe" aria-labelledby="hoe-t">
     <div class="wrap">
-      <h2 class="h2" id="hoe-t">Zo <em>werkt</em> het</h2>
-      <ol>
+      <h2 class="h2" id="hoe-t">Wat krijg je <em>wanneer?</em></h2>
+      <div data-kalender></div>
+      <ol class="zo">
         <li><div><b>Log in met één tik</b><span>Met Google of met een mail. Geen app en geen wachtwoord.</span></div></li>
         <li><div><b>Tik op "Ik ben er"</b><span>Je krijgt een cijfer. Dat zeg je aan de bar als je afrekent.</span></div></li>
         <li><div><b>Er komt een blad bij</b><span>En bij sommige bezoeken krijg je iets van ons.</span></div></li>
       </ol>
-      <div><ul class="lijstje" data-lijst></ul><p class="kleintjes" data-regel></p></div>
+      <p class="kleintjes" data-regel></p>
     </div>
   </section>
 </main>
@@ -47,6 +50,7 @@
 <script src="js/main.js"></script>
 <script src="js/systeem.js"></script>
 <script src="js/plant.js"></script>
+<script src="js/kalender.js"></script>
 <script src="js/welkom.js"></script>
 </body>
 </html>
