@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Werken bij Stek | Studentenjob in Gent</title>
-<meta name="description" content="Studentenjob bij Stek, breakfast & lunch in de Nederkouter in Gent. Kies wat je wil doen en wanneer je kan, en stuur je fiche via mail.">
+<meta name="description" content="Studentenjob bij Stek, breakfast & lunch in de Nederkouter in Gent. Kies wat je wil doen en wanneer je kan, en verstuur je fiche in twee minuten.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f4efe6">
+<meta name="theme-color" content="#efe6d7">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/systeem.css">
 <link rel="stylesheet" href="css/werken.css">
+<!-- ld --><!-- /ld -->
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -22,17 +24,18 @@
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<div class="demo" id="demo" role="note">Voorstel / demo door Samuel, <b>geen officiële website</b> van Stek. <button type="button" aria-label="Melding sluiten" data-close-demo>&times;</button></div>
+<div class="demo" id="demo" role="note">Voorstel van Samuel, <b>geen officiële site</b> van Stek. <button type="button" aria-label="Melding sluiten" data-close-demo>&times;</button></div>
 
 <nav class="nav" id="nav" aria-label="Hoofdmenu">
   <a class="brand" href="index.html" aria-label="Stek, naar de startpagina"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span>stek</span></a>
   <ul>
     <li><a href="index.html#kaart">Kaart</a></li>
     <li><a href="index.html#uren">Uren</a></li>
+    <li><a href="cadeaubon.html">Cadeaubon</a></li>
     <li><a href="index.html#langskomen">Langskomen</a></li>
     <li><a href="werken.html" aria-current="page">Werken</a></li>
   </ul>
-  <a class="btn btn-orange btn-sm" href="#solliciteer">Solliciteer</a>
+  <a class="btn btn-klei btn-sm" href="#solliciteer">Solliciteer</a>
 </nav>
 
 <header class="hero werk-hero" id="top">
@@ -42,9 +45,9 @@
       <p class="kicker">Werken bij Stek <span>Nederkouter 129, Gent</span></p>
       <h1>Werken bij <em>Stek</em></h1>
       <p class="def"><em>stek</em> (de): een stukje plant dat wortel schiet.</p>
-      <p class="lead">Koffie, ontbijt en lunch, zes dagen per week. Zoek je een studentenjob in Gent? Kies wat je wil doen en wanneer je kan.</p>
+      <p class="lead" data-t="werk-lead">Koffie, ontbijt en lunch, zes dagen per week. Zoek je een studentenjob in Gent? Kies wat je wil doen en wanneer je kan.</p>
       <div class="ctas">
-        <a class="btn btn-orange" href="#solliciteer"><svg aria-hidden="true"><use href="#i-pen"/></svg>Solliciteer</a>
+        <a class="btn btn-klei" href="#solliciteer"><svg aria-hidden="true"><use href="#i-pen"/></svg>Solliciteer</a>
         <a class="btn btn-line" href="index.html"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Naar de site</a>
       </div>
       <p class="status" data-vacature><span class="dot"></span><span data-vacature-tekst>We zoeken nu studenten</span></p>
@@ -52,7 +55,7 @@
     <div class="hero-mark">
       <svg class="mark" viewBox="-3 -3 186 178" role="img" aria-label="Het logo van Stek met de zaak vanbinnen erin">
         <defs><clipPath id="kite"><path d="M89 5 L152.5 105 L89.5 155.5 L33 103 C46 72 64 40 89 5 Z"/></clipPath></defs>
-        <g clip-path="url(#kite)" class="photo"><image href="img/binnen.jpg" x="20" y="0" width="140" height="175" preserveAspectRatio="xMidYMid slice"/></g>
+        <g clip-path="url(#kite)" class="photo"><image data-b="werk-hero" href="img/binnen.jpg" x="20" y="0" width="140" height="175" preserveAspectRatio="xMidYMid slice"/></g>
         <g class="lines" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
           <path class="l1" pathLength="1" d="M2.4 6.2 C60 5 120 3.6 177 3 C176.2 58 176.6 112 176 167 C118 164.4 60 161.6 3 159 C3.6 140 1.6 110 2.8 80 C3.6 54 2 30 2.4 6.2 Z"/>
           <path class="l2" pathLength="1" d="M89 5 L152.5 105 L89.5 155.5 L33 103 C46 72 64 40 89 5 Z"/>
@@ -80,7 +83,7 @@
           <p class="eyebrow">Solliciteren</p>
           <h2 class="h2" id="solli-title">Kies wat je wil doen en <em>wanneer je kan</em></h2>
         </div>
-        <p class="lead">Je fiche vult zich in terwijl je kiest. Klaar? Dan opent je mailprogramma met alles erin, naar Stek.</p>
+        <p class="lead">Je fiche vult zich in terwijl je kiest. Klaar? Dan ligt ze meteen bij Stek.</p>
       </div>
 
       <form class="solli-grid" data-form novalidate>
@@ -123,7 +126,14 @@
             <legend><span class="nr">3</span>Over jou</legend>
             <div class="velden">
               <label class="veld"><span>Naam</span><input type="text" name="naam" autocomplete="name" maxlength="80" required></label>
-              <label class="veld"><span>Leeftijd</span><input type="number" name="leeftijd" inputmode="numeric" min="15" max="99"></label>
+              <fieldset class="veld">
+                <legend>Ben je 18 of ouder?</legend>
+                <div class="chips">
+                  <label class="chip"><input type="radio" name="leeftijd" value="ja"><span>Ja</span></label>
+                  <label class="chip"><input type="radio" name="leeftijd" value="nee"><span>Nee</span></label>
+                </div>
+                <small>Voor de regels rond werkuren.</small>
+              </fieldset>
               <label class="veld"><span>Telefoon</span><input type="tel" name="tel" autocomplete="tel" maxlength="30" required></label>
               <label class="veld"><span>E-mail</span><input type="email" name="mail" autocomplete="email" maxlength="120"></label>
               <fieldset class="veld">
@@ -170,8 +180,10 @@
             </dl>
           </div>
           <p class="tag-fout" data-fout role="alert" hidden></p>
-          <button class="btn btn-orange" type="submit"><svg aria-hidden="true"><use href="#i-mail"/></svg>Verstuur via mail</button>
-          <p class="tag-noot">Je mailprogramma opent met je fiche erin. Heb je een cv? Zet het er als bijlage bij.</p>
+          <button class="btn btn-klei" type="submit"><svg aria-hidden="true"><use href="#i-mail"/></svg>Verstuur je fiche</button>
+          <label class="lok" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+          <label class="vink vink-klein"><input type="checkbox" name="bewaar"><span>Bewaar mijn fiche tot twee jaar, voor als er later plaats is.</span></label>
+          <p class="tag-noot">Anders wissen we ze na zes maanden. <a href="privacy.html">Privacy</a></p>
         </aside>
       </form>
     </div>
@@ -184,11 +196,11 @@
       <h2 class="h2 reveal" id="weten-title">Voor je <em>verstuurt</em></h2>
       <div class="rules">
         <article class="rule reveal"><span class="rule-ico"><svg aria-hidden="true"><use href="#i-pen"/></svg></span><h3>Studentencontract</h3><p>Als student werk je met een studentencontract. Hoeveel uren je dit jaar nog hebt, zie je in de app Student@work.</p></article>
-        <article class="rule reveal"><span class="rule-ico"><svg aria-hidden="true"><use href="#i-doc"/></svg></span><h3>Je cv</h3><p>Heb je er een, zet het als bijlage bij de mail die opent.</p></article>
-        <article class="rule reveal"><span class="rule-ico"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><h3>Je gegevens</h3><p>Je sollicitatie gaat als mail naar Stek en nergens anders heen. Deze site bewaart niets. Meer in de <a href="privacy.html">privacyverklaring</a>.</p></article>
+        <article class="rule reveal"><span class="rule-ico"><svg aria-hidden="true"><use href="#i-doc"/></svg></span><h3>Je cv</h3><p>Niet nodig om te versturen. Heb je er een, neem het mee naar het gesprek.</p></article>
+        <article class="rule reveal"><span class="rule-ico"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><h3>Je gegevens</h3><p>Alleen de eigenaar van Stek leest je fiche. Na zes maanden wissen we ze vanzelf. Meer in de <a href="privacy.html">privacyverklaring</a>.</p></article>
       </div>
       <div class="weten-cta reveal">
-        <a class="btn btn-orange" href="#solliciteer"><svg aria-hidden="true"><use href="#i-pen"/></svg>Naar je fiche</a>
+        <a class="btn btn-klei" href="#solliciteer"><svg aria-hidden="true"><use href="#i-pen"/></svg>Naar je fiche</a>
         <a class="btn btn-ghost" data-tel href="#"><svg aria-hidden="true"><use href="#i-phone"/></svg>09 224 06 51</a>
       </div>
     </div>
@@ -199,8 +211,8 @@
   <div class="wrap foot">
     <a class="foot-brand" href="index.html"><img src="img/logo-licht.svg" alt="Stek" width="90" height="86"></a>
     <p>Stek, breakfast & lunch<br>Nederkouter 129, 9000 Gent<br><a data-tel href="#">09 224 06 51</a> · <a data-mail href="#">info@stekgent.be</a></p>
-    <nav aria-label="Juridisch"><a href="werken.html" aria-current="page">Werken bij Stek</a><a href="juridische-info.html">Juridische info</a><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a></nav>
-    <p class="made">&copy; <span data-year>2027</span> Stek. Website: voorstel van Samuel.</p>
+    <nav aria-label="Onderaan"><a href="info.html">Alles over Stek</a><a href="werken.html" aria-current="page">Werken bij Stek</a><a href="juridische-info.html">Juridische info</a><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a></nav>
+    <p class="made">&copy; <span data-year>2027</span> Stek. Website: voorstel van Samuel. <a href="beheer.html">Beheer</a></p>
   </div>
 </footer>
 
@@ -210,19 +222,10 @@
   <a href="index.html"><svg aria-hidden="true"><use href="#i-leaf"/></svg>De site</a>
 </nav>
 
-<dialog class="mail-venster" id="venster-mail" aria-labelledby="mail-t">
-  <div class="mail-box">
-    <button type="button" class="bar-close" data-sluit aria-label="Sluiten">&times;</button>
-    <p class="eyebrow">Demo</p>
-    <h3 id="mail-t">Deze mail krijgt Stek</h3>
-    <p class="mail-aan" data-mail-aan></p>
-    <pre data-mail-tekst></pre>
-    <p class="small">Dit is een demo. Op de echte site opent hier je mailprogramma met deze tekst klaar.</p>
-  </div>
-</dialog>
-
 <script src="js/data.js"></script>
+<script src="js/instelling.js"></script>
 <script src="js/main.js"></script>
+<script src="js/systeem.js"></script>
 <script src="js/werken.js"></script>
 </body>
 </html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Cadeaubon | Stek Gent</title>
+<meta name="description" content="Geef een cadeaubon van Stek in Gent. Je maakt hem online en betaalt aan de bar.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#efe6d7">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/systeem.css">
+</head>
+<body class="">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-leaf" viewBox="0 0 180 172"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M89 5 L152.5 105 L89.5 155.5 L33 103 C46 72 64 40 89 5 Z"/><path d="M89.5 5 L90 166"/><path d="M90 111 L133 75"/></g></symbol></svg>
+<div class="demo" id="demo" role="note">Voorstel van Samuel, <b>geen officiële site</b> van Stek. <button type="button" aria-label="Melding sluiten" data-close-demo>&times;</button></div>
+
+<nav class="nav" id="nav" aria-label="Hoofdmenu">
+  <a class="brand" href="index.html" aria-label="Stek, naar de startpagina"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span>stek</span></a>
+  <ul>
+    <li><a href="index.html#kaart">Kaart</a></li>
+    <li><a href="index.html#uren">Uren</a></li>
+    <li><a href="cadeaubon.html">Cadeaubon</a></li>
+    <li><a href="index.html#langskomen">Langskomen</a></li>
+    <li><a href="werken.html">Werken</a></li>
+  </ul>
+  <span class="nav-r"><a class="nav-kaart" href="mijn.html"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Mijn kaart</a><a class="btn btn-ink btn-sm" data-booking href="reserveren.html">Reserveer</a></span>
+</nav>
+
+<main class="res wrap">
+  <header class="res-kop"><p class="eyebrow">Cadeaubon</p><h1 class="h1">Geef een <em>ochtend</em> cadeau</h1></header>
+  <div class="res-grid bon-grid" data-form-vak>
+    <form class="res-form" data-form novalidate>
+      <fieldset class="veld"><legend>Hoeveel?</legend><div class="keuzes" data-bedragen></div><div class="ander" data-ander hidden><input name="ander" inputmode="numeric" aria-label="Ander bedrag in euro" placeholder="Bedrag in euro"></div></fieldset>
+      <fieldset class="veld"><legend>Welke kaart?</legend><div class="keuzes" data-stijl></div></fieldset>
+      <div class="res-velden">
+        <label class="veld"><span>Voor</span><input name="voor" maxlength="40" required></label>
+        <label class="veld"><span>Van</span><input name="van" maxlength="40" required></label>
+        <label class="veld res-breed"><span>Je boodschap</span><textarea name="boodschap" maxlength="300" rows="3"></textarea></label>
+        <label class="veld"><span>Jouw e-mail</span><input name="email" type="email" maxlength="160" required autocomplete="email"></label>
+        <label class="veld"><span>E-mail van je vriend of vriendin</span><input name="ontvanger" type="email" maxlength="160" autocomplete="off"><small>Mag leeg blijven. Dan geef je hem zelf.</small></label>
+        <label class="lok" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <p class="fout" data-fout role="alert" hidden></p>
+      <button class="btn btn-klei">Maak de bon</button>
+      <p class="kleintjes">Je betaalt aan de bar, niet online. De bon is daarna twee jaar geldig en mag in stukken op. Niet in te ruilen voor geld. We gebruiken de adressen alleen voor deze bon. <a href="privacy.html">Privacy</a></p>
+    </form>
+    <div class="bon-zij"><div data-voorbeeld></div></div>
+  </div>
+  <div data-klaar hidden></div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="foot-brand" href="index.html"><img src="img/logo-licht.svg" alt="Stek" width="90" height="86"></a>
+    <p>Stek, breakfast &amp; lunch<br>Nederkouter 129, 9000 Gent<br><a data-tel href="#">09 224 06 51</a> · <a data-mail href="#">info@stekgent.be</a></p>
+    <nav aria-label="Onderaan"><a href="info.html">Alles over Stek</a><a href="werken.html">Werken bij Stek</a><a href="juridische-info.html">Juridische info</a><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a></nav>
+    <p class="made">&copy; <span data-year>2027</span> Stek. Website: voorstel van Samuel. <a href="beheer.html">Beheer</a></p>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/instelling.js"></script>
+<script src="js/main.js"></script>
+<script src="js/systeem.js"></script>
+<script src="js/bonkaart.js"></script>
+<script src="js/cadeaubon.js"></script>
+</body>
+</html>

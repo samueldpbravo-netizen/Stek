@@ -16,8 +16,8 @@
     if (ss("stek-demo") === "x") demo.remove();
     $$("[data-close-demo]").forEach(function (b) { b.addEventListener("click", function () { demo.remove(); ss("stek-demo", "x"); }); });
   }
-  $$("[data-booking]").forEach(function (a) { a.href = D.booking; });
-  $$("[data-gift]").forEach(function (a) { a.href = D.giftcards; });
+  function naar(s, url) { $$(s).forEach(function (a) { a.href = url; if (/^https?:/.test(url)) { a.target = "_blank"; a.rel = "noopener"; } }); }
+  naar("[data-booking]", D.booking); naar("[data-gift]", D.giftcards);
   $$("[data-maps]").forEach(function (a) { a.href = D.maps; });
   $$("[data-tel]").forEach(function (a) { a.href = "tel:" + D.phoneIntl; });
   $$("[data-mail]").forEach(function (a) { a.href = "mailto:" + D.email; });

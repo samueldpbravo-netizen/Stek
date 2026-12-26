@@ -12,8 +12,9 @@ window.STEK = {
   email: "info@stekgent.be",
   instagram: "https://www.instagram.com/stekgent/",
   maps: "https://www.google.com/maps/search/?api=1&query=Stek+Nederkouter+129+9000+Gent",
-  booking: "https://bookings.zenchef.com/results?rid=382109",
-  giftcards: "https://shop.zenchef.com/?active-collection=vouchers&collections=vouchers&shop-id=sh_c299db46-b4d8-440e-8707-7595e3fc8af3&language=nl&primary-color=565654",
+  /* Onze eigen pagina's. Neemt de zaak alleen de website, dan komt hier de link van hun eigen dienst. */
+  booking: "reserveren.html",
+  giftcards: "cadeaubon.html",
 
   /* 0 = zondag ... 6 = zaterdag. null = gesloten. */
   hours: { 0: null, 1: ["09:00", "16:00"], 2: ["09:00", "16:00"], 3: ["09:00", "16:00"], 4: ["09:00", "16:00"], 5: ["09:00", "16:00"], 6: ["09:00", "16:00"] },

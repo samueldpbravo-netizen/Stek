@@ -4,36 +4,55 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Cookies | Stek</title>
+<meta name="description" content="Welke cookies de site van Stek gebruikt.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f4efe6">
+<meta name="theme-color" content="#efe6d7">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/systeem.css">
 </head>
-<body>
+<body class="">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-leaf" viewBox="0 0 180 172"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M89 5 L152.5 105 L89.5 155.5 L33 103 C46 72 64 40 89 5 Z"/><path d="M89.5 5 L90 166"/><path d="M90 111 L133 75"/></g></symbol></svg>
-<div class="demo" id="demo" role="note">Voorstel / demo door Samuel, <b>geen officiële website</b> van Stek. <button type="button" aria-label="Melding sluiten" data-close-demo>&times;</button></div>
+<div class="demo" id="demo" role="note">Voorstel van Samuel, <b>geen officiële site</b> van Stek. <button type="button" aria-label="Melding sluiten" data-close-demo>&times;</button></div>
+
 <nav class="nav" id="nav" aria-label="Hoofdmenu">
   <a class="brand" href="index.html" aria-label="Stek, naar de startpagina"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span>stek</span></a>
-  <a class="btn btn-ink btn-sm" data-booking href="#" target="_blank" rel="noopener">Reserveer</a>
+  <ul>
+    <li><a href="index.html#kaart">Kaart</a></li>
+    <li><a href="index.html#uren">Uren</a></li>
+    <li><a href="cadeaubon.html">Cadeaubon</a></li>
+    <li><a href="index.html#langskomen">Langskomen</a></li>
+    <li><a href="werken.html">Werken</a></li>
+  </ul>
+  <span class="nav-r"><a class="nav-kaart" href="mijn.html"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Mijn kaart</a><a class="btn btn-ink btn-sm" data-booking href="reserveren.html">Reserveer</a></span>
 </nav>
+
 <main class="legal"><div class="wrap">
 <a class="back" href="index.html">Terug naar de website</a>
 <h1>Cookies</h1>
-<p>Deze website gebruikt geen cookies. Er zijn geen trackers, geen advertenties en geen statistieken die je volgen.</p>
-<h2>Wat wel?</h2>
-<p>Sluit je de melding bovenaan, dan onthoudt je browser dat tot je het venster sluit (sessionStorage). Daar staat niets in over jou.</p>
+<p>Er zijn geen trackers, geen advertenties en geen statistieken die je volgen. Daarom zie je hier ook geen vraag om iets te aanvaarden.</p>
+<h2>Als je inlogt</h2>
+<p>Dan zet de site één cookie, zodat je ingelogd blijft. Zonder die cookie werkt je kaart niet. Bij gasten blijft ze een jaar staan, bij het team twee weken. Log je uit, dan is ze weg.</p>
+<p>Tijdens het inloggen met Google staat er tien minuten lang een tweede cookie, om na te kijken dat jij het bent die terugkomt.</p>
+<h2>In je browser</h2>
+<p>Sluit je een melding, dan onthoudt je browser dat tot je het venster sluit. Daar staat niets in over jou.</p>
 <h2>Links naar andere sites</h2>
-<p>De knoppen om te reserveren en voor cadeaubonnen openen Zenchef. De knop voor de route opent Google Maps, de knop voor Instagram opent Instagram. Daar gelden hun eigen regels over cookies.</p>
+<p>De knop voor de route opent Google Maps, de knop voor Instagram opent Instagram. Daar gelden hun eigen regels.</p>
+
 </div></main>
+
 <footer>
   <div class="wrap foot">
     <a class="foot-brand" href="index.html"><img src="img/logo-licht.svg" alt="Stek" width="90" height="86"></a>
-    <p>Stek, breakfast & lunch<br>Nederkouter 129, 9000 Gent<br><a data-tel href="#">09 224 06 51</a> · <a data-mail href="#">info@stekgent.be</a></p>
-    <nav aria-label="Juridisch"><a href="werken.html">Werken bij Stek</a><a href="juridische-info.html">Juridische info</a><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a></nav>
-    <p class="made">&copy; <span data-year>2027</span> Stek. Website: voorstel van Samuel.</p>
+    <p>Stek, breakfast &amp; lunch<br>Nederkouter 129, 9000 Gent<br><a data-tel href="#">09 224 06 51</a> · <a data-mail href="#">info@stekgent.be</a></p>
+    <nav aria-label="Onderaan"><a href="info.html">Alles over Stek</a><a href="werken.html">Werken bij Stek</a><a href="juridische-info.html">Juridische info</a><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a></nav>
+    <p class="made">&copy; <span data-year>2027</span> Stek. Website: voorstel van Samuel. <a href="beheer.html">Beheer</a></p>
   </div>
 </footer>
+
 <script src="js/data.js"></script>
+<script src="js/instelling.js"></script>
 <script src="js/main.js"></script>
+<script src="js/systeem.js"></script>
 </body>
 </html>

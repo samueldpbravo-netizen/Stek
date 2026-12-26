@@ -1,0 +1,2 @@
+/* Laadscherm alleen bij het openen van de startpagina. Staat in de <head>, dus voor de pagina tekent. */
+(function (d, l) { try { if (matchMedia("(prefers-reduced-motion: reduce)").matches || l.hash || l.search || (performance.getEntriesByType("navigation")[0] || {}).type === "back_forward" || document.referrer.indexOf(l.origin + l.pathname.replace(/[^\/]*$/, "")) === 0) return; d.classList.add("laadt", "metlaad"); setTimeout(function () { d.classList.remove("laadt"); }, 6500); } catch (e) { /* dan gewoon geen laadscherm */ } })(document.documentElement, location);

@@ -4,14 +4,14 @@
 .laadt .laad { pointer-events: auto; touch-action: none; }
 /* de hero wacht tot het laadscherm opengaat */
 .laadt .hero, .laadt .hero *, .laadt .hero *::before, .laadt .hero *::after { animation-play-state: paused !important; }
-/* groen scherm, het blad heeft al de kleur van de site: als het groeit, staat u erin */
-.laad { background: var(--green-2); color: var(--cream); }
+/* bruin scherm, het blad heeft al de kleur van de site: als het groeit, staat u erin */
+.laad { background: #4a3324; color: var(--cream); }
 .laad .teken { width: min(40vw, 27vh, 280px); height: auto; overflow: visible; }
 .laad [pathLength] { stroke-dasharray: 1 1.2; stroke-dashoffset: 1; }
-.laad .water { fill: #6d9468; opacity: 0; }
+.laad .water { fill: #b98f5f; opacity: 0; }
 .laad .blad { fill: var(--cream); stroke: var(--cream); }
-.laad [data-nerf], .laad [data-steel].in { stroke: var(--green-2); }
-.laad .venster { display: none; position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--green-2); }
+.laad [data-nerf], .laad [data-steel].in { stroke: #4a3324; }
+.laad .venster { display: none; position: absolute; inset: 0; width: 100%; height: 100%; fill: #4a3324; }
 .laad.venster-open { background: none; }
 .laad.venster-open .teken { opacity: 0; transition: opacity .18s ease; }
 /* na het laadscherm hoeft de opening niet meer te wachten */

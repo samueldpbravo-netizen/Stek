@@ -1,13 +1,11 @@
-/* Werken bij Stek: kies functie en dagdelen, je fiche (een plantlabel) vult zich in, versturen opent een mail. */
+/* Werken bij Stek: kies functie en dagdelen, je fiche (een plantlabel) vult zich in en gaat naar het beheer. */
 (function () {
   "use strict";
-  var D = window.STEK;
+  var D = window.STEK, S = window.STEK_SYS;
 
-  /* ===== Pas dit aan ===== */
+  /* De functies en of er een vacature is, komen uit het beheer. Dit is wat er staat als dat niet lukt */
   var JOB = {
-    email: D.email,   /* waar sollicitaties naartoe gaan */
-    demo: true,       /* true: toon de mail in een venster. false: open het mailprogramma. */
-    open: true,       /* false: "Nu geen vacature", sturen kan nog altijd */
+    open: true,
     functies: [
       { naam: "Zaal en terras", uitleg: "Gasten helpen, afruimen en tafels klaarzetten, binnen en op het terras." },
       { naam: "Koffiebar", uitleg: "Koffie, thee en de andere drankjes maken." },
@@ -28,6 +26,9 @@
   function lijst(a) { return a.length <= 1 ? a.join("") : a.slice(0, -1).join(", ") + " en " + a[a.length - 1]; }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
+  S.roep("/api/zaak").then(function (z) { if (z.jobs) { JOB.open = z.jobs.open; if (z.jobs.functies.length) JOB.functies = z.jobs.functies; } }, function () { /* dan de vaste lijst */ }).then(begin);
+
+  function begin() {
   var form = $("[data-form]");
   if (!form) return;
   var open = VOLGORDE.filter(function (d) { return D.hours[d]; });
@@ -194,47 +195,23 @@
     return !nodig.length;
   }
 
-  /* ---------- Mail ---------- */
-  function mail() {
-    var naam = veld("naam");
-    var r = ["Hallo Stek,", "", "Ik wil graag bij jullie werken.", ""];
-    r.push("Functie: " + vinkjes("functie").join(", "));
-    var dagen = gekozenDagen();
-    if (dagen.length) r.push("Wanneer: " + dagen.join(", "));
-    if (vinkjes("vakantie").length) r.push("In de vakanties: " + lijst(vinkjes("vakantie").map(function (v) { return v.toLowerCase(); })));
-    if (radio("vaak")) r.push("Hoe vaak: " + radio("vaak"));
-    if (vanaf.value) r.push("Vanaf: " + datum(vanaf.value));
-    if (radio("student")) r.push("Student: " + radio("student") + (radio("student") === "ja" && veld("uren") ? " (nog " + veld("uren") + " uur op Student@work)" : ""));
-    if (radio("ervaring")) r.push("Ervaring in de horeca: " + radio("ervaring"));
-    if (vinkjes("taal").length) r.push("Talen: " + lijst(vinkjes("taal")));
-    if (veld("waarom")) r.push("", "Waarom Stek: " + veld("waarom"));
-    r.push("", "Naam: " + naam);
-    if (veld("leeftijd")) r.push("Leeftijd: " + veld("leeftijd"));
-    r.push("Telefoon: " + veld("tel"));
-    if (veld("mail")) r.push("E-mail: " + veld("mail"));
-    r.push("", "Groeten,", naam);
-    return { onderwerp: "Sollicitatie van " + naam + ": " + vinkjes("functie").join(", ").toLowerCase(), tekst: r.join("\n") };
-  }
-
-  var venster = $("#venster-mail");
-  var terug = null;
-  $$("[data-sluit]", venster).forEach(function (b) { b.addEventListener("click", function () { venster.close(); }); });
-  venster.addEventListener("click", function (e) { if (e.target === venster) venster.close(); });
-  venster.addEventListener("close", function () { if (terug && terug.focus) terug.focus(); });
-
+  /* ---------- Versturen ---------- */
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!controle()) { fout.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); return; }
-    var m = mail();
-    if (JOB.demo) {
-      terug = document.activeElement;
-      $("[data-mail-aan]").textContent = "Aan: " + JOB.email + " · Onderwerp: " + m.onderwerp;
-      $("[data-mail-tekst]").textContent = m.tekst;
-      venster.showModal();
-    } else {
-      location.href = "mailto:" + JOB.email + "?subject=" + encodeURIComponent(m.onderwerp) + "&body=" + encodeURIComponent(m.tekst);
-    }
+    var knop = $("button[type=submit]", form); knop.disabled = true;
+    S.roep("/api/solliciteer", {
+      naam: veld("naam"), tel: veld("tel"), mail: veld("mail"), functies: vinkjes("functie"), wanneer: gekozenDagen(), vakanties: vinkjes("vakantie"), vaak: radio("vaak"), vanaf: vanaf.value,
+      leeftijd: radio("leeftijd"), student: radio("student"), uren: radio("student") === "ja" ? veld("uren") : "", ervaring: radio("ervaring"), talen: vinkjes("taal"), waarom: veld("waarom"), bewaar: form.elements.bewaar.checked, website: veld("website")
+    }).then(function () {
+      var kop = $(".solli-head"), kaart = $(".tag", form).cloneNode(true), vak = document.createElement("div");
+      vak.className = "solli-klaar"; vak.innerHTML = '<div><h3>Je fiche ligt bij Stek</h3><p></p></div>';
+      $("p", vak).textContent = "Dankjewel, " + veld("naam").split(" ")[0] + ". " + (veld("mail") ? "Je krijgt een mail als bewijs. " : "") + "Stek belt of mailt je zelf.";
+      if (S.demo) $("div", vak).insertAdjacentHTML("beforeend", '<p class="demo-tip">In het voorbeeld: kijk in <a href="beheer.html#sollicitaties" target="_blank" rel="noopener">het beheer bij Sollicitaties</a>.</p>');
+      vak.appendChild(kaart); form.replaceWith(vak); if (kop) kop.hidden = true; vak.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+    }, function (f) { knop.disabled = false; fout.hidden = false; fout.textContent = f.message; });
   });
 
   bijwerken();
+  }
 })();
