@@ -43,7 +43,7 @@
     $("[data-feit-wanneer]").textContent = dagen;
     $("[data-feit-uren]").textContent = zelfde ? D.hours[open[0]][0] + " tot " + D.hours[open[0]][1] : "uren verschillen per dag";
     var dicht = VOLGORDE.filter(function (d) { return !D.hours[d]; }).map(function (d) { return DAGEN[d]; });
-    $("[data-dagdeel-uitleg]").textContent = "Tik op de dagdelen die je kan werken. Stek opent om " + D.hours[open[0]][0] + " en sluit om " + D.hours[open[0]][1] + "." + (dicht.length ? " Op " + lijst(dicht) + " is Stek dicht." : "");
+    $("[data-dagdeel-uitleg]").textContent = "Stek opent om " + D.hours[open[0]][0] + " en sluit om " + D.hours[open[0]][1] + "." + (dicht.length ? " Op " + lijst(dicht) + " is Stek dicht." : "");
   })();
 
   /* ---------- Functies ---------- */
@@ -206,12 +206,15 @@
     }).then(function () {
       var kop = $(".solli-head"), kaart = $(".tag", form).cloneNode(true), vak = document.createElement("div");
       vak.className = "solli-klaar"; vak.innerHTML = '<div><h3>Je fiche ligt bij Stek</h3><p></p></div>';
-      $("p", vak).textContent = "Dankjewel, " + veld("naam").split(" ")[0] + ". " + (veld("mail") ? "Je krijgt een mail als bewijs. " : "") + "Stek belt of mailt je zelf.";
-      if (S.demo) $("div", vak).insertAdjacentHTML("beforeend", '<p class="demo-tip">In het voorbeeld: kijk in <a href="beheer.html#sollicitaties" target="_blank" rel="noopener">het beheer bij Sollicitaties</a>.</p>');
+      $("p", vak).textContent = "Dankjewel, " + veld("naam").split(" ")[0] + ". " + "Stek belt of mailt je zelf.";
+      if (S.demo) $("div", vak).insertAdjacentHTML("beforeend", '<p class="demo-tip">Je fiche staat al in <a href="beheer.html#sollicitaties" target="_blank" rel="noopener">het beheer, bij Sollicitaties</a>.</p>');
       vak.appendChild(kaart); form.replaceWith(vak); if (kop) kop.hidden = true; vak.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
     }, function (f) { knop.disabled = false; fout.hidden = false; fout.textContent = f.message; });
   });
 
   bijwerken();
+  /* de vakjes zijn pas nu gemaakt, dus nu mogen ze ook binnenkomen bij het scrollen */
+  $$(".rol", functieBox).forEach(function (l, i) { l.classList.add("tik"); l.style.setProperty("--k", i); }); $$(".dag", week).forEach(function (l, i) { l.classList.add("blaadje"); l.style.setProperty("--k", i); });
+  if (window.STEK_BINNEN) window.STEK_BINNEN($$(".tik, .blaadje"));
   }
 })();

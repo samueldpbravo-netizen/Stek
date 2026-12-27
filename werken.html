@@ -10,10 +10,18 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/systeem.css">
+<link rel="stylesheet" href="css/binnen.css">
 <link rel="stylesheet" href="css/werken.css">
+<link rel="stylesheet" href="css/laadwerk.css">
+<script src="js/kopwerk.js"></script>
 <!-- ld --><!-- /ld -->
 </head>
-<body>
+<body class="werk">
+<div class="lw" data-lw aria-hidden="true">
+  <svg class="lw-vlak" preserveAspectRatio="none"><path data-lw-vlak/></svg>
+  <div class="lw-rij" data-lw-rij></div>
+</div>
+<!-- /laad -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-leaf" viewBox="0 0 180 172"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M89 5 L152.5 105 L89.5 155.5 L33 103 C46 72 64 40 89 5 Z"/><path d="M89.5 5 L90 166"/><path d="M90 111 L133 75"/></g></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 3h3.5l1.8 4.6-2.3 1.5a11 11 0 0 0 6 6l1.5-2.3L20 14.5V18a2.5 2.5 0 0 1-2.7 2.5A16.5 16.5 0 0 1 3.5 5.7 2.5 2.5 0 0 1 5 3z"/></symbol>
@@ -31,21 +39,20 @@
   <ul>
     <li><a href="index.html#kaart">Kaart</a></li>
     <li><a href="index.html#uren">Uren</a></li>
-    <li><a href="cadeaubon.html">Cadeaubon</a></li>
     <li><a href="index.html#langskomen">Langskomen</a></li>
     <li><a href="werken.html" aria-current="page">Werken</a></li>
   </ul>
   <a class="btn btn-klei btn-sm" href="#solliciteer">Solliciteer</a>
 </nav>
 
-<header class="hero werk-hero" id="top">
+<header class="hero werk-hero" id="top" data-werkhero>
   <div class="dapple" aria-hidden="true" data-dapple></div>
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <h1>Werken bij <em>Stek</em></h1>
+      <h1 data-woord data-t="werk-titel">Werken bij <em>Stek</em></h1>
       <p class="lead" data-t="werk-lead">Kies wat je wil doen en wanneer je kan. Past het, dan spreken we af voor een gesprek.</p>
-      <a class="btn btn-klei werk-knop" href="#solliciteer"><svg aria-hidden="true"><use href="#i-pen"/></svg>Solliciteer</a>
-      <p class="status closed" data-vacature hidden><span class="dot"></span>Nu geen vacature. Je mag je fiche toch sturen, voor later.</p>
+      <a class="btn btn-klei werk-knop" href="#solliciteer"><svg aria-hidden="true"><use href="#i-pen"/></svg><span data-t="werk-knop">Solliciteer</span></a>
+      <p class="status closed" data-vacature hidden><span class="dot"></span><span data-t="werk-geen">Nu geen vacature. Je mag je fiche toch sturen, voor later.</span></p>
     </div>
     <div class="hero-mark">
       <svg class="mark" viewBox="-3 -3 186 178" role="img" aria-label="Het logo van Stek met de zaak vanbinnen erin">
@@ -62,8 +69,8 @@
   </div>
 </header>
 
-<section class="werk-feiten" aria-label="Kort">
-  <dl class="wrap feiten">
+<section class="werk-feiten" aria-label="Kort" data-rand="heuvel">
+  <dl class="wrap feiten rij">
     <div><dt>Wat</dt><dd data-feit-wat>Zaal, koffiebar of keuken</dd></div>
     <div><dt>Wanneer</dt><dd data-feit-wanneer>Ma tot za</dd><dd class="sub" data-feit-uren>09:00 tot 16:00</dd></div>
     <div><dt>Waar</dt><dd>Nederkouter 129</dd><dd class="sub">9000 Gent</dd></div>
@@ -71,27 +78,27 @@
 </section>
 
 <main>
-  <section class="sec solli" id="solliciteer" aria-labelledby="solli-title">
+  <section class="sec solli" data-rand="laken" id="solliciteer" aria-labelledby="solli-title">
     <div class="wrap">
       <div class="solli-head">
         <div>
-          <p class="eyebrow">Solliciteren</p>
-          <h2 class="h2" id="solli-title">Kies wat je wil doen en <em>wanneer je kan</em></h2>
+          <p class="eyebrow" data-t="solli-oog">Solliciteren</p>
+          <h2 class="h2" id="solli-title" data-woord data-t="solli-titel">Kies wat je wil doen en <em>wanneer je kan</em></h2>
         </div>
-        <p class="lead">Je fiche vult zich in terwijl je kiest. Klaar? Dan ligt ze meteen bij Stek.</p>
+        <p class="lead reveal" data-t="solli-lead">Je fiche vult zich in terwijl je kiest. Klaar? Dan ligt ze meteen bij Stek.</p>
       </div>
 
       <form class="solli-grid" data-form novalidate>
         <div class="stappen">
           <fieldset class="stap">
-            <legend><span class="nr">1</span>Wat wil je doen?</legend>
-            <p class="hint">Kies er een of meer.</p>
+            <legend class="stap-kop"><span class="nr">1</span><span data-woord data-t="stap-wat">Wat wil je doen?</span></legend>
+            <p class="hint" data-t="hint-wat">Kies er een of meer.</p>
             <div class="rollen" data-functies></div>
           </fieldset>
 
           <fieldset class="stap">
-            <legend><span class="nr">2</span>Wanneer kan je?</legend>
-            <p class="hint" data-dagdeel-uitleg>Tik op de dagdelen die je kan werken. Op zondag is Stek dicht.</p>
+            <legend class="stap-kop"><span class="nr">2</span><span data-woord data-t="stap-wanneer">Wanneer kan je?</span></legend>
+            <p class="hint"><span data-t="hint-wanneer">Tik op de dagdelen die je kan werken.</span> <span data-dagdeel-uitleg></span></p>
             <div class="week-kies" data-weekkies role="group" aria-label="Dagdelen"></div>
             <div class="snel">
               <button type="button" data-snel="za">Alle zaterdagen</button>
@@ -99,7 +106,7 @@
               <button type="button" data-snel="alles">Alles</button>
               <button type="button" data-snel="niets">Wissen</button>
             </div>
-            <div class="velden">
+            <div class="velden veld-in">
               <fieldset class="veld veld--breed">
                 <legend>In de vakanties</legend>
                 <div class="chips" data-vakanties></div>
@@ -118,8 +125,8 @@
           </fieldset>
 
           <fieldset class="stap">
-            <legend><span class="nr">3</span>Over jou</legend>
-            <div class="velden">
+            <legend class="stap-kop"><span class="nr">3</span><span data-woord data-t="stap-jou">Over jou</span></legend>
+            <div class="velden veld-in">
               <label class="veld"><span>Naam</span><input type="text" name="naam" autocomplete="name" maxlength="80" required></label>
               <fieldset class="veld">
                 <legend>Ben je 18 of ouder?</legend>
@@ -162,7 +169,7 @@
           </fieldset>
         </div>
 
-        <aside class="tag-wrap" aria-label="Je fiche">
+        <aside class="tag-wrap prik" aria-label="Je fiche">
           <div class="tag" data-tag>
             <span class="tag-gat" aria-hidden="true"></span>
             <p class="tag-kop"><span><svg aria-hidden="true"><use href="#i-leaf"/></svg>Stekje</span><span data-tag-nr>nr. 00.00</span></p>
@@ -186,18 +193,18 @@
     </div>
   </section>
 
-  <section class="sec weten werk-weten" aria-labelledby="weten-title">
+  <section class="sec weten werk-weten" data-rand="berg" aria-labelledby="weten-title">
     <div class="dapple dark" aria-hidden="true" data-dapple></div>
     <div class="wrap">
-      <p class="eyebrow">Goed om te weten</p>
-      <h2 class="h2 reveal" id="weten-title">Voor je <em>verstuurt</em></h2>
-      <div class="rules">
-        <article class="rule reveal"><span class="rule-ico"><svg aria-hidden="true"><use href="#i-pen"/></svg></span><h3>Studentencontract</h3><p>Als student werk je met een studentencontract. Hoeveel uren je dit jaar nog hebt, zie je in de app Student@work.</p></article>
-        <article class="rule reveal"><span class="rule-ico"><svg aria-hidden="true"><use href="#i-doc"/></svg></span><h3>Je cv</h3><p>Niet nodig om te versturen. Heb je er een, neem het mee naar het gesprek.</p></article>
-        <article class="rule reveal"><span class="rule-ico"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><h3>Je gegevens</h3><p>Alleen de eigenaar van Stek leest je fiche. Na zes maanden wissen we ze vanzelf. Meer in de <a href="privacy.html">privacyverklaring</a>.</p></article>
+      <p class="eyebrow" data-t="wetenw-oog">Goed om te weten</p>
+      <h2 class="h2" id="weten-title" data-woord data-t="wetenw-titel">Voor je <em>verstuurt</em></h2>
+      <div class="rules kaartjes">
+        <article class="rule"><span class="rule-ico"><svg aria-hidden="true"><use href="#i-pen"/></svg></span><h3 data-t="regel1-kop">Studentencontract</h3><p data-t="regel1">Als student werk je met een studentencontract. Hoeveel uren je dit jaar nog hebt, zie je in de app Student@work.</p></article>
+        <article class="rule"><span class="rule-ico"><svg aria-hidden="true"><use href="#i-doc"/></svg></span><h3 data-t="regel2-kop">Je cv</h3><p data-t="regel2">Niet nodig om te versturen. Heb je er een, neem het mee naar het gesprek.</p></article>
+        <article class="rule"><span class="rule-ico"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><h3 data-t="regel3-kop">Je gegevens</h3><p><span data-t="regel3">Alleen de eigenaar van Stek leest je fiche. Na zes maanden wissen we ze vanzelf.</span> Meer in de <a href="privacy.html">privacyverklaring</a>.</p></article>
       </div>
       <div class="weten-cta reveal">
-        <a class="btn btn-klei" href="#solliciteer"><svg aria-hidden="true"><use href="#i-pen"/></svg>Naar je fiche</a>
+        <a class="btn btn-klei" href="#solliciteer"><svg aria-hidden="true"><use href="#i-pen"/></svg><span data-t="knop-fiche">Naar je fiche</span></a>
         <a class="btn btn-ghost" data-tel href="#"><svg aria-hidden="true"><use href="#i-phone"/></svg>09 224 06 51</a>
       </div>
     </div>
@@ -219,6 +226,7 @@
   <a href="index.html"><svg aria-hidden="true"><use href="#i-leaf"/></svg>De site</a>
 </nav>
 
+<script src="js/laadwerk.js"></script>
 <script src="js/data.js"></script>
 <script src="js/instelling.js"></script>
 <script src="js/main.js"></script>

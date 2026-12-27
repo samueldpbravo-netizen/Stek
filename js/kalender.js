@@ -1,6 +1,6 @@
 /*
-  De bezoekkalender: elk bezoek is een blaadje van een scheurkalender. Zo tel je zelf en zie je bij welk bezoek je iets krijgt.
-  STEK_KALENDER(stappen, { na: 8, was: 2, nu: 3, klein: true }) geeft de html. na = bezoeken voor dit blad, was = al gekomen, nu = het volgende.
+  De stempelkaart: elk bezoek is een blaadje van een scheurkalender met een stempel erop. Zo tel je zelf en zie je bij welke stempel je iets krijgt.
+  STEK_KALENDER(stappen, { na: 8, was: 2, nu: 3, klein: true }) geeft de html. na = bezoeken voor dit blad, was = al gekomen, nu = het volgende, vast = niets om op te tikken.
 */
 (function () {
   "use strict";
@@ -19,8 +19,8 @@
     return '<ol class="kal' + (o.klein ? " kal-klein" : "") + '">' + stappen.map(function (s, i) {
       var nr = na + i + 1, soort = s ? (TEKEN[s.soort] && s.soort !== "blad" ? s.soort : "iets") : "", was = i < (o.was || 0), kort = s ? s.titel.replace(/ van ons$/, "") : "";
       var in_ = '<span class="kal-blad"><i>' + nr + "</i>" + (was ? svg("blad") : s ? svg(soort) : '<u></u>') + "</span>";
-      var naam = "Bezoek " + nr + ": " + (s ? s.titel : "een blad erbij") + (was ? ", al geweest" : "");
-      return '<li class="' + (s ? "kal-gift kal-" + soort : "kal-leeg") + (was ? " was" : "") + (nr === o.nu ? " nu" : "") + '" style="--k:' + i + '"' + (o.klein ? "" : ' aria-label="' + esc(naam) + '"') + ">" + (o.klein ? '<button type="button" data-dag="' + i + '" aria-label="' + esc(naam) + '">' + in_ + "</button>" : in_ + "<b>" + esc(kort) + "</b>") + "</li>";
+      var naam = "Stempel " + nr + ": " + (s ? s.titel : "een stempel") + (was ? ", al geweest" : "");
+      return '<li class="' + (s ? "kal-gift kal-" + soort : "kal-leeg") + (was ? " was" : "") + (nr === o.nu ? " nu" : "") + '" style="--k:' + i + '"' + (o.klein && !o.vast ? "" : ' aria-label="' + esc(naam) + '"') + ">" + (o.klein && !o.vast ? '<button type="button" data-dag="' + i + '" aria-label="' + esc(naam) + '">' + in_ + "</button>" : in_ + (o.klein ? "" : "<b>" + esc(kort) + "</b>")) + "</li>";
     }).join("") + "</ol>";
   };
 })();

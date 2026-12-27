@@ -13,37 +13,31 @@
     drukte: ["Hoe druk wordt het", "Elk balkje is een half uur. Hoe hoger het balkje, hoe meer mensen er dan zitten. Zo zie je wanneer je extra handen nodig hebt."],
     erna: ["De dagen erna", "Wat er de komende twee weken al vaststaat, met het uur, het aantal personen en de naam."],
 
-    stempel: ["Stempelkaart", "Het stempelkaartje van vroeger, maar dan op de gsm van de gast. De gast vraagt een stempel, jij geeft hem. Na een paar bezoeken krijgt de gast iets kleins."],
-    stappen: ["Zo gaat het", "De gast tikt op zijn gsm op Ik ben er en krijgt een cijfer. Dat cijfer staat ook hier. Is het hetzelfde, dan geef je de stempel. Zo kan niemand thuis stempels verzamelen."],
-    wacht: ["Wie wacht op een stempel", "Vraag de gast naar het cijfer op zijn gsm en zoek het hier.", ["Cijfer klopt, stempel|Het bezoek telt en je geeft het cadeau nu.", "Cadeau voor later|Het bezoek telt, het cadeau blijft op de kaart staan.", "Klopt niet|Er gebeurt niets."]],
+    stempel: ["Stempelkaart", "Het kartonnen kaartje van vroeger, maar dan op de gsm van de gast. Bij elk bezoek geef jij één stempel. Bij sommige stempels hoort een klein cadeautje."],
+    stappen: ["Zo gaat het", "De gast doet het eerste, jij het laatste. Alleen jij kan een stempel geven, zo kan niemand er thuis verzamelen."],
+    wacht: ["Wie wil nu een stempel", "Hier staan de gasten die net op hun gsm op Ik ben er tikten. Je ziet hun naam en hun kaart. Staat die gast voor jou, geef dan de stempel.", ["Geef de stempel|Er komt een stempel bij. Hoort er een cadeautje bij, dan geef je dat nu mee.", "Cadeautje later|De stempel telt al, het cadeautje blijft op de kaart staan voor een volgende keer.", "Deze gast is niet hier|De naam gaat weg en er gebeurt niets."]],
     gedaan: ["Vandaag gestempeld", "Wie vandaag al een stempel kreeg. Een gast krijgt er hooguit één per dag."],
 
-    bonnen: ["Cadeaubonnen", "Een bon maak je alleen hier, aan de bar, als het geld binnen is. Op de site kan een gast er enkel één klaarzetten."],
-    gevraagd: ["Klaargezet op de site", "Deze gasten vulden thuis al een bon in. We onthouden dat tot ze hier zijn, hooguit zes maanden. Is de gast er en is er betaald? Tik dan op Betaald, maak de bon."],
-    gebruiken: ["Iemand betaalt met een bon", "Zoek het nummer of de naam. Kijk of de laatste vier tekens dezelfde zijn als op de bon van de gast. Tik op Gebruik en vul in hoeveel eraf gaat. De rest blijft erop staan."],
 
-    sollicitaties: ["Sollicitaties", "Wie op de jobpagina solliciteert, staat hier met alles wat die invulde. Tik op het nummer om te bellen."],
+    sollicitaties: ["Sollicitaties", "Wie op de jobpagina solliciteert, staat hier met alles wat die invulde. Wat je nog moet bekijken staat bovenaan, wie je afhandelde zakt naar onder."],
     fiche: ["Waar sta je met deze persoon", "Duid aan hoe ver je bent. Alleen jij ziet dit. Op de datum onderaan wissen we de fiche vanzelf, zoals de wet vraagt.", ["Nog te bekijken|Je deed er nog niets mee.", "Gesprek|Je belt of je sprak af.", "Aangenomen|Deze persoon begint.", "Niet nu|Er is nu geen plaats."]],
 
-    klanten: ["Klanten", "Iedereen met een kaart op de gsm. De lijst is van jullie. Je kan ze downloaden en openen in Excel."],
-    cijfers: ["De cijfers", "Kijk vooral naar het tweede getal: hoeveel mensen kwamen terug. Gaat dat omhoog, dan werkt de kaart."],
+    klanten: ["Klanten", "Iedereen met een stempelkaart op de gsm. De lijst is van jullie. Je kan ze downloaden en openen in Excel."],
+    cijfers: ["De cijfers", "Kijk vooral naar het tweede getal: hoeveel gasten kwamen terug. Gaat dat omhoog, dan werkt de stempelkaart."],
     klantlijst: ["De lijst", "Wie het vaakst komt, staat bovenaan. Vraagt iemand om vergeten te worden, tik dan op Wis. Dat moet je altijd doen als een gast het vraagt."],
 
-    site: ["De site", "Hier verander je wat bezoekers zien. Bewaar je iets, dan staat het meteen online."],
-    teksten: ["Teksten en foto's", "Je opent de echte pagina. Rond alles wat je kan veranderen staat een stippellijn.", ["Een tekst|Tik erop en typ.", "Een foto|Tik op Foto wijzigen.", "Klaar|Tik onderaan op Bewaar."]],
-    uren: ["Een gewone week", "De uren die elke week terugkomen. Vink een dag uit als jullie dan dicht zijn. Reserveren volgt vanzelf."],
-    anders: ["Andere uren", "Voor feestdagen, vakantie of een dag vroeger dicht. Kies de eerste en de laatste dag. Met het kruisje haal je ze weer weg, dan gelden de gewone uren opnieuw."],
-    kaart: ["De kaart", "Open een deel en typ. Elke regel is een gerecht. Uitleg zet je achter een dubbelpunt. Een gerecht weg? Wis de regel."],
-    handig: ["Handig om te weten", "De vier korte regels onderaan de startpagina. Links de titel, rechts de uitleg."],
+    site: ["De site", "Je ziet hier jullie echte website, als kopie. Je kan niets stukmaken: bezoekers zien pas iets als jij op Publiceer tikt."],
+    sitebalk: ["De knoppen", "Kies welke pagina je ziet, en of je ze ziet zoals op een computer of op een gsm. Ernaast staat hoeveel je al veranderde.", ["Maak ongedaan|Je laatste aanpassing gaat weg. Ook net na het publiceren kan je nog terug.", "Publiceer|Eerst zie je alles nog eens op een rij. Zeg je ja, dan staat het op de echte website."]],
+    kopie: ["De kopie van jullie site", "Bij elke tekst en elke foto staat een potloodje.", ["Een tekst|Tik op het potlood, typ, en tik op Klaar.", "Een foto|Tik op Foto en kies er een van je toestel.", "Uren en gerechten|Tik op de groene knop die erbij staat."]],
+    lijsten: ["Liever in een lijst", "Dezelfde dingen, maar onder elkaar. Handig als je de hele kaart vernieuwt of een vakantie toevoegt."],
+    versies: ["Vorige versies", "Elke keer dat iemand publiceert, bewaren we hoe de site eruitzag. Beviel het niet? Tik op Zet terug. Ook dat kan je weer terugdraaien."],
 
     instellingen: ["Instellingen", "Dit stel je één keer goed in en daarna kom je hier bijna nooit meer."],
-    cadeaus: ["Wat een gast krijgt", "Per bezoek kies je wat er klaarstaat. Enkel een stempel mag ook. Hou het klein, zo kost het weinig en blijft het leuk."],
+    cadeaus: ["Wat een gast krijgt", "Per stempel kies je wat er klaarstaat. Enkel een stempel mag ook. Hou het klein, zo kost het weinig en blijft het leuk."],
     code: ["De code voor op tafel", "Een gast scant ze met de gsm en komt op de welkompagina. Print ze en leg ze op tafel of bij de rekening."],
-    resinst: ["Reserveren op de site", "Hiermee bepaal je hoeveel er via de site kan. Een tafel die je zelf toevoegt, mag er altijd bij."],
-    boninst: ["Cadeaubonnen", "Welke bedragen een gast ziet als die op de site een bon klaarzet."],
+    resinst: ["Online reserveren", "Hiermee bepaal je hoeveel er via de site kan. Een tafel die je zelf toevoegt, mag er altijd bij.", ["Stoelen|Hoeveel stoelen je vrijgeeft voor wie online reserveert. Hou er een paar over voor wie binnenloopt.", "Hoe lang bezet|Na die tijd is de tafel vanzelf weer vrij. Gewoon is twee uur."]],
     jobinst: ["Jobs", "Zoek je niemand, vink het dan uit. De jobpagina zegt dan dat er nu geen plaats is."],
-    team: ["Wie mag in dit beheer", "Een eigenaar mag alles. Iemand van het team ziet enkel de reservaties, het stempelen en de bonnen. Gaat er iemand weg? Tik op Weg, dan kan die meteen niet meer binnen."],
-    mails: ["Verstuurde mails", "Elke mail die het systeem zelf stuurde, bijvoorbeeld de bevestiging van een tafel."],
+    team: ["Wie mag in dit beheer", "Iedereen gebruikt het eigen Google-account. Gaat er iemand weg? Tik op Weg, dan kan die meteen niet meer binnen.", ["Eigenaar|Ziet en mag alles.", "Team|Ziet de reservaties en geeft stempels.", "Websitebouwer|Past de site en de instellingen aan. Ziet geen gasten."]],
     log: ["Wie deed wat", "Hier zie je wie iets veranderde en wanneer. Handig als er iets niet klopt."]
   };
   function lijst(t) { return t[2] ? '<dl class="ul-lijst">' + t[2].map(function (x) { var d = x.split("|"); return "<div><dt>" + d[0] + "</dt><dd>" + d[1] + "</dd></div>"; }).join("") + "</dl>" : ""; }

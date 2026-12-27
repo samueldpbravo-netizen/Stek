@@ -15,13 +15,13 @@
     /* de scènes volgen de instellingen van de eigenaar */
     var sc = [{ s: 0, groei: 0, t: 1.9, dag: -1, tekst: ["", "Fijn dat je er bent"], vak: { x: 200, y: P.H - 190, b: 300 } }];
     function gift(i) { var b = B[i]; return { x: b.mx, y: b.my, b: 330 }; }
-    giften.slice(0, 2).forEach(function (i, n) { sc.push({ s: n + 1, dag: i, groei: i + 1, t: 3, tekst: ["Bezoek " + (i + 1), st[i].titel], vak: gift(i) }); });
-    if (giften.length > 2) { var g3 = giften[2]; sc.push({ s: 3, dag: g3, groei: g3 + 1, t: 3.2, tekst: ["Bezoek " + (g3 + 1), st[g3].titel], vak: gift(g3) }); }
-    sc.push({ s: 4, groei: st.length, t: 4.2, dag: -1, tekst: ["", "Elk bezoek een blad erbij"], vak: null });
+    giften.slice(0, 2).forEach(function (i, n) { sc.push({ s: n + 1, dag: i, groei: i + 1, t: 3, tekst: ["Stempel " + (i + 1), st[i].titel], vak: gift(i) }); });
+    if (giften.length > 2) { var g3 = giften[2]; sc.push({ s: 3, dag: g3, groei: g3 + 1, t: 3.2, tekst: ["Stempel " + (g3 + 1), st[g3].titel], vak: gift(g3) }); }
+    sc.push({ s: 4, groei: st.length, t: 4.2, dag: -1, tekst: ["", "Elk bezoek een stempel"], vak: null });
 
     $("[data-tekst]").innerHTML = sc.map(function (x) { return "<div>" + (x.tekst[0] ? "<small>" + S.esc(x.tekst[0]) + "</small>" : "") + "<b>" + S.esc(x.tekst[1]) + "</b></div>"; }).join("");
     $("[data-strook]").innerHTML = window.STEK_KALENDER(st, { klein: true }); $("[data-kalender]").innerHTML = window.STEK_KALENDER(st, { nu: 1 });
-    $("[data-regel]").textContent = z.reis.regel + " Daarna begint het opnieuw vanaf bezoek " + z.reis.herbegin + ".";
+    $("[data-regel]").textContent = z.reis.regel + " Is de kaart vol, dan begint ze opnieuw vanaf stempel " + z.reis.herbegin + ".";
     if (!z.reis.stappen[0] || z.reis.stappen[0].soort !== "korting") document.title = "Welkom";
 
     var teksten = document.querySelectorAll("[data-tekst] > div"), dagen = document.querySelectorAll("[data-strook] li"), start = [], som = 0;

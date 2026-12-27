@@ -10,17 +10,19 @@
   var h = new Date().getHours(), current = h >= 11 && h < 15 ? "lunch" : "ontbijt";
 
   tabs.insertAdjacentHTML("beforeend", D.menu.map(function (c, i) {
-    return '<button type="button" role="tab" style="--k:' + (i + 1) + '" id="tab-' + c.id + '" aria-controls="panel-' + c.id + '" data-cat="' + c.id + '">' + esc(c.name) + "</button>";
+    return '<button type="button" role="tab" style="--k:' + (i + 1) + '" id="tab-' + c.id + '" aria-controls="panel-' + c.id + '" data-cat="' + c.id + '"><span data-d="menu/' + i + '/name" data-mee>' + esc(c.name) + "</span></button>";
   }).join(""));
 
-  box.innerHTML = D.menu.map(function (c) {
-    var body = "";
-    if (c.groups) body = '<div class="groepen">' + c.groups.map(function (g, i) { return '<div style="--c:' + i + '"><h4 class="op">' + esc(g[0]) + "</h4><ul>" + g[1].map(function (n) { return '<li class="op">' + esc(n) + "</li>"; }).join("") + "</ul></div>"; }).join("") + "</div>";
-    if (c.items) body = '<ul class="gerechten">' + c.items.map(function (i, k) { return '<li class="op" style="--c:' + k % 2 + '"><b>' + esc(i[0]) + "</b>" + (i[1] ? "<span>" + esc(i[1]) + "</span>" : "") + "</li>"; }).join("") + "</ul>";
+  /* elk stukje tekst kent zijn plaats in de gegevens, zo kan het in het beheer op de kopie zelf worden aangepast */
+  function plek(p) { return ' data-d="' + p + '"'; }
+  box.innerHTML = D.menu.map(function (c, m) {
+    var body = "", M = "menu/" + m + "/";
+    if (c.groups) body = '<div class="groepen">' + c.groups.map(function (g, i) { return '<div style="--c:' + i + '"><h4 class="op"' + plek(M + "groups/" + i + "/0") + ">" + esc(g[0]) + "</h4><ul>" + g[1].map(function (n, k) { return '<li class="op"' + plek(M + "groups/" + i + "/1/" + k) + ">" + esc(n) + "</li>"; }).join("") + "</ul></div>"; }).join("") + "</div>";
+    if (c.items) body = '<ul class="gerechten">' + c.items.map(function (i, k) { return '<li class="op" style="--c:' + k % 2 + '"><b' + plek(M + "items/" + k + "/0") + ">" + esc(i[0]) + "</b>" + (i[1] ? "<span" + plek(M + "items/" + k + "/1") + ">" + esc(i[1]) + "</span>" : "") + "</li>"; }).join("") + "</ul>";
     if (c.drinks) body = '<div class="dranken"><img src="img/latte.jpg" alt="Een latte met latte art tussen groene bladeren" loading="lazy" width="1080" height="696"><div class="telling" data-telling>' +
-      c.drinks.map(function (d, i) { return '<button type="button" class="op" style="--c:' + i % 2 + '" data-soort="' + i + '" aria-controls="soort-' + i + '"><b>' + d.list.length + "</b> <span>" + esc(d.word) + "</span></button>"; }).join("") + '</div><div class="soorten">' +
-      c.drinks.map(function (d, i) { return '<div class="soort' + (d.list.length > 6 ? " veel" : "") + '" id="soort-' + i + '" data-lijst="' + i + '"><ul>' + d.list.map(function (n, k) { return '<li style="--k:' + k + '">' + esc(n) + "</li>"; }).join("") + "</ul>" + (d.note ? "<p>" + esc(d.note) + "</p>" : "") + "</div>"; }).join("") + "</div></div>";
-    return '<section class="panel" role="tabpanel" id="panel-' + c.id + '" aria-labelledby="tab-' + c.id + '" data-panel="' + c.id + '"><header><h3 class="op">' + esc(c.name) + "</h3>" + (c.when ? "<p>" + esc(c.when) + "</p>" : "") + "</header>" + (c.intro ? '<p class="intro">' + esc(c.intro) + "</p>" : "") + body + "</section>";
+      c.drinks.map(function (d, i) { return '<button type="button" class="op" style="--c:' + i % 2 + '" data-soort="' + i + '" aria-controls="soort-' + i + '"><b>' + d.list.length + "</b> <span" + plek(M + "drinks/" + i + "/word") + ">" + esc(d.word) + "</span></button>"; }).join("") + '</div><div class="soorten">' +
+      c.drinks.map(function (d, i) { return '<div class="soort' + (d.list.length > 6 ? " veel" : "") + '" id="soort-' + i + '" data-lijst="' + i + '"><ul>' + d.list.map(function (n, k) { return '<li style="--k:' + k + '"' + plek(M + "drinks/" + i + "/list/" + k) + ">" + esc(n) + "</li>"; }).join("") + "</ul>" + (d.note ? "<p" + plek(M + "drinks/" + i + "/note") + ">" + esc(d.note) + "</p>" : "") + "</div>"; }).join("") + "</div></div>";
+    return '<section class="panel" role="tabpanel" id="panel-' + c.id + '" aria-labelledby="tab-' + c.id + '" data-panel="' + c.id + '"><header><h3 class="op"' + plek(M + "name") + ">" + esc(c.name) + "</h3>" + (c.when ? "<p" + plek(M + "when") + ">" + esc(c.when) + "</p>" : "") + "</header>" + (c.intro ? '<p class="intro"' + plek(M + "intro") + ">" + esc(c.intro) + "</p>" : "") + body + "</section>";
   }).join("") + "";
 
   /* Dranken: tik op een cijfer en je ziet welke. Alle lijsten liggen op dezelfde plek, de hoogte schuift mee. */
@@ -63,6 +65,7 @@
     tabs.querySelector("[aria-selected=true]").focus();
   });
   function fit() { box.classList.add("still"); if (telling) past(); show(current); void box.offsetHeight; box.classList.remove("still"); }
+  window.STEK_KAART_PAST = fit;
   window.addEventListener("resize", fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   fit();

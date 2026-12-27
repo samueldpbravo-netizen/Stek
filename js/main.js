@@ -2,6 +2,8 @@
 (function () {
   "use strict";
   var D = window.STEK;
+  /* in de kopie van de site in het beheer: teken meteen met wat nog niet online staat (js/sitebeheer.js) */
+  try { if (/[?&]bewerk\b/.test(location.search) && parent !== window && parent.STEK_KOPIE) parent.STEK_KOPIE.leg(D); } catch (e) { /* dan de gewone site */ }
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var DAYS = ["zondag", "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag"];
   var MONTHS = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
@@ -17,7 +19,7 @@
     $$("[data-close-demo]").forEach(function (b) { b.addEventListener("click", function () { demo.remove(); ss("stek-demo", "x"); }); });
   }
   function naar(s, url) { $$(s).forEach(function (a) { a.href = url; if (/^https?:/.test(url)) { a.target = "_blank"; a.rel = "noopener"; } }); }
-  naar("[data-booking]", D.booking); naar("[data-gift]", D.giftcards);
+  naar("[data-booking]", D.booking);
   $$("[data-maps]").forEach(function (a) { a.href = D.maps; });
   $$("[data-tel]").forEach(function (a) { a.href = "tel:" + D.phoneIntl; });
   $$("[data-mail]").forEach(function (a) { a.href = "mailto:" + D.email; });
@@ -80,6 +82,9 @@
   }
   paint(); setInterval(paint, 60000);
 
+  /* het logo: helemaal naar boven, tot de foto bovenaan staat */
+  $$('a[href="#top"]').forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); if (location.hash) history.replaceState(null, "", location.pathname + location.search); }); });
+
   /* Gewone week in één zin, voor de gsm */
   var nm = $("[data-normaal]");
   if (nm) {
@@ -92,7 +97,7 @@
   var rl = $("[data-rules]");
   if (rl) {
     rl.innerHTML = D.rules.map(function (r) {
-      return '<div class="handig-item"><svg aria-hidden="true"><use href="#i-leaf"/></svg><h3>' + esc(r[0]) + "</h3><p>" + esc(r[1]) + "</p></div>";
+      var i = D.rules.indexOf(r); return '<div class="handig-item"><svg aria-hidden="true"><use href="#i-leaf"/></svg><h3 data-d="rules/' + i + '/0">' + esc(r[0]) + '</h3><p data-d="rules/' + i + '/1">' + esc(r[1]) + "</p></div>";
     }).join("");
   }
 
@@ -111,7 +116,7 @@
   });
 
   /* ---------- Binnenkomen bij het scrollen ---------- */
-  var bewerkt = /[?&]bewerk\b/.test(location.search), IN = ".reveal, .foto-in, .rij, .groeit-in, .komt, [data-woord]";
+  var bewerkt = /[?&]bewerk\b/.test(location.search), IN = ".reveal, .foto-in, .rij, .groeit-in, .komt, .stap-kop, .veld-in, .prik, .kaartjes, [data-woord]";
   function woorden(el) {
     /* elk woord in een eigen vakje, zodat het van onder de lijn omhoog groeit. De tekst zelf blijft dezelfde */
     var n = 0;
@@ -129,12 +134,12 @@
       });
     })(el);
   }
-  $$(".rij").forEach(function (r) { [].forEach.call(r.children, function (c, i) { c.style.setProperty("--k", i); }); });
+  $$(".rij, .veld-in, .kaartjes").forEach(function (r) { [].forEach.call(r.children, function (c, i) { c.style.setProperty("--k", i); }); });
   /* Komt iets van onderen in beeld, dan speelt de animatie. Is het weer helemaal onder het scherm verdwenen, dan zetten we het klaar voor de volgende keer.
      Zo beweegt er niets als je naar boven scrolt, en alles opnieuw als je weer naar beneden gaat. */
   var d0 = document.documentElement, lijst = [], bezig = false;
   function kijk() {
-    bezig = false; var H = window.innerHeight, dicht = d0.classList.contains("groeit") && !d0.classList.contains("blad-vol"), eind = window.scrollY + H >= d0.scrollHeight - 4, aan = [], uit = [];
+    bezig = false; if (d0.classList.contains("laadtw")) return; var H = window.innerHeight, dicht = d0.classList.contains("groeit") && !d0.classList.contains("blad-vol"), eind = window.scrollY + H >= d0.scrollHeight - 4, aan = [], uit = [];
     lijst.forEach(function (x) {
       var el = x.el, r = el.getBoundingClientRect(), in_ = el.classList.contains("in"); if (!r.height && !r.width) return;
       if (dicht && x.huis || r.top > H + 40) { if (in_) uit.push(el); } else if (!in_ && (r.top < H * x.lijn || eind)) aan.push(el);
@@ -152,9 +157,23 @@
   if (!reduce && !bewerkt) {
     $$("[data-woord]").forEach(woorden);
     $$(IN).forEach(function (el, i) { if (el.classList.contains("reveal")) el.style.transitionDelay = (i % 4) * 90 + "ms"; });
-    ["scroll", "resize"].forEach(function (n) { window.addEventListener(n, straks, { passive: true }); }); window.addEventListener("load", straks); document.addEventListener("blad-vol", straks);
+    ["scroll", "resize"].forEach(function (n) { window.addEventListener(n, straks, { passive: true }); }); window.addEventListener("load", straks); ["blad-vol", "site-open"].forEach(function (n) { document.addEventListener(n, straks); });
   }
   window.STEK_BINNEN($$(IN));
+
+  /* ---------- Naar de jobpagina: eerst komt de aarde omhoog, daar steekt het laadscherm van die pagina de labels in (js/laadwerk.js) ---------- */
+  if (!reduce && !bewerkt && !document.body.classList.contains("werk")) document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href="werken.html"]'); if (!a || a.target || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); var W = innerWidth, H = innerHeight, vak = document.createElement("div"), t = 0; vak.setAttribute("data-aarde", ""); vak.style.cssText = "position:fixed;inset:0;z-index:300;pointer-events:none";
+    vak.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><path fill="#3d4524"/></svg>'; document.body.appendChild(vak); var p = vak.querySelector("path");
+    requestAnimationFrame(function op(nu) {
+      t = t || nu; var q = Math.min(1, (nu - t) / 620), y = function (v) { var x = Math.max(0, Math.min(1, (q - v) / .72)); x = x < .5 ? 4 * x * x * x : 1 - Math.pow(2 - 2 * x, 3) / 2; return H + 60 - (H + 160) * x; }, l = y(.1), m = y(0), r = y(.28);
+      p.setAttribute("d", "M-20 " + l + "C" + W * .22 + " " + l + " " + W * .3 + " " + m + " " + W * .5 + " " + m + "S" + W * .78 + " " + r + " " + (W + 20) + " " + r + "V" + (H + 80) + "H-20Z");
+      if (q < 1) requestAnimationFrame(op); else location.href = a.href;
+    });
+  });
+  /* kom je met de terugknop terug, dan is de aarde weg */
+  window.addEventListener("pageshow", function () { $$("[data-aarde]").forEach(function (x) { x.remove(); }); });
 
   /* ---------- Logo volgt de muis een beetje ---------- */
   var mark = $(".werk-hero .mark"), img = mark && mark.querySelector(".photo image");

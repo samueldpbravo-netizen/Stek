@@ -33,32 +33,19 @@
   function google(doel, opKlaar) {
     if (!DEMO) { location.href = "/api/google/start?doel=" + doel; return; }
     var team = doel === "team";
-    var wie = team ? [["Eigenaar", "eigenaar@example.com", "ziet en mag alles"], ["Team", "team@example.com", "alleen reservaties, de bar en bonnen"]]
-      : [["Lotte Maes", "lotte@example.com", "was hier al één keer"], ["Emre Yilmaz", "emre@example.com", "was hier al drie keer"]];
-    /* wie net een bon klaarzette, vindt zijn eigen adres terug */
-    var net = null; try { net = JSON.parse(localStorage.getItem("stek-demo-gast")); } catch (e) { /* dan niet */ } if (net && !team) wie.unshift([net[0], net[1], "zette net een cadeaubon klaar"]);
-    var d = venster('<p class="eyebrow">Voorbeeld</p><h2 class="vens-t">Hier opent straks Google</h2><p class="vens-p">In het echt kies je je Google-account en ben je binnen. Nu kies je een testpersoon. Niets verlaat dit toestel.</p>' +
-      (team ? "" : '<form class="demo-nieuw"><label class="veld"><span>Nieuwe gast, met jouw naam</span><input name="naam" maxlength="50" required autocomplete="off" placeholder="Voornaam en achternaam"></label><button class="btn btn-klei">Log in</button></form>') +
+    var wie = team ? [["Eigenaar", "eigenaar@example.com", "ziet en mag alles"], ["Team", "team@example.com", "reservaties en stempels"], ["Samuel", "websitebouwer@example.com", "websitebouwer"]] : [];
+    var d = venster('<p class="eyebrow">Voorbeeld</p><h2 class="vens-t">Hier opent straks Google</h2><p class="vens-p">In het echt kies je je Google-account en ben je binnen. ' + (team ? "Nu kies je wie je bent." : "Nu typ je gewoon je naam.") + ' Alles blijft op dit toestel.</p>' +
+      (team ? "" : '<form class="demo-nieuw"><label class="veld"><span>Je naam</span><input name="naam" maxlength="50" required autocomplete="off" placeholder="Voornaam en achternaam"></label><button class="btn btn-klei">Log in</button></form>') +
       '<div class="demo-wie">' + wie.map(function (w) { return '<button type="button" data-n="' + esc(w[0]) + '" data-m="' + esc(w[1]) + '"><b>' + esc(w[0]) + "</b><span>" + w[2] + "</span></button>"; }).join("") + "</div>");
     function in_(naam, mail) { roep("/api/demo/in", { naam: naam, email: mail, doel: doel }).then(function (u) { d.close(); binnen(u, opKlaar); }, function (f) { meld(f.message, true); }); }
     d.addEventListener("click", function (e) { var b = e.target.closest("[data-m]"); if (b) in_(b.dataset.n, b.dataset.m); });
-    var f = $("form", d); if (f) f.addEventListener("submit", function (e) { e.preventDefault(); var n = f.naam.value.trim(); in_(n, (n.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "") || "gast") + "." + Date.now().toString(36) + "@example.com"); });
-  }
-  function mail(doel) {
-    var d = venster('<p class="eyebrow">Inloggen</p><h2 class="vens-t">Met je e-mailadres</h2><p class="vens-p">Je krijgt een mail met een knop. Eén tik en je bent binnen. Geen wachtwoord.</p><form><label class="veld"><span>E-mail</span><input type="email" name="email" required autocomplete="email" maxlength="160"></label><button class="btn btn-klei">Stuur de mail</button></form>');
-    $("form", d).addEventListener("submit", function (e) {
-      e.preventDefault(); var m = e.target.email.value;
-      roep("/api/mail/start", { email: m, doel: doel }).then(function () {
-        $(".vens-in", d).innerHTML = '<p class="eyebrow">Verstuurd</p><h2 class="vens-t">Kijk in je mailbox</h2><p class="vens-p">De mail is onderweg naar ' + esc(m) + ". De knop werkt een kwartier." + (DEMO ? " In dit voorbeeld gaat er geen echte mail weg: kies hieronder een testpersoon." : "") + "</p>" + (DEMO ? '<button type="button" class="btn btn-klei" data-verder>Verder in het voorbeeld</button>' : "");
-        var b = $("[data-verder]", d); if (b) b.addEventListener("click", function () { d.close(); google(doel); });
-      }, function (f) { meld(f.message, true); });
-    });
+    var f = $("form", d); if (f) f.addEventListener("submit", function (e) { e.preventDefault(); var n = f.naam.value.trim(); /* dezelfde naam is dezelfde gast, zo vind je je kaart terug */ in_(n, (n.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "") || "gast") + "@example.com"); });
   }
   var G = '<svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.33-1.58-5.04-3.7H.96v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.96 10.71a5.4 5.4 0 0 1 0-3.42V4.96H.96a9 9 0 0 0 0 8.08l3-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.59A9 9 0 0 0 .96 4.96l3 2.33C4.67 5.16 6.66 3.58 9 3.58z"/></svg>';
   document.querySelectorAll("[data-inloggen]").forEach(function (b) {
     var doel = b.dataset.inloggen;
-    b.innerHTML = '<button type="button" class="btn-google">' + G + "Doorgaan met Google</button>" + '<button type="button" class="link" data-mailknop>Liever met je e-mailadres</button>';
-    $(".btn-google", b).addEventListener("click", function () { google(doel); }); $("[data-mailknop]", b).addEventListener("click", function () { mail(doel); });
+    b.innerHTML = '<button type="button" class="btn-google">' + G + "Doorgaan met Google</button>";
+    $(".btn-google", b).addEventListener("click", function () { google(doel); });
   });
 
   /* ---------- hulpknoppen van het voorstel ---------- */

@@ -1,0 +1,2 @@
+/* Laadscherm van de jobpagina. Staat in de <head>, dus voor de pagina tekent. Niet bij minder beweging, bij een link naar een stuk van de pagina, of als je terugkeert. */
+(function (d, l) { try { if (matchMedia("(prefers-reduced-motion: reduce)").matches || l.hash || l.search || (performance.getEntriesByType("navigation")[0] || {}).type === "back_forward") return; d.classList.add("laadtw", "metlaad"); setTimeout(function () { d.classList.remove("laadtw"); }, 6000); } catch (e) { /* dan gewoon geen laadscherm */ } })(document.documentElement, location);

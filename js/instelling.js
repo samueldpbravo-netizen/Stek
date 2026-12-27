@@ -1,4 +1,4 @@
-/* Alleen in het voorstel: het systeem draait in deze browser, met voorbeeldgegevens. De echte server geeft hier een ander bestand. */
+/* Alleen in het voorstel: het systeem draait in deze browser en begint leeg. De echte server geeft hier een ander bestand. */
 window.STEK_DEMO = true;
 window.STEK_BASIS = JSON.parse(JSON.stringify(window.STEK));
 (function () {

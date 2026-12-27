@@ -1,4 +1,4 @@
-/* Het systeem achter Stek: welkom, mijn kaart, reserveren, cadeaubon. Bouwt verder op style.css */
+/* Het systeem achter Stek: welkom, de stempelkaart en reserveren. Bouwt verder op style.css */
 [hidden] { display: none !important; }
 .link { padding: 4px 2px; border: 0; background: none; font-weight: 600; font-size: 15px; cursor: pointer; text-decoration: underline; text-decoration-color: var(--klei); text-decoration-thickness: 2px; text-underline-offset: 5px; color: inherit; }
 .link:hover { color: var(--klei); }
@@ -157,7 +157,9 @@
 .mijn-t { margin: 0 0 10px; font: 700 40px/1.02 var(--sans); font-variation-settings: "opsz" 60, "wdth" 88; letter-spacing: -.008em; text-wrap: balance; } .mijn-t em { font: italic 400 1.04em/1 var(--serif); }
 .mijn-hier { width: 100%; max-width: 420px; margin: 18px 0 12px; min-height: 58px; font-size: 18px; }
 .mijn-klein { font-size: 13.5px; line-height: 1.5; color: var(--muted); } .mijn-klein .link { font-size: 14px; margin-right: 12px; }
-.mijn-code { font: 800 118px/.9 var(--sans); font-variation-settings: "opsz" 96, "wdth" 78; letter-spacing: -.02em; margin: 4px 0 14px !important; }
+/* de gast wacht aan de bar: één kalenderblaadje, groot, met de naam eronder */
+.kal-een { grid-template-columns: 132px; justify-content: center; margin: 4px 0 18px; } .kal-een b { display: none; } .kal-een .kal-blad { border-radius: 24px; animation: wacht 1.9s ease-in-out infinite; } .kal-een .kal-blad i { font-size: 62px; } @keyframes wacht { 50% { transform: translateY(-5px) rotate(-1.5deg); } }
+.mijn-naam { font: 700 clamp(34px, 9vw, 52px)/1.02 var(--sans); font-variation-settings: "opsz" 96, "wdth" 82; letter-spacing: -.02em; overflow-wrap: anywhere; } .mijn-kaart .mijn-naam { margin: 0 0 8px; }
 .mijn-blok { padding: 22px; border-radius: 22px; box-shadow: inset 0 0 0 1.5px var(--line); }
 .mijn-blok h2 { margin: 0 0 14px; font: 700 23px/1.1 var(--sans); font-variation-settings: "opsz" 48, "wdth" 88; letter-spacing: -.01em; } .mijn-blok .kal { --gat: var(--cream); } .mijn-blok .kal + p { margin: 20px 0 0; } .mijn-blok form { display: grid; gap: 18px; justify-items: start; } .mijn-blok .veld { width: 100%; }
 .mijn-lijst { list-style: none; margin: 0 0 14px; padding: 0; } .mijn-lijst li { padding: 11px 0; border-top: 1px dashed var(--line); } .mijn-lijst b { display: block; } .mijn-lijst b::first-letter { text-transform: uppercase; } .mijn-lijst span { font-size: 15px; color: var(--muted); } .mijn-lijst .link { margin-left: 8px; font-size: 14px; }
@@ -170,7 +172,7 @@
   .mijn-in { margin: 0; padding: 60px clamp(40px, 6vw, 110px); align-content: center; min-height: 100svh; } .mijn-t { font-size: clamp(46px, 4vw, 66px); } .mijn-kaart { padding: 44px 40px; }
 }
 
-/* ---------- reserveren en cadeaubon ---------- */
+/* ---------- reserveren ---------- */
 .res { padding: 40px 0 90px; }
 .res-kop { margin-bottom: 34px; }
 .res-grid:not([hidden]) { display: grid; gap: 36px; }
@@ -194,31 +196,20 @@
 .ticket-gat { position: absolute; left: 50%; top: 18px; width: 14px; height: 14px; translate: -50% 0; border-radius: 50%; background: var(--cream); box-shadow: inset 0 1px 3px rgba(46, 35, 27, .4); }
 .ticket p { margin: 0; } .ticket-t { font: italic 400 25px/1.15 var(--serif); } .ticket-t::first-letter { text-transform: uppercase; } .ticket-u { font: 800 76px/1 var(--sans); font-variation-settings: "opsz" 96, "wdth" 78; letter-spacing: -.03em; } .ticket-p { color: var(--brown); }
 .ticket .btn { width: 100%; margin: 20px 0 0; } .ticket .fout { margin-top: 14px; } .ticket-k { margin-top: 14px !important; font-size: 13px; line-height: 1.45; color: var(--muted); }
-.ticket-los { max-width: 460px; } .ticket-k2 { display: grid; gap: 12px; justify-items: center; }
+.ticket-los { max-width: 460px; } .res-af .res-kop, .res-af [data-klaar] { max-width: 460px; margin-left: auto; margin-right: auto; } .res-af .res-kop { text-align: center; max-width: none; } .ticket-k2 { display: flex; flex-wrap: wrap; gap: 12px 26px; justify-content: center; }
 .fout { margin: 14px 0 0; padding: 11px 15px; border-radius: 13px; background: #f3d9c6; color: #6d2e14; font-size: 15px; line-height: 1.4; }
-.res-na { max-width: 460px; margin: 20px 0 0; }
-.ander { margin-top: 10px; max-width: 220px; }
-.bon { overflow: hidden; border-radius: 22px; background: var(--paper); box-shadow: 0 34px 70px -40px rgba(46, 35, 27, .7); }
-.bon-beeld { position: relative; aspect-ratio: 720 / 340; overflow: hidden; background: #3d4524; } .bon-beeld img, .bon-beeld > svg { display: block; width: 100%; height: 100%; object-fit: cover; } .bon-beeld img.hoog { object-position: 50% 32%; }
-.bon-merk { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: flex; align-items: center; gap: 9px; padding: 11px 18px; border-radius: 12px; background: var(--paper); font: 700 24px/1 var(--sans); font-variation-settings: "opsz" 96, "wdth" 85; } .bon-merk svg { width: 26px; height: 26px; }
-.bon-tekst { padding: 24px 28px 26px; } .bon-tekst p { margin: 0; overflow-wrap: anywhere; } .bon-bedrag { font: 800 68px/.95 var(--sans); font-variation-settings: "opsz" 96, "wdth" 76; letter-spacing: -.035em; } .bon-voor { font: italic 400 29px/1.15 var(--serif); } .bon-zin { margin-top: 14px !important; line-height: 1.5; } .bon-van { margin-top: 14px !important; color: var(--muted); }
-.bon-klaar { display: grid; gap: 28px; }
-.bon-open { width: min(520px, calc(100% - 36px)); margin: 0 auto; padding: 22px 0 60px; } .bon-open > .brand { margin-bottom: 26px; }
-.bon-onder { padding: 22px 6px; } .bon-onder p { margin: 0 0 16px; font-size: 18px; } .bon-code { display: grid; gap: 1px; margin: 0 0 22px; } .bon-code div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px dashed var(--line); } .bon-code dt { color: var(--muted); } .bon-code dd { margin: 0; font-weight: 600; letter-spacing: .04em; } .bon-code dd b { padding: 2px 7px; margin-left: 4px; border-radius: 7px; background: var(--honing); }
-.bon-knoppen { display: flex; gap: 20px; align-items: center; } .bon-zoek { display: grid; gap: 14px; justify-items: start; margin-top: 24px; } .bon-zoek .veld { width: 100%; }
+.res-na { max-width: 460px; margin: 20px 0 0; } .res-na p { margin: 0; line-height: 1.5; }
 @media (min-width: 900px) {
   .res { padding: 80px 0 120px; } .res-kop { margin-bottom: 54px; }
-  .res-grid:not([hidden]) { grid-template-columns: minmax(0, 1fr) 360px; gap: 80px; align-items: start; } .bon-grid:not([hidden]) { grid-template-columns: minmax(0, 1fr) minmax(360px, 480px); } .ticket:not(.ticket-los), .bon-zij { position: sticky; top: 100px; }
-  .res-velden { grid-template-columns: 1fr 1fr; } .res-breed { grid-column: 1 / -1; } .bon-klaar { grid-template-columns: 420px minmax(0, 480px); gap: 60px; align-items: start; }
+  .res-grid:not([hidden]) { grid-template-columns: minmax(0, 1fr) 360px; gap: 80px; align-items: start; } .ticket:not(.ticket-los) { position: sticky; top: 100px; }
+  .res-velden { grid-template-columns: 1fr 1fr; } .res-breed { grid-column: 1 / -1; }
 }
-@media (max-width: 899px) { .bon-zij { order: -1; } .ticket:not(.ticket-los) { margin: 0 -4px; } .res-form .veld input { font-size: 16px; } .keuzes.kort { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(0, 1.4fr); gap: 6px; } .keuzes.kort span { min-width: 0; padding: 0; } }
-@media print { .bon-knoppen, .demo { display: none !important; } }
+@media (max-width: 899px) { .ticket:not(.ticket-los) { margin: 0 -4px; } .res-form .veld input { font-size: 16px; } .keuzes.kort { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(0, 1.4fr); gap: 6px; } .keuzes.kort span { min-width: 0; padding: 0; } }
 
 .tabel { overflow-x: auto; margin: 18px 0; } .tabel table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 16px; line-height: 1.45; } .tabel th { text-align: left; padding: 8px 18px 8px 0; font-size: 14px; } .tabel td { padding: 14px 18px 14px 0; border-top: 1px dashed var(--line); vertical-align: top; color: #5a4839; } .tabel td:first-child { width: 40%; } .tabel b { color: var(--ink); }
 
-/* cadeaubon: klaargezet tot het volgende bezoek */
-.res-zin { max-width: 46ch; margin: 14px 0 0; font-size: 18px; line-height: 1.5; color: var(--brown); text-wrap: pretty; } .bon-klaar .ticket .btn { margin-top: 18px; } .mijn-bon .mijn-lijst { margin: 0; } .mijn-bon li { padding-bottom: 0; } .bon-straks > p { margin: 0 0 12px; font: italic 400 24px/1.1 var(--serif); }
-.mijn-kaart .mijn-ook { margin: 14px 0 12px; padding: 11px 15px; border-radius: 14px; background: #ecd6a6; color: var(--ink); font-size: 15.5px; line-height: 1.4; }
 /* de kaart bewaren op de gsm */
 .bewaar p { margin: 0 0 14px; } .bewaar-doe { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; } .bewaar .btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
 .bewaar-zo { margin: 4px 0 22px; padding: 0; list-style: none; counter-reset: bz; } .bewaar-zo li { position: relative; padding: 14px 0 14px 48px; border-top: 1px dashed #cdbca3; line-height: 1.45; counter-increment: bz; } .bewaar-zo li::before { content: counter(bz); position: absolute; left: 6px; top: 8px; font: italic 400 40px/1 var(--serif); color: var(--klei); } .bewaar-zo svg { width: 22px; height: 22px; vertical-align: -5px; fill: none; stroke: var(--klei); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (prefers-reduced-motion: reduce) { .kal-een .kal-blad { animation: none; } }

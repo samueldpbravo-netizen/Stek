@@ -14,7 +14,6 @@ window.STEK = {
   maps: "https://www.google.com/maps/search/?api=1&query=Stek+Nederkouter+129+9000+Gent",
   /* Onze eigen pagina's. Neemt de zaak alleen de website, dan komt hier de link van hun eigen dienst. */
   booking: "reserveren.html",
-  giftcards: "cadeaubon.html",
 
   /* 0 = zondag ... 6 = zaterdag. null = gesloten. */
   hours: { 0: null, 1: ["09:00", "16:00"], 2: ["09:00", "16:00"], 3: ["09:00", "16:00"], 4: ["09:00", "16:00"], 5: ["09:00", "16:00"], 6: ["09:00", "16:00"] },

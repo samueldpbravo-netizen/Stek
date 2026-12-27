@@ -19,7 +19,7 @@
     $("[data-plek]").innerHTML = knop("plek", "binnen", "Binnen") + (inst.buiten ? knop("plek", "buiten", "Buiten") : "") + knop("plek", "maakt niet uit", "Maakt niet uit");
     form.personen.value = "2"; form.plek.value = "maakt niet uit"; teken();
     if (!open1(maand)) { maand = volgende(maand, 1); teken(); } bij();
-    S.roep("/api/ik").then(function (ik) { var n = ik.naam.trim(), i = n.indexOf(" "); if (!form.voornaam.value && !form.achternaam.value) { form.voornaam.value = i < 0 ? n : n.slice(0, i); form.achternaam.value = i < 0 ? "" : n.slice(i + 1).trim(); } form.email.value = form.email.value || ik.email; }, function () { /* niet ingelogd, hoeft niet */ });
+    S.roep("/api/ik").then(function (ik) { var n = ik.naam.trim(), i = n.indexOf(" "); if (!form.voornaam.value && !form.achternaam.value) { form.voornaam.value = i < 0 ? n : n.slice(0, i); form.achternaam.value = i < 0 ? "" : n.slice(i + 1).trim(); } }, function () { /* niet ingelogd, hoeft niet */ });
   }, S.fout);
 
   /* ---------- maandblad ---------- */
@@ -65,30 +65,37 @@
     if (e) e.preventDefault();
     var n = [], f = form;
     if (!k.dag) n.push("een dag"); if (k.dag && k.min === null) n.push("een uur");
-    if (!f.voornaam.value.trim()) n.push("je voornaam"); if (!f.achternaam.value.trim()) n.push("je achternaam"); if (f.tel.value.replace(/\D/g, "").length < 9) n.push("je telefoonnummer"); if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim())) n.push("je e-mailadres");
+    if (!f.voornaam.value.trim()) n.push("je voornaam"); if (!f.achternaam.value.trim()) n.push("je achternaam"); if (f.tel.value.replace(/\D/g, "").length < 9) n.push("je telefoonnummer");
     var w = $("[data-fout]"); w.hidden = !n.length; w.textContent = n.length ? "Nog nodig: " + (n.length > 1 ? n.slice(0, -1).join(", ") + " en " : "") + n[n.length - 1] + "." : "";
     if (n.length) return;
     var b = $("[data-verstuur]"); b.disabled = true;
-    S.roep("/api/reserveer", { dag: k.dag, min: k.min, personen: k.personen, plek: k.plek, naam: f.voornaam.value.trim() + " " + f.achternaam.value.trim(), tel: f.tel.value, email: f.email.value, opmerking: f.opmerking.value, website: f.website.value }).then(function (u) { klaar(u.reservatie, u.code, true); }, function (x) { b.disabled = false; w.hidden = false; w.textContent = x.message; if (x.status === 409) uren(); });
+    S.roep("/api/reserveer", { dag: k.dag, min: k.min, personen: k.personen, plek: k.plek, naam: f.voornaam.value.trim() + " " + f.achternaam.value.trim(), tel: f.tel.value, opmerking: f.opmerking.value, website: f.website.value }).then(function (u) { klaar(u.reservatie, u.code, true); }, function (x) { b.disabled = false; w.hidden = false; w.textContent = x.message; if (x.status === 409) uren(); });
   }
   form.addEventListener("submit", stuur); $("[data-verstuur]").addEventListener("click", stuur);
 
   /* ---------- bevestigd ---------- */
-  function ics(r) {
-    var s = r.dag.replace(/-/g, "") + "T" + r.uur.replace(":", "") + "00", e = String(+r.uur.slice(0, 2) + 1).padStart(2, "0") + r.uur.slice(3);
-    return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Stek//Reservatie//NL", "BEGIN:VEVENT", "UID:" + s + "@stekgent.be", "DTSTAMP:" + new Date().toISOString().replace(/[-:]|\.\d+/g, ""), "DTSTART;TZID=Europe/Brussels:" + s, "DTEND;TZID=Europe/Brussels:" + r.dag.replace(/-/g, "") + "T" + e + "00", "SUMMARY:Stek met " + r.personen, "LOCATION:" + (D.street + ", " + D.city).replace(/,/g, "\\,"), "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  /* geen mail: de gast bewaart de reservatie zelf, met de link om te annuleren erbij */
+  function adres(code) { return location.href.split("#")[0] + "#" + code; }
+  function ics(r, code) {
+    var van = +r.uur.slice(0, 2) * 60 + +r.uur.slice(3), vrij = function (x) { return x.replace(/([,;\\])/g, "\\$1").replace(/\n/g, "\\n"); };
+    /* het uur in Gent omgerekend naar wereldtijd, dat begrijpt elke agenda */
+    var utc = function (m) { var x = Date.UTC(+r.dag.slice(0, 4), +r.dag.slice(5, 7) - 1, +r.dag.slice(8), 0, m), g = new Date(x).toLocaleString("sv-SE", { timeZone: "Europe/Brussels" }).replace(" ", "T") + "Z"; return new Date(2 * x - Date.parse(g)).toISOString().replace(/[-:]|\.\d+/g, ""); };
+    return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Stek//Reservatie//NL", "BEGIN:VEVENT", "UID:" + code + "@stekgent.be", "DTSTAMP:" + new Date().toISOString().replace(/[-:]|\.\d+/g, ""), "DTSTART:" + utc(van), "DTEND:" + utc(van + 120), "SUMMARY:" + vrij("Tafel bij Stek, " + r.personen + (r.personen === 1 ? " persoon" : " personen")), "LOCATION:" + vrij(D.street + ", " + D.city), "DESCRIPTION:" + vrij("Op naam van " + r.naam + ". Toch niet? Annuleer hier: " + adres(code)), "URL:" + adres(code), "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:-P1D", "DESCRIPTION:" + vrij("Morgen een tafel bij Stek om " + r.uur), "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
   }
   function klaar(r, code, net) {
-    $("[data-form-vak]").hidden = true; var v = $("[data-klaar]"), weg = r.status !== "bevestigd" && r.status !== "aangekomen", oud = r.dag < vandaag; v.hidden = false;
+    $("[data-form-vak]").hidden = true; document.body.classList.add("res-af"); var v = $("[data-klaar]"), weg = r.status !== "bevestigd" && r.status !== "aangekomen", oud = r.dag < vandaag; v.hidden = false;
+    /* vanaf nu is dit de pagina van deze reservatie. Vernieuwen of bewaren kan gerust */
+    if (net) history.replaceState(null, "", "#" + code);
     $("[data-titel]").innerHTML = weg ? "Geannuleerd" : net ? "Je tafel <em>staat klaar</em>" : "Je <em>tafel</em>";
     v.innerHTML = '<div class="ticket ticket-los"><span class="ticket-gat" aria-hidden="true"></span><p class="ticket-t">' + S.datum(r.dag) + '</p><p class="ticket-u">' + esc(r.uur) + '</p><p class="ticket-p">' + r.personen + (r.personen === 1 ? " persoon" : " personen") + (r.plek !== "maakt niet uit" ? ", " + esc(r.plek) : "") + ", op naam van " + esc(r.naam) + "</p>" +
-      (weg ? '<a class="btn btn-ink" href="reserveren.html" data-opnieuw>Kies een ander moment</a>' : oud ? "" : '<div class="ticket-k2"><button type="button" class="btn btn-ink" data-agenda>Zet in je agenda</button><button type="button" class="link" data-weg>Annuleer</button></div>') + "</div>" +
-      (net ? '<p class="res-na">' + (S.demo ? "In het echt krijg je nu een mail. In dit voorbeeld zie je die in het beheer, bij Mails. " : "Je krijgt een mail met deze gegevens. ") + "We houden je tafel een kwartier vrij." + (S.demo ? ' <a href="beheer.html" target="_blank" rel="noopener">Kijk hoe het bij de zaak binnenkomt</a>' : "") + "</p>" : "");
+      (weg ? '<a class="btn btn-ink" href="reserveren.html" data-opnieuw>Kies een ander moment</a>' : oud ? "" : '<div class="ticket-k2"><button type="button" class="btn btn-klei" data-agenda>Zet in je agenda</button><button type="button" class="link" data-kopieer>Kopieer de link</button><button type="button" class="link" data-weg>Annuleer</button></div>') + "</div>" +
+      (weg || oud ? "" : '<div class="res-na"><p>Zet je tafel in je agenda, dan krijg je de dag ervoor een seintje. Daar staat ook de link om te annuleren. We houden je tafel een kwartier vrij.</p>' + (S.demo && net ? '<p class="demo-tip">Je reservatie staat al in <a href="beheer.html#blad=' + r.dag + '" target="_blank" rel="noopener">het beheer, bij Reservaties</a>.</p>' : "") + "</div>");
     scrollTo(0, 0);
     v.onclick = function (e) {
       var b = e.target.closest("button,a"); if (!b) return;
       if (b.matches("[data-opnieuw]")) { e.preventDefault(); history.replaceState(null, "", location.pathname); location.reload(); }
-      if (b.matches("[data-agenda]")) { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics(r)], { type: "text/calendar" })); a.download = "stek.ics"; a.click(); }
+      if (b.matches("[data-agenda]")) { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics(r, code)], { type: "text/calendar" })); a.download = "tafel-bij-stek.ics"; a.click(); }
+      if (b.matches("[data-kopieer]")) navigator.clipboard.writeText(adres(code)).then(function () { S.meld("Gekopieerd. Met deze link zie je je tafel of annuleer je."); }, function () { S.meld("Kopiëren lukt hier niet. Bewaar deze pagina bij je bladwijzers.", true); });
       if (b.matches("[data-weg]")) { if (!b.dataset.zeker) { b.dataset.zeker = 1; b.textContent = "Zeker? Tik nog eens"; return; } S.roep("/api/reservatie/weg", { code: code }).then(function () { r.status = "geannuleerd"; klaar(r, code); S.meld("Dankjewel om het te laten weten."); }, S.fout); }
     };
   }
