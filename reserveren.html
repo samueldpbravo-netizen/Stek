@@ -8,8 +8,10 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#efe6d7">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=62fc7cb0">
-<link rel="stylesheet" href="css/systeem.css?v=62fc7cb0">
+<link rel="preload" as="font" type="font/woff2" href="fonts/bricolage-grotesque-latin-standard-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/instrument-serif-latin-400-italic.woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=eee45e9b">
+<link rel="stylesheet" href="css/systeem.css?v=eee45e9b">
 </head>
 <body class="">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-leaf" viewBox="0 0 180 172"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M89 5 L152.5 105 L89.5 155.5 L33 103 C46 72 64 40 89 5 Z"/><path d="M89.5 5 L90 166"/><path d="M90 111 L133 75"/></g></symbol></svg>
@@ -23,11 +25,12 @@
     <li><a href="index.html#langskomen">Langskomen</a></li>
     <li><a href="werken.html">Werken</a></li>
   </ul>
-  <span class="nav-r"><a class="nav-kaart" href="mijn.html"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Stempelkaart</a><a class="btn btn-ink btn-sm" data-booking href="reserveren.html">Reserveer</a></span>
+  <span class="nav-r"><a class="nav-taal" href="?lang=en" hreflang="en" data-taal aria-label="English">EN</a><a class="nav-kaart" href="mijn.html"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Stempelkaart</a><a class="btn btn-ink btn-sm" data-booking href="reserveren.html">Reserveer</a><button type="button" class="nav-menu" data-menublad aria-haspopup="dialog" aria-label="Menu"><i aria-hidden="true"></i></button></span>
 </nav>
 
 <main class="res wrap">
   <header class="res-kop"><p class="eyebrow">Reserveren</p><h1 class="h1" data-titel>Een tafel <em>voor jou</em></h1></header>
+  <div class="res-tafels" data-tafels hidden></div>
   <div class="res-grid" data-form-vak>
     <form class="res-form" data-form novalidate>
       <fieldset class="veld"><legend>Met hoeveel?</legend><div class="keuzes" data-personen></div><div class="meer-vak" data-meer hidden aria-live="polite"></div></fieldset>
@@ -64,10 +67,11 @@
   </div>
 </footer>
 
-<script src="js/data.js?v=62fc7cb0"></script>
-<script src="js/instelling.js?v=62fc7cb0"></script>
-<script src="js/main.js?v=62fc7cb0"></script>
-<script src="js/systeem.js?v=62fc7cb0"></script>
-<script src="js/reserveren.js?v=62fc7cb0"></script>
+<script src="js/data.js?v=eee45e9b"></script>
+<script src="js/instelling.js?v=eee45e9b"></script>
+<script src="js/taal.js?v=eee45e9b"></script>
+<script src="js/main.js?v=eee45e9b"></script>
+<script src="js/systeem.js?v=eee45e9b"></script>
+<script src="js/reserveren.js?v=eee45e9b"></script>
 </body>
 </html>

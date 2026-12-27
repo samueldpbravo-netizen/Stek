@@ -98,7 +98,7 @@
       });
       el("path", { class: "pl-stengel pl-later-stengel", d: stengel }, svg); svg.insertBefore(svg.lastChild, st);
     };
-    P.vak = function (x, y, w, hh) { var s = x.toFixed(1) + " " + y.toFixed(1) + " " + w.toFixed(1) + " " + hh.toFixed(1); if (s !== laatst) { svg.setAttribute("viewBox", s); laatst = s; } };
+    P.vak = function (x, y, w, hh) { if (!(w > 0 && hh > 0)) return; var s = x.toFixed(1) + " " + y.toFixed(1) + " " + w.toFixed(1) + " " + hh.toFixed(1); if (s !== laatst) { svg.setAttribute("viewBox", s); laatst = s; } };
     P.heel = function (marge) { P.vak(10 - (marge || 0), P.boven, 380 + 2 * (marge || 0), H - P.boven); };
     P.zet(0); return P;
   };

@@ -9,6 +9,8 @@
   S.roep("/api/ik").then(function () { location.replace("mijn.html"); }, function () { return S.roep("/api/zaak").then(begin); }).catch(S.fout);
 
   function begin(z) {
+    /* zonder Google-sleutel op de server blijft enkel de kaart op naam over, en de eigenaar kan die ook afzetten */
+    if (!z.google) { $(".btn-google").hidden = true; var bz = $(".btn-zonder"); bz.textContent = "Maak je stempelkaart"; bz.className = "btn btn-klei btn-zonder"; } if (!z.reis.zonder) $(".btn-zonder").hidden = true;
     var st = z.reis.stappen.slice(0, 8), P = window.STEK_PLANT(st), B = P.bladen, giften = [];
     $("[data-plant]").appendChild(P.svg);
     st.forEach(function (s, i) { if (s) giften.push(i); });
@@ -19,15 +21,15 @@
     if (giften.length > 2) { var g3 = giften[2]; sc.push({ s: 3, dag: g3, groei: g3 + 1, t: 3.2, tekst: ["Stempel " + (g3 + 1), st[g3].titel], vak: gift(g3) }); }
     sc.push({ s: 4, groei: st.length, t: 4.2, dag: -1, tekst: ["", "Elk bezoek een stempel"], vak: null });
 
-    $("[data-tekst]").innerHTML = sc.map(function (x) { return "<div>" + (x.tekst[0] ? "<small>" + S.esc(x.tekst[0]) + "</small>" : "") + "<b>" + S.esc(x.tekst[1]) + "</b></div>"; }).join("");
+    $("[data-tekst]").innerHTML = sc.map(function (x) { return "<div>" + (x.tekst[0] ? "<small>" + S.esc(S.T(x.tekst[0])) + "</small>" : "") + "<b>" + S.esc(S.T(x.tekst[1])) + "</b></div>"; }).join("");
     $("[data-strook]").innerHTML = window.STEK_KALENDER(st, { klein: true }); $("[data-kalender]").innerHTML = window.STEK_KALENDER(st, { nu: 1 });
-    $("[data-regel]").textContent = z.reis.regel + " Is de kaart vol, dan begint ze opnieuw vanaf stempel " + z.reis.herbegin + ".";
-    if (!z.reis.stappen[0] || z.reis.stappen[0].soort !== "korting") document.title = "Welkom";
+    $("[data-regel]").textContent = S.T(z.reis.regel) + " " + S.T("Is de kaart vol, dan begint ze opnieuw vanaf stempel {0}.", z.reis.herbegin);
+    if (!z.reis.stappen[0] || z.reis.stappen[0].soort !== "korting") document.title = S.T("Welkom");
 
     var teksten = document.querySelectorAll("[data-tekst] > div"), dagen = document.querySelectorAll("[data-strook] li"), start = [], som = 0;
     sc.forEach(function (x) { start.push(som); som += x.t; });
     var nu = 0, vorig = 0, loopt = !reduce, scene = -1, echt = 0, W = 1, H = 1, pan = 210, tekstOnder = 280;
-    function meet() { var bk = document.getElementById("demo"); film.style.setProperty("--demo", (bk ? bk.offsetHeight : 0) + "px"); W = film.clientWidth; H = film.clientHeight; var p = $("[data-paneel]"); pan = H - p.offsetTop; var hg = Math.max.apply(null, [].map.call(teksten, function (d) { return d.offsetHeight; })), t = $("[data-tekst]"); t.style.height = hg + "px"; tekstOnder = $("[data-boven]").offsetTop + t.offsetTop + hg; }
+    function meet() { var bk = document.getElementById("demo"); film.style.setProperty("--demo", (bk ? bk.getBoundingClientRect().height : 0) + "px"); W = film.clientWidth; H = film.clientHeight; var p = $("[data-paneel]"); var vak = film.getBoundingClientRect(); pan = vak.bottom - p.getBoundingClientRect().top; var hg = Math.max.apply(null, [].map.call(teksten, function (d) { return d.offsetHeight; })), t = $("[data-tekst]"); t.style.height = hg + "px"; tekstOnder = t.getBoundingClientRect().bottom - vak.top; }
     function kader(x) {
       /* waar de camera staat: het blad in het vrije stuk tussen de tekst en de knop. Wat al gegroeid is, zakt achter de knop weg */
       var boven = tekstOnder + 6, vrij = H - boven - pan;

@@ -2,14 +2,16 @@
    W = teksten en foto's, G = uren, kaart en Handig om te weten. Elke stap gaat op een stapel, zo kan je altijd terug. */
 window.STEK_SITEBEHEER = function (B) {
   "use strict";
-  var S = window.STEK_SYS, L = window.STEK_UITLEG, esc = S.esc, D = null, W = {}, G = null, stapel = [], was = {}, fotos = {}, api = null, laatst = null, pagina = "index.html", maat = innerWidth < 900 ? "gsm" : "computer", bewaard = null, kijker = null;
-  var PAG = [["index.html", "Startpagina"], ["werken.html", "Jobpagina"]], DELEN = ["hours", "special", "menu", "rules"], DG = ["zondag", "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag"];
+  var S = window.STEK_SYS, L = window.STEK_UITLEG, esc = S.esc, D = null, W = {}, G = null, stapel = [], was = {}, fotos = {}, api = null, laatst = null, jobs = [], pagina = "index.html", maat = innerWidth < 900 ? "gsm" : "computer", bewaard = null, kijker = null;
+  var PAG = [["index.html", "Startpagina"], ["werken.html", "Jobpagina"]], DELEN = ["hours", "special", "menu", "rules", "extra", "antwoorden", "engels"], DG = ["zondag", "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag"];
   function $(s, el) { return (el || document).querySelector(s); }
   function $$(s, el) { return [].slice.call((el || document).querySelectorAll(s)); }
+  var ALG = [["gluten", "Gluten"], ["schaaldieren", "Schaaldieren"], ["ei", "Ei"], ["vis", "Vis"], ["pinda", "Pinda"], ["soja", "Soja"], ["melk", "Melk"], ["noten", "Noten"], ["selderij", "Selderij"], ["mosterd", "Mosterd"], ["sesam", "Sesam"], ["sulfiet", "Sulfiet"], ["lupine", "Lupine"], ["weekdieren", "Weekdieren"]];
+  var VRG = [["honden", "Zijn honden welkom?"], ["rolstoel", "Raak je binnen met een rolstoel of een kinderwagen?"], ["vegetarisch", "Welke gerechten zijn vegetarisch of vegan?"], ["kinderstoelen", "Zijn er kinderstoelen?"], ["talen", "In welke talen helpen jullie?"]];
   function kloon(x) { return JSON.parse(JSON.stringify(x === undefined ? null : x)); }
   function gelijk(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
   /* dezelfde vorm, enkel andere woorden? Dan hoeft de kopie niet opnieuw te laden */
-  function vorm(g) { return JSON.stringify([g.hours, g.special, g.menu, g.rules], function (k, v) { return typeof v === "string" && !/^\d\d:\d\d$/.test(v) ? (v ? 1 : 0) : v; }); }
+  function vorm(g) { return JSON.stringify([g.hours, g.special, g.menu, g.rules, g.extra && JSON.stringify(g.extra).replace(/\d/g, "0")], function (k, v) { return typeof v === "string" && !/^\d\d:\d\d$/.test(v) ? (v ? 1 : 0) : v; }); }
   function vers() { W = {}; was = {}; stapel = []; G = kloon(D.gegevens); }
   function vuil() { return D && (Object.keys(W).length || DELEN.some(function (k) { return !gelijk(G[k], D.gegevens[k]); })); }
   window.STEK_VUIL = vuil;
@@ -17,12 +19,15 @@ window.STEK_SITEBEHEER = function (B) {
 
   /* ---------- het scherm ---------- */
   function toon() {
+    /* de lijst met vertalingen, om te weten waar nog Engels ontbreekt */
+    if (!window.STEK_EN) S.script("js/en.js").catch(function () { window.STEK_EN = {}; });
+    S.roep("/api/zaak").then(function (z) { jobs = z.jobs.functies || []; }, function () { /* dan zonder de jobs */ });
     S.roep("/api/team/site").then(function (d) {
       if (!B.hier()) return; var oud = vuil(); D = d; if (!oud) vers();
       B.vak().innerHTML = B.kop("De site", "site", "Dit is een kopie van jullie website. Tik op een potlood en verander wat je wil.", '<a class="btn btn-line" href="index.html" target="_blank" rel="noopener">Bekijk de echte site</a>') +
         '<div class="sb"><div class="sb-balk" data-uitleg="sitebalk"><div class="sb-keuze" role="group" aria-label="Welke pagina">' + PAG.map(function (p) { return '<button type="button" data-sb-pag="' + p[0] + '" aria-pressed="' + (p[0] === pagina) + '">' + p[1] + "</button>"; }).join("") + '</div><div class="sb-keuze sb-maat" role="group" aria-label="Hoe zie je de kopie"><button type="button" data-sb-maat="computer" aria-pressed="' + (maat === "computer") + '">Computer</button><button type="button" data-sb-maat="gsm" aria-pressed="' + (maat === "gsm") + '">Gsm</button></div><p class="sb-stand" data-sb-stand aria-live="polite"></p><div class="sb-doe"><button type="button" class="btn btn-line" data-sb-terug>Maak ongedaan</button><button type="button" class="btn btn-klei" data-sb-pub>Publiceer</button></div></div>' +
         '<div class="sb-raam" data-uitleg="kopie"><div class="sb-scherm"><iframe title="Kopie van de website" data-sb-kopie></iframe></div></div></div>' +
-        '<div class="inst sb-onder"><section class="vak" data-uitleg="lijsten">' + B.h2("Liever in een lijst", "lijsten") + '<p>Handig als je veel tegelijk verandert. Ook dit staat pas online als je publiceert.</p><div class="sb-lijsten"><button type="button" class="btn btn-line" data-sb-lijst="uren">Uren van een gewone week</button><button type="button" class="btn btn-line" data-sb-lijst="anders">Vakantie en andere uren</button><button type="button" class="btn btn-line" data-sb-lijst="kaart">De kaart</button><button type="button" class="btn btn-line" data-sb-lijst="handig">Handig om te weten</button></div><p class="kleintjes" style="margin:16px 0 0"><a href="info.html" target="_blank" rel="noopener">Bekijk wat Google en AI over jullie lezen</a>. Dat past zich vanzelf aan.</p></section><section class="vak" data-uitleg="versies">' + B.h2("Vorige versies", "versies") + '<p>Elke keer dat iemand publiceert, bewaren we de hele site. Je kan altijd terug.</p><div data-sb-versies></div></section></div>';
+        '<div class="inst sb-onder"><section class="vak" data-uitleg="lijsten">' + B.h2("Liever in een lijst", "lijsten") + '<p>Handig als je veel tegelijk verandert. Ook dit staat pas online als je publiceert.</p><div class="sb-lijsten"><button type="button" class="btn btn-line" data-sb-lijst="uren">Uren van een gewone week</button><button type="button" class="btn btn-line" data-sb-lijst="anders">Vakantie en andere uren</button><button type="button" class="btn btn-line" data-sb-lijst="kaart">De kaart</button><button type="button" class="btn btn-line" data-sb-lijst="prijzen">Prijzen en allergenen</button><button type="button" class="btn btn-line" data-sb-lijst="handig">Handig om te weten</button><button type="button" class="btn btn-line" data-sb-lijst="vragen">Vragen van gasten</button><button type="button" class="btn btn-line" data-sb-lijst="engels">Engelse teksten</button></div><p class="kleintjes" style="margin:16px 0 0"><a href="info.html" target="_blank" rel="noopener">Bekijk wat Google en AI over jullie lezen</a>. Dat past zich vanzelf aan.</p></section><section class="vak" data-uitleg="versies">' + B.h2("Vorige versies", "versies") + '<p>Elke keer dat iemand publiceert, bewaren we de hele site. Je kan altijd terug.</p><div data-sb-versies></div></section></div>';
       versies(); laad(); stand(); B.getekend(); $(".sb").addEventListener("click", tik); $(".sb-onder").addEventListener("click", tik);
       if (kijker) kijker.disconnect(); if (window.ResizeObserver) { kijker = new ResizeObserver(maten); kijker.observe($(".sb-raam")); }
     }, B.mis);
@@ -46,11 +51,13 @@ window.STEK_SITEBEHEER = function (B) {
     leg: function (data) { DELEN.forEach(function (k) { if (G && G[k] !== undefined) data[k] = kloon(G[k]); }); },
     klaar: function (a) { api = a; a.toon(W, G, fotos); if (bewaard) { a.naar(bewaard); bewaard = null; } var s = $(".sb-scherm"); if (s) s.classList.remove("bezig"); },
     wijzig: function (k, v, oud) {
-      stap(); if (k[0] === "d") { var p = k.slice(2).split("/"), o = p.slice(0, -1).reduce(function (x, y) { return x[y]; }, G); o[p[p.length - 1]] = v; }
+      stap(); if (k[0] === "d") { var p = k.slice(2).split("/"), o = p.slice(0, -1).reduce(function (x, y) { return x[y]; }, G), voor = o[p[p.length - 1]]; o[p[p.length - 1]] = v; if (p[0] === "menu") hernoem(voor, v); }
       else { if (!(k in was)) was[k] = oud; if (k[0] === "t" && v === was[k]) delete W[k]; else W[k] = v; } stand();
     },
     foto: function (id, d) { fotos[id] = d; }, lijst: lijst
   };
+  /* krijgt een gerecht een andere naam, dan verhuizen de prijs en de allergenen mee */
+  function hernoem(oud, v) { var x = G.extra; if (x && oud !== v && Object.prototype.hasOwnProperty.call(x, oud) && gerechten(G.menu).indexOf(oud) < 0) { x[v] = x[oud]; delete x[oud]; } }
   function stap() { stapel.push(JSON.stringify([W, G])); if (stapel.length > 80) stapel.shift(); laatst = null; }
 
   /* ---------- hoe ver sta je ---------- */
@@ -68,10 +75,23 @@ window.STEK_SITEBEHEER = function (B) {
   function u(x) { return x ? x[0] + " tot " + x[1] : "gesloten"; }
   function bladeren(o, pad, uit) { if (typeof o === "string") uit[pad] = o; else if (o && typeof o === "object") Object.keys(o).forEach(function (k) { bladeren(o[k], pad ? pad + "/" + k : k, uit); }); return uit; }
   function gerechten(m) { var l = []; (m || []).forEach(function (c) { (c.groups || []).forEach(function (g) { l = l.concat(g[1]); }); (c.items || []).forEach(function (i) { l.push(i[0]); }); (c.drinks || []).forEach(function (d) { l = l.concat(d.list); }); }); return l; }
+  function lijsten(m) { var l = []; m.forEach(function (c) { (c.groups || []).forEach(function (g) { l.push(g[1]); }); if (c.items) l.push(c.items.map(function (i) { return i[0]; })); (c.drinks || []).forEach(function (d) { l.push(d.list); }); }); return l; }
+  /* alles wat een gast leest en de zaak zelf kan veranderen: de sleutel voor het Engels is de Nederlandse tekst */
+  function teksten() {
+    var l = [], w = Object.assign({}, D.inhoud, W); Object.keys(w).forEach(function (k) { if (k[0] === "t" && w[k]) l.push(w[k]); });
+    G.menu.forEach(function (c) { l.push(c.name, c.when, c.intro); (c.groups || []).forEach(function (g) { l.push(g[0]); }); (c.items || []).forEach(function (i) { l.push(i[1]); }); (c.drinks || []).forEach(function (d) { l.push(d.word, d.note); }); });
+    l = l.concat(gerechten(G.menu)); G.rules.forEach(function (r) { l.push(r[0], r[1]); }); jobs.forEach(function (j) { l.push(j.naam, j.uitleg); }); Object.keys(G.antwoorden || {}).forEach(function (k) { l.push(G.antwoorden[k]); });
+    return l.map(function (t) { return t && t.replace(/\s+/g, " ").trim(); }).filter(function (t, i, a) { return t && a.indexOf(t) === i; });
+  }
+  function heeftEn(t) { return window.STEK_HEEFT_EN(t); }
   function verschil() {
     if (!D) return []; var l = Object.keys(W).map(function (k) { return k[0] === "b" ? ["Foto", "", "een nieuwe foto"] : ["Tekst", kort(was[k]), kort(W[k])]; }), a = D.gegevens;
     [1, 2, 3, 4, 5, 6, 0].forEach(function (i) { if (!gelijk(a.hours[i] || null, G.hours[i] || null)) l.push(["Uren op " + DG[i], u(a.hours[i]), u(G.hours[i])]); });
     var s1 = a.special || {}, s2 = G.special || {}; Object.keys(s2).sort().forEach(function (d) { if (!(d in s1) || !gelijk(s1[d], s2[d])) l.push(["Op " + S.datum(d), d in s1 ? u(s1[d]) : "gewone uren", u(s2[d])]); }); Object.keys(s1).sort().forEach(function (d) { if (!(d in s2) && d >= B.ik().vandaag) l.push(["Op " + S.datum(d), u(s1[d]), "gewone uren"]); });
+    var e1 = a.extra || {}, e2 = G.extra || {}, zegE = function (y) { return y ? [y.prijs && "€ " + y.prijs, y.veg && (y.veg === "vegan" ? "vegan" : "vegetarisch"), y.al && y.al.join(", ")].filter(Boolean).join(", ") : ""; };
+    Object.keys(Object.assign({}, e1, e2)).forEach(function (n) { if (!gelijk(e1[n], e2[n]) && gerechten(G.menu).indexOf(n) >= 0) l.push([n, zegE(e1[n]), zegE(e2[n])]); });
+    VRG.forEach(function (v) { var p = (a.antwoorden || {})[v[0]] || "", q = (G.antwoorden || {})[v[0]] || ""; if (p !== q) l.push([v[1], kort(p), kort(q)]); });
+    var n1 = a.engels || {}, n2 = G.engels || {}; Object.keys(Object.assign({}, n1, n2)).forEach(function (k) { if (n1[k] !== n2[k]) l.push(["Engels voor " + kort(k), kort(n1[k] || ""), kort(n2[k] || "")]); });
     [["menu", "De kaart"], ["rules", "Handig om te weten"]].forEach(function (x) {
       var o = a[x[0]], n = G[x[0]]; if (gelijk(o, n)) return; var p = bladeren(o, "", {}), q = bladeren(n, "", {});
       if (gelijk(Object.keys(p), Object.keys(q))) { Object.keys(q).forEach(function (k) { if (p[k] !== q[k]) l.push([x[1], kort(p[k]), kort(q[k])]); }); return; }
@@ -121,7 +141,22 @@ window.STEK_SITEBEHEER = function (B) {
         var v = m.groups ? m.groups.map(function (x, j) { return "<h3>" + esc(x[0]) + '</h3><textarea data-g="' + j + '" aria-label="' + esc(x[0]) + '">' + esc(x[1].join("\n")) + "</textarea>"; }).join("") : m.drinks ? m.drinks.map(function (x, j) { return "<h3>" + esc(x.word) + '</h3><textarea data-g="' + j + '" aria-label="' + esc(x.word) + '">' + esc(x.list.join("\n")) + "</textarea>"; }).join("") : '<textarea data-items aria-label="' + esc(m.name) + '">' + esc(m.items.map(function (x) { return x[0] + (x[1] ? ": " + x[1] : ""); }).join("\n")) + "</textarea>";
         return '<details class="kaartdeel" data-m="' + i + '"' + (m.id === cat ? " open" : "") + "><summary>" + esc(m.name) + (m.when ? ", " + esc(m.when) : "") + '</summary><div class="dranklijst">' + v + "</div></details>";
       }).join("");
-    }, function (f) { G.menu = G.menu.map(function (m, i) { var n = kloon(m), d = $('[data-m="' + i + '"]', f); if (n.groups) n.groups.forEach(function (x, j) { x[1] = regels($('[data-g="' + j + '"]', d).value); }); else if (n.drinks) n.drinks.forEach(function (x, j) { x.list = regels($('[data-g="' + j + '"]', d).value); }); else n.items = regels($("[data-items]", d).value).map(metUitleg); return n; }); }],
+    }, function (f) { var voor = lijsten(G.menu); G.menu = G.menu.map(function (m, i) { var n = kloon(m), d = $('[data-m="' + i + '"]', f); if (n.groups) n.groups.forEach(function (x, j) { x[1] = regels($('[data-g="' + j + '"]', d).value); }); else if (n.drinks) n.drinks.forEach(function (x, j) { x.list = regels($('[data-g="' + j + '"]', d).value); }); else n.items = regels($("[data-items]", d).value).map(metUitleg); return n; }); lijsten(G.menu).forEach(function (l, i) { if (voor[i] && l.length === voor[i].length) l.forEach(function (n, j) { hernoem(voor[i][j], n); }); }); if (G.extra) { var op = gerechten(G.menu); Object.keys(G.extra).forEach(function (n) { if (op.indexOf(n) < 0) delete G.extra[n]; }); } }],
+    prijzen: ["Prijzen en allergenen", "Vul in wat je wil tonen. Laat je iets leeg, dan staat er ook niets op de site.", function () {
+      var al = {};
+      return '<label class="veld pz-zoek"><span>Zoek een gerecht</span><input type="search" data-pzzoek autocomplete="off"></label>' + G.menu.map(function (m, i) {
+        return '<details class="kaartdeel" data-pzdeel' + (i ? "" : " open") + "><summary>" + esc(m.name) + '</summary><div class="pz-lijst">' + gerechten([m]).map(function (n) {
+          if (al[n]) return ""; al[n] = 1; var x = (G.extra || {})[n] || {}, a = x.al || [];
+          return '<div class="pz" data-pz="' + esc(n) + '"><b>' + esc(n) + '</b><label class="pz-prijs"><span>Prijs in euro</span><input inputmode="decimal" maxlength="6" pattern="\\s*[0-9]{1,3}([.,][0-9]{2})?\\s*" title="Bijvoorbeeld 8,50" placeholder="leeg" value="' + esc(x.prijs || "") + '"></label><label class="pz-veg"><span>Soort</span><select><option value="">gewoon</option><option value="veggie"' + (x.veg === "veggie" ? " selected" : "") + '>vegetarisch</option><option value="vegan"' + (x.veg === "vegan" ? " selected" : "") + '>vegan</option></select></label><details class="pz-al"><summary>Allergenen: <i>' + (a.length ? esc(a.join(", ")) : "niets ingevuld") + "</i></summary><div>" + ALG.map(function (g) { return '<label class="vink"><input type="checkbox" value="' + g[0] + '"' + (a.indexOf(g[0]) >= 0 ? " checked" : "") + "><span>" + g[1] + "</span></label>"; }).join("") + "</div></details></div>";
+        }).join("") + "</div></details>";
+      }).join("") + '<p class="kleintjes">De zaak is zelf verantwoordelijk dat de allergenen kloppen. Onder de kaart staat altijd dat een gast het best even vraagt.</p>';
+    }, function (f) { var u = {}; $$("[data-pz]", f).forEach(function (r) { var x = {}, p = $(".pz-prijs input", r).value.trim().replace(".", ","), v = $("select", r).value, a = $$(".pz-al input:checked", r).map(function (i) { return i.value; }); if (p) x.prijs = p; if (v) x.veg = v; if (a.length) x.al = a; if (Object.keys(x).length) u[r.dataset.pz] = x; }); if (Object.keys(u).length || G.extra) G.extra = u; }],
+    vragen: ["Vragen van gasten", "Mensen vragen dit aan Google en aan ChatGPT. Wat je hier antwoordt, staat op de infopagina. Laat leeg wat je niet wil zeggen.", function () { return VRG.map(function (v) { return '<label class="veld"><span>' + v[1] + '</span><textarea name="' + v[0] + '" rows="2" maxlength="240">' + esc((G.antwoorden || {})[v[0]] || "") + "</textarea></label>"; }).join(""); }, function (f) { var u = {}; VRG.forEach(function (v) { var t = f.elements[v[0]].value.trim(); if (t) u[v[0]] = t; }); if (Object.keys(u).length || G.antwoorden) G.antwoorden = u; }],
+    engels: ["Engelse teksten", "Gasten kunnen rechtsboven Engels kiezen. Alles van het begin is al vertaald. Pas je iets aan of komt er iets bij, zet dan hier het Engels. Zonder Engels staat er gewoon het Nederlands.", function () {
+      var o = [], k = [], hr = G.engels || {}; teksten().forEach(function (t) { if (Object.prototype.hasOwnProperty.call(hr, t)) k.push(t); else if (!heeftEn(t)) o.push(t); });
+      function rij(t) { return '<label class="veld"><span>' + esc(kort(t)) + "</span>" + (t.length > 60 ? '<textarea rows="3" maxlength="1200" data-en="' + esc(t) + '">' + esc(hr[t] || "") + "</textarea>" : '<input maxlength="1200" data-en="' + esc(t) + '" value="' + esc(hr[t] || "") + '">') + "</label>"; }
+      return (o.length ? "<h3>Nog geen Engels</h3>" + o.map(rij).join("") : '<p class="niets">Alles staat in het Engels.</p>') + (k.length ? "<h3>Door jullie vertaald</h3>" + k.map(rij).join("") : "");
+    }, function (f) { var u = {}; $$("[data-en]", f).forEach(function (i) { var t = i.value.trim(); if (t) u[i.dataset.en] = t; }); if (Object.keys(u).length || G.engels) G.engels = u; }],
     handig: ["Handig om te weten", "De korte regels onderaan de startpagina. Links de titel, rechts de uitleg.", function () { return '<div data-regels>' + G.rules.map(function (r) { return '<div class="duo"><label class="veld"><span>Titel</span><input maxlength="60" required value="' + esc(r[0]) + '"></label><label class="veld"><span>Uitleg</span><input maxlength="240" value="' + esc(r[1]) + '"></label></div>'; }).join("") + "</div>"; }, function (f) { G.rules = $$(".duo", f).map(function (r) { return $$("input", r).map(function (i) { return i.value.trim(); }); }); }]
   };
   function lijst(k, cat) {
@@ -131,7 +166,12 @@ window.STEK_SITEBEHEER = function (B) {
       if (e.target.closest("[data-spbij]")) { var lg = $("[data-spleeg]", f); if (lg) lg.remove(); var m = S.plus(B.ik().vandaag, 1); $("[data-splijst]", f).insertAdjacentHTML("beforeend", spRij(m, m, null)); $("[data-splijst] .sp:last-child [data-eerste]", f).focus(); }
       var w = e.target.closest("[data-spweg]"); if (w) { w.closest(".sp").remove(); if (!$(".sp", f)) $("[data-splijst]", f).innerHTML = spLijst({}); }
     });
+    f.addEventListener("input", function (e) { if (!e.target.matches("[data-pzzoek]")) return; var q = e.target.value.trim().toLowerCase(); $$("[data-pz]", f).forEach(function (r) { r.hidden = q && r.dataset.pz.toLowerCase().indexOf(q) < 0; }); $$("[data-pzdeel]", f).forEach(function (d) { var n = $$("[data-pz]:not([hidden])", d).length; d.hidden = q && !n; if (q) d.open = !!n; }); });
+    /* een fout veld zit soms in een dichtgeklapt deel: klap het eerst open */
+    f.addEventListener("invalid", function (e) { for (var d = e.target.closest("details"); d; d = d.parentNode.closest("details")) d.open = true; }, true);
     f.addEventListener("change", function (e) {
+      if (e.target.closest(".pz-prijs")) e.target.value = e.target.value.replace(/€|\s/g, "").replace(".", ",").replace(/^(\d+,\d)$/, "$10");
+      if (e.target.closest(".pz-al")) { var pa = e.target.closest(".pz-al"); $("i", pa).textContent = $$("input:checked", pa).map(function (i) { return i.value; }).join(", ") || "niets ingevuld"; }
       var t = e.target, r = t.closest(".uurrij[data-d]"); if (r && t.type === "checkbox") { $$("select,.toe-tekst", r).forEach(function (y) { y.remove(); }); r.insertAdjacentHTML("beforeend", urenVak(t.checked ? ["09:00", "16:00"] : null)); }
       if (t.matches(".sp [data-van]")) $("[data-tot]", t.closest(".sp")).parentNode.classList.toggle("uit", !t.value);
       if (t.matches(".sp [data-eerste]")) { var z = $("[data-laatste]", t.closest(".sp")); if (!z.value || z.value < t.value) z.value = t.value; }
@@ -140,7 +180,7 @@ window.STEK_SITEBEHEER = function (B) {
       e.preventDefault(); var voor = JSON.stringify([W, G]), g = kloon(G); try { x[3](f); } catch (fout) { G = g; S.meld(typeof fout === "string" ? fout : "Daar klopt iets niet.", true); return; }
       v.close(); if (JSON.stringify([W, G]) === voor) return; stapel.push(voor); laatst = null; stand();
       /* laat meteen zien waar het staat */
-      var p = api && api.plek() || {}; if (pagina !== "index.html") { pagina = "index.html"; p = {}; knoppen(); } if (cat) p.tab = cat; laad(p); S.meld("Klaar. Kijk even in de kopie of het klopt.");
+      if (k === "vragen" || k === "engels") { S.meld(k === "vragen" ? "Klaar. Publiceer, dan staat het op de infopagina." : "Klaar. Publiceer, dan lezen gasten het in het Engels."); return; } var p = api && api.plek() || {}; if (pagina !== "index.html") { pagina = "index.html"; p = {}; knoppen(); } if (cat) p.tab = cat; laad(p); S.meld("Klaar. Kijk even in de kopie of het klopt.");
     });
   }
 

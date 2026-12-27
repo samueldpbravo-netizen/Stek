@@ -8,12 +8,14 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#efe6d7">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=62fc7cb0">
-<link rel="stylesheet" href="css/systeem.css?v=62fc7cb0">
-<link rel="stylesheet" href="css/binnen.css?v=62fc7cb0">
-<link rel="stylesheet" href="css/werken.css?v=62fc7cb0">
-<link rel="stylesheet" href="css/laadwerk.css?v=62fc7cb0">
-<script src="js/kopwerk.js?v=62fc7cb0"></script>
+<link rel="preload" as="font" type="font/woff2" href="fonts/bricolage-grotesque-latin-standard-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/instrument-serif-latin-400-italic.woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=eee45e9b">
+<link rel="stylesheet" href="css/systeem.css?v=eee45e9b">
+<link rel="stylesheet" href="css/binnen.css?v=eee45e9b">
+<link rel="stylesheet" href="css/werken.css?v=eee45e9b">
+<link rel="stylesheet" href="css/laadwerk.css?v=eee45e9b">
+<script src="js/kopwerk.js?v=eee45e9b"></script>
 <!-- ld --><!-- /ld -->
 </head>
 <body class="werk">
@@ -42,7 +44,7 @@
     <li><a href="index.html#langskomen">Langskomen</a></li>
     <li><a href="werken.html" aria-current="page">Werken</a></li>
   </ul>
-  <a class="btn btn-klei btn-sm" href="#solliciteer">Solliciteer</a>
+  <span class="nav-r"><a class="nav-taal" href="?lang=en" hreflang="en" data-taal aria-label="English">EN</a><a class="btn btn-klei btn-sm" href="#solliciteer">Solliciteer</a><button type="button" class="nav-menu" data-menublad aria-haspopup="dialog" aria-label="Menu"><i aria-hidden="true"></i></button></span>
 </nav>
 
 <header class="hero werk-hero" id="top" data-werkhero>
@@ -57,7 +59,7 @@
     <div class="hero-mark">
       <svg class="mark" viewBox="-3 -3 186 178" role="img" aria-label="Het logo van Stek met de zaak vanbinnen erin">
         <defs><clipPath id="kite"><path d="M89 5 L152.5 105 L89.5 155.5 L33 103 C46 72 64 40 89 5 Z"/></clipPath></defs>
-        <g clip-path="url(#kite)" class="photo"><image data-b="werk-hero" href="img/binnen.jpg" x="20" y="0" width="140" height="175" preserveAspectRatio="xMidYMid slice"/></g>
+        <g clip-path="url(#kite)" class="photo"><image data-b="werk-hero" href="img/binnen-800.webp" x="20" y="0" width="140" height="175" preserveAspectRatio="xMidYMid slice"/></g>
         <g class="lines" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
           <path class="l1" pathLength="1" d="M2.4 6.2 C60 5 120 3.6 177 3 C176.2 58 176.6 112 176 167 C118 164.4 60 161.6 3 159 C3.6 140 1.6 110 2.8 80 C3.6 54 2 30 2.4 6.2 Z"/>
           <path class="l2" pathLength="1" d="M89 5 L152.5 105 L89.5 155.5 L33 103 C46 72 64 40 89 5 Z"/>
@@ -146,6 +148,7 @@
                 </div>
               </fieldset>
               <label class="veld" data-uren-veld hidden><span>Uren studentenarbeid die je dit jaar nog hebt</span><input type="number" name="uren" inputmode="numeric" min="0" max="1000"><small>Je ziet het in de app Student@work.</small></label>
+              <details class="veld--breed meer-jou"><summary>Vertel iets meer, als je wil</summary><div class="velden">
               <fieldset class="veld veld--breed">
                 <legend>Ervaring in de horeca</legend>
                 <div class="chips">
@@ -165,6 +168,7 @@
                 <label class="veld andere" data-andere-veld hidden><span>Welke taal?</span><input type="text" name="andere" maxlength="60" placeholder="Arabisch, Turks"></label>
               </fieldset>
               <label class="veld veld--breed"><span>Waarom Stek?</span><textarea name="waarom" maxlength="300" rows="4" data-waarom></textarea><small class="teller"><span data-teller>0</span> van 300</small></label>
+              </div></details>
             </div>
           </fieldset>
         </div>
@@ -226,11 +230,12 @@
   <a href="index.html"><svg aria-hidden="true"><use href="#i-leaf"/></svg>De site</a>
 </nav>
 
-<script src="js/laadwerk.js?v=62fc7cb0"></script>
-<script src="js/data.js?v=62fc7cb0"></script>
-<script src="js/instelling.js?v=62fc7cb0"></script>
-<script src="js/main.js?v=62fc7cb0"></script>
-<script src="js/systeem.js?v=62fc7cb0"></script>
-<script src="js/werken.js?v=62fc7cb0"></script>
+<script src="js/laadwerk.js?v=eee45e9b"></script>
+<script src="js/data.js?v=eee45e9b"></script>
+<script src="js/instelling.js?v=eee45e9b"></script>
+<script src="js/taal.js?v=eee45e9b"></script>
+<script src="js/main.js?v=eee45e9b"></script>
+<script src="js/systeem.js?v=eee45e9b"></script>
+<script src="js/werken.js?v=eee45e9b"></script>
 </body>
 </html>

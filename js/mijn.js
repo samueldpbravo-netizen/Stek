@@ -8,7 +8,7 @@
   function fout(t) { boodschap("Dat lukte niet", t); }
 
   var zaak, ik, P = null, groei = 0, doel = 0, eerste = true, wacht = null, rij;
-  var nieuw = hash === "#nieuw"; if (nieuw) history.replaceState(null, "", location.pathname);
+  if (/^#(nieuw|gekoppeld|bestond)$/.test(hash)) history.replaceState(null, "", location.pathname);
 
   function stapVan(n) { var r = zaak.reis, s = r.stappen, L = s.length; if (!L) return null; if (n <= L) return s[n - 1]; var h = r.herbegin; return s[h - 1 + (n - h) % (L - h + 1)]; }
   /* acht bezoeken per keer in beeld. Is het blad vol, dan begint een nieuwe plant */
@@ -17,7 +17,7 @@
   function haal() {
     return S.roep("/api/ik").then(function (u) { ik = u; return u; });
   }
-  Promise.all([S.roep("/api/zaak"), haal()]).then(function (r) { zaak = r[0]; $("[data-mijn]").hidden = false; plant(); teken(); velden(); kijk(); }, function (f) { if (f.status === 401) location.replace("welkom.html"); else fout(f.message); });
+  Promise.all([S.roep("/api/zaak"), haal()]).then(function (r) { zaak = r[0]; $("[data-mijn]").hidden = false; plant(); teken(); velden(); veilig(); kijk(); if (hash === "#gekoppeld") S.meld("Je kaart hangt nu aan je Google-account."); if (hash === "#bestond") S.meld("Je had al een kaart met dit account. Die zie je nu."); }, function (f) { if (f.status === 401) location.replace("welkom.html"); else fout(f.message); });
 
   function plant() {
     var af = ik.vandaag && ik.bezoeken % Math.max(4, Math.min(8, zaak.reis.stappen.length)) === 0 && ik.bezoeken ? 1 : 0;
@@ -54,7 +54,9 @@
     $("[data-bezoeken]").innerHTML = '<h2>Je stempelkaart</h2>' + window.STEK_KALENDER(rij.st, { na: rij.na, was: ik.bezoeken - rij.na, nu: ik.volgend }) + '<p class="mijn-klein">' + esc(zaak.reis.regel) + "</p>";
     $("[data-open]").innerHTML = ik.open.length ? '<section class="mijn-blok"><h2>Staat voor je klaar</h2><ul class="mijn-lijst">' + ik.open.map(function (o) { return "<li><b>" + esc(o.titel) + "</b><span>" + esc(o.uitleg) + ", tot " + S.datum(o.geldig_tot) + "</span></li>"; }).join("") + "</ul></section>" : "";
     var l = "";
-    l += '<section class="mijn-blok"><h2>Je tafels</h2>' + (ik.reservaties.length ? '<ul class="mijn-lijst">' + ik.reservaties.map(function (r) { return "<li><b>" + S.datum(r.dag) + " om " + r.uur + "</b><span>" + r.personen + (r.personen === 1 ? " persoon" : " personen") + ' <button type="button" class="link" data-resweg="' + r.id + '">Annuleer</button></span></li>'; }).join("") + "</ul>" : "") + '<a class="btn btn-line" href="reserveren.html">Reserveer een tafel</a></section>';
+    /* ook de tafels die je op dit toestel reserveerde voor je een kaart had */
+    var hier = window.STEK_TAFELS.lees().filter(function (t) { return !ik.reservaties.some(function (r) { return r.dag === t.dag && r.uur === t.uur; }); });
+    l += '<section class="mijn-blok"><h2>Je tafels</h2>' + (hier.length ? '<ul class="mijn-lijst">' + hier.map(function (t) { return "<li><b>" + S.T("{0} om {1}", S.datum(t.dag), t.uur) + "</b><span>" + t.personen + (t.personen === 1 ? " persoon" : " personen") + ' <a class="link" href="reserveren.html#' + t.code + '">Bekijk</a></span></li>'; }).join("") + "</ul>" : "") + (ik.reservaties.length ? '<ul class="mijn-lijst">' + ik.reservaties.map(function (r) { return "<li><b>" + S.T("{0} om {1}", S.datum(r.dag), r.uur) + "</b><span>" + r.personen + (r.personen === 1 ? " persoon" : " personen") + ' <button type="button" class="link" data-resweg="' + r.id + '">Annuleer</button></span></li>'; }).join("") + "</ul>" : "") + '<a class="btn btn-line" href="reserveren.html">Reserveer een tafel</a></section>';
     $("[data-lijsten]").innerHTML = l;
   }
   function volgendeTekst(n) { for (var k = n + 1; k < n + 9; k++) if (stapVan(k)) return "En bij stempel " + k + ": " + esc(stapVan(k).titel.toLowerCase()) + "."; return ""; }
@@ -65,7 +67,15 @@
     if (b.matches("[data-weg]")) S.roep("/api/ik/hier", { weg: true }).then(haal).then(teken, S.fout);
     if (b.matches("[data-resweg]")) { if (b.dataset.zeker) S.roep("/api/ik/reservatie-weg", { id: b.dataset.resweg }).then(haal).then(function () { teken(); S.meld("Geannuleerd. Dankjewel om het te laten weten."); }, S.fout); else { b.dataset.zeker = 1; b.textContent = "Zeker? Tik nog eens"; } }
     if (b.matches("[data-naar-mij]")) $("#ik").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-    if (b.matches("[data-uit]")) S.roep("/api/uit", { doel: "klant" }).then(function () { location.href = "welkom.html"; }, S.fout);
+    if (b.matches("[data-uit]")) {
+      var weg = function () { S.roep("/api/uit", { doel: "klant" }).then(function () { location.href = "welkom.html"; }, S.fout); };
+      if (ik.email) weg(); else { var u = S.venster('<h2 class="vens-t">Uitloggen?</h2><p class="vens-p">Je kaart hangt niet aan Google. Zonder kaartcode kan je ze daarna niet meer openen.</p><button type="button" class="btn btn-klei" data-code>Toon mijn kaartcode</button> <button type="button" class="link" data-toch>Toch uitloggen</button>'); $("[data-toch]", u).addEventListener("click", weg); $("[data-code]", u).addEventListener("click", function () { u.close(); }); }
+    }
+    if (b.matches("[data-koppel]")) S.google("koppel");
+    if (b.matches("[data-code]")) S.roep("/api/ik/code", {}).then(function (r) {
+      ik.code = true; var c = S.venster('<h2 class="vens-t">Je kaartcode</h2><p class="kaartcode" data-nl>' + esc(r.code) + '</p><p class="vens-p">Bewaar ze, bijvoorbeeld met een schermafdruk. Op een andere gsm kies je Zonder Google en dan Ik heb al een kaartcode. Vraag je later een nieuwe code, dan werkt deze niet meer.</p><button type="button" class="btn btn-klei" data-kopie>Kopieer de code</button>');
+      $("[data-kopie]", c).addEventListener("click", function () { navigator.clipboard.writeText(r.code).then(function () { S.meld("Gekopieerd"); }, function () { S.meld("Kopiëren lukt hier niet. Neem een schermafdruk.", true); }); });
+    }, S.fout);
     if (b.matches("[data-alles]")) S.roep("/api/ik/alles").then(function (u) { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(u, null, 2)], { type: "application/json" })); a.download = "mijn-gegevens-bij-stek.json"; a.click(); }, S.fout);
     if (b.matches("[data-wis]")) {
       var d = S.venster('<h2 class="vens-t">Alles wissen?</h2><p class="vens-p">Je kaart, je stempels en je cadeautjes verdwijnen meteen. Dat kan je niet terugdraaien.</p><button type="button" class="btn btn-klei" data-zeker>Wis mijn account</button>');
@@ -83,10 +93,16 @@
   }
   document.addEventListener("visibilitychange", function () { if (!document.hidden && ik && ik.aanmelding) kijk(); });
 
+  /* een kaart zonder Google is weg als de browser gewist wordt. Zeg dat eerlijk en geef twee uitwegen */
+  function veilig() {
+    if (ik.email) return;
+    $("[data-veilig]").innerHTML = '<section class="mijn-blok"><h2>Raak je kaart niet kwijt</h2><p>Ze staat enkel op deze gsm. Koppel ze aan Google, of bewaar je kaartcode.</p><div class="veilig-doe">' + (zaak.google ? '<button type="button" class="btn-google" data-koppel>' + S.G + "Koppel aan Google</button>" : "") + '<button type="button" class="btn btn-line" data-code>Toon mijn kaartcode</button></div></section>';
+  }
+
   function velden() {
     var f = $("[data-gegevens]"), i, o = '<option value="">Dag</option>'; for (i = 1; i < 32; i++) o += "<option>" + i + "</option>"; f.dag.innerHTML = o;
     o = '<option value="">Maand</option>'; for (i = 1; i < 13; i++) o += '<option value="' + i + '">' + S.maand("2028-" + String(i).padStart(2, "0") + "-01") + "</option>"; f.maand.innerHTML = o;
-    f.naam.value = ik.naam; if (ik.jarig) { f.maand.value = +ik.jarig.slice(0, 2); f.dag.value = +ik.jarig.slice(3); } $("[data-email]").textContent = "Ingelogd als " + ik.email;
+    f.naam.value = ik.naam; if (ik.jarig) { f.maand.value = +ik.jarig.slice(0, 2); f.dag.value = +ik.jarig.slice(3); } $("[data-email]").textContent = ik.email ? "Ingelogd als " + ik.email : "Een kaart zonder Google, op deze gsm";
     f.addEventListener("submit", function (e) {
       e.preventDefault(); if (!f.dag.value !== !f.maand.value) return S.meld("Kies een dag en een maand.", true);
       S.roep("/api/ik", { naam: f.naam.value, jarig: f.dag.value ? f.maand.value.padStart(2, "0") + "-" + f.dag.value.padStart(2, "0") : "" }).then(haal).then(function () { teken(); S.meld("Bewaard"); }, S.fout);

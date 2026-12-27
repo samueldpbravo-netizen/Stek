@@ -1,7 +1,7 @@
 /* Werken bij Stek: kies functie en dagdelen, je fiche (een plantlabel) vult zich in en gaat naar het beheer. */
 (function () {
   "use strict";
-  var D = window.STEK, S = window.STEK_SYS;
+  var D = window.STEK, S = window.STEK_SYS, T = S.T;
 
   /* De functies en of er een vacature is, komen uit het beheer. Dit is wat er staat als dat niet lukt */
   var JOB = {
@@ -23,7 +23,9 @@
   function $(s, el) { return (el || document).querySelector(s); }
   function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
   function pad(n) { return String(n).padStart(2, "0"); }
-  function lijst(a) { return a.length <= 1 ? a.join("") : a.slice(0, -1).join(", ") + " en " + a[a.length - 1]; }
+  function lijst(a) { return a.length <= 1 ? a.join("") : a.slice(0, -1).join(", ") + " " + T("en") + " " + a[a.length - 1]; }
+  /* wat de sollicitant leest. Naar het beheer gaat altijd het Nederlands */
+  function toon(l) { return l.map(function (x) { return T(x); }).join(", "); }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
   S.roep("/api/zaak").then(function (z) { if (z.jobs) { JOB.open = z.jobs.open; if (z.jobs.functies.length) JOB.functies = z.jobs.functies; } }, function () { /* dan de vaste lijst */ }).then(begin);
@@ -35,15 +37,15 @@
 
   /* ---------- Vacature en korte feiten ---------- */
   $("[data-vacature]").hidden = JOB.open;
-  $("[data-feit-wat]").textContent = cap(lijst(JOB.functies.map(function (f) { return f.naam.toLowerCase(); })).replace(/ en ([^ ]+)$/, " of $1"));
+  $("[data-feit-wat]").textContent = cap((function (n) { return n.length < 2 ? n.join("") : n.slice(0, -1).join(", ") + " " + T("of") + " " + n[n.length - 1]; })(JOB.functies.map(function (f) { return T(f.naam).toLowerCase(); })));
   (function () {
     var aaneen = open.every(function (d, i) { return i === 0 || d === open[i - 1] + 1; });
     var zelfde = open.every(function (d) { return D.hours[d].join() === D.hours[open[0]].join(); });
-    var dagen = aaneen && open.length > 2 ? KORT[open[0]] + " tot " + KORT[open[open.length - 1]].toLowerCase() : open.map(function (d) { return KORT[d]; }).join(", ");
+    var dagen = aaneen && open.length > 2 ? T("{0} tot {1}", T(KORT[open[0]]), window.STEK_TAAL === "en" ? T(KORT[open[open.length - 1]]) : KORT[open[open.length - 1]].toLowerCase()) : open.map(function (d) { return T(KORT[d]); }).join(", ");
     $("[data-feit-wanneer]").textContent = dagen;
-    $("[data-feit-uren]").textContent = zelfde ? D.hours[open[0]][0] + " tot " + D.hours[open[0]][1] : "uren verschillen per dag";
-    var dicht = VOLGORDE.filter(function (d) { return !D.hours[d]; }).map(function (d) { return DAGEN[d]; });
-    $("[data-dagdeel-uitleg]").textContent = "Stek opent om " + D.hours[open[0]][0] + " en sluit om " + D.hours[open[0]][1] + "." + (dicht.length ? " Op " + lijst(dicht) + " is Stek dicht." : "");
+    $("[data-feit-uren]").textContent = zelfde ? T("{0} tot {1}", D.hours[open[0]][0], D.hours[open[0]][1]) : T("uren verschillen per dag");
+    var dicht = VOLGORDE.filter(function (d) { return !D.hours[d]; }).map(function (d) { return T(DAGEN[d]); });
+    $("[data-dagdeel-uitleg]").textContent = T("Stek opent om {0} en sluit om {1}.", D.hours[open[0]][0], D.hours[open[0]][1]) + (dicht.length ? " " + T("Op {0} is Stek dicht.", lijst(dicht)) : "");
   })();
 
   /* ---------- Functies ---------- */
@@ -65,7 +67,7 @@
     dag.className = "dag";
     var naam = document.createElement("div");
     naam.className = "dag-naam";
-    naam.textContent = KORT[d];
+    naam.textContent = T(KORT[d]);
     naam.setAttribute("aria-hidden", "true");
     dag.appendChild(naam);
     if (!D.hours[d]) {
@@ -80,7 +82,7 @@
         b.dataset.dag = d;
         b.dataset.deel = dd[0];
         b.setAttribute("aria-pressed", "false");
-        b.setAttribute("aria-label", cap(DAGEN[d]) + " " + dd[1]);
+        b.setAttribute("aria-label", cap(T(DAGEN[d])) + " " + T(dd[1]));
         b.textContent = dd[1];
         b.addEventListener("click", function () { b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); bijwerken(); });
         dag.appendChild(b);
@@ -105,7 +107,7 @@
       var aan = knoppen().filter(function (b) { return +b.dataset.dag === d && b.getAttribute("aria-pressed") === "true"; });
       if (!aan.length) return;
       var deel = aan.length === JOB.dagdelen.length ? "hele dag" : JOB.dagdelen.filter(function (x) { return x[0] === aan[0].dataset.deel; })[0][1];
-      uit.push((kort ? KORT[d] : DAGEN[d]) + " " + deel);
+      uit.push(kort ? T(KORT[d]) + " " + T(deel) : DAGEN[d] + " " + deel);
     });
     return uit;
   }
@@ -141,11 +143,11 @@
   function datum(v) {
     if (!v) return "";
     var p = v.split("-").map(Number), dt = new Date(p[0], p[1] - 1, p[2]);
-    return DAGEN[dt.getDay()] + " " + p[2] + " " + MAANDEN[p[1] - 1] + " " + p[0];
+    return T(DAGEN[dt.getDay()]) + " " + p[2] + " " + T(MAANDEN[p[1] - 1]) + " " + p[0];
   }
   function zet(sleutel, waarde, leeg) {
     var el = $('[data-f="' + sleutel + '"]', tag);
-    var tekst = waarde || leeg;
+    var tekst = waarde || T(leeg);
     if (el.textContent !== tekst) { el.textContent = tekst; el.classList.toggle("is-leeg", !waarde); return true; }
     return false;
   }
@@ -157,10 +159,10 @@
     teller.textContent = waarom.value.length;
     var contact = [veld("tel"), veld("mail")].filter(Boolean).join(" · ");
     zet("naam", veld("naam"), "Jouw naam");
-    zet("functie", vinkjes("functie").join(", "), "nog niet gekozen");
+    zet("functie", toon(vinkjes("functie")), "nog niet gekozen");
     zet("wanneer", gekozenDagen(true).join(", "), "nog niet gekozen");
-    zet("vakanties", vinkjes("vakantie").join(", "), "open");
-    zet("vaak", radio("vaak"), "open");
+    zet("vakanties", toon(vinkjes("vakantie")), "open");
+    zet("vaak", T(radio("vaak")), "open");
     zet("vanaf", datum(vanaf.value), "open");
     zet("contact", contact, "open");
     var nieuw = $$("dd, .tag-naam", tag).map(function (e) { return e.textContent; }).join("|");
@@ -191,7 +193,7 @@
     tel.setAttribute("aria-invalid", String(telFout));
     mail.setAttribute("aria-invalid", String(mailFout));
     fout.hidden = !nodig.length;
-    fout.textContent = nodig.length ? "Nog nodig: " + lijst(nodig) + "." : "";
+    fout.textContent = nodig.length ? T("Nog nodig: {0}.", lijst(nodig.map(function (x) { return T(x); }))) : "";
     return !nodig.length;
   }
 
@@ -206,7 +208,7 @@
     }).then(function () {
       var kop = $(".solli-head"), kaart = $(".tag", form).cloneNode(true), vak = document.createElement("div");
       vak.className = "solli-klaar"; vak.innerHTML = '<div><h3>Je fiche ligt bij Stek</h3><p></p></div>';
-      $("p", vak).textContent = "Dankjewel, " + veld("naam").split(" ")[0] + ". " + "Stek belt of mailt je zelf.";
+      $("p", vak).textContent = T("Dankjewel, {0}. Stek belt of mailt je zelf.", veld("naam").split(" ")[0]);
       if (S.demo) $("div", vak).insertAdjacentHTML("beforeend", '<p class="demo-tip">Je fiche staat al in <a href="beheer.html#sollicitaties" target="_blank" rel="noopener">het beheer, bij Sollicitaties</a>.</p>');
       vak.appendChild(kaart); form.replaceWith(vak); if (kop) kop.hidden = true; vak.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
     }, function (f) { knop.disabled = false; fout.hidden = false; fout.textContent = f.message; });

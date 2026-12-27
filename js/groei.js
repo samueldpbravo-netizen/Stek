@@ -33,11 +33,11 @@
   /* van: wanneer de laag vertrekt, tot: wanneer ze boven is, uit: hoe ver de bulten uit elkaar lopen */
   var LAGEN = [{ kleur: "#5f4231", van: 0, tot: .6, f: 5.2, s: .4, uit: .46 }, { kleur: "#a5522f", van: .1, tot: .74, f: 4.1, s: 3.5, uit: .5 }, { kleur: "#dba964", van: .23, tot: .87, f: 5.7, s: 1.9, uit: .46 }, { kleur: "#faf4ea", van: .36, tot: 1, f: 3.7, s: 5.1, uit: .42 }];
   LAGEN.forEach(function (l) { l.pad = pad(l.kleur); });
-  var letters = [].slice.call(held.querySelectorAll("h1 i")), zin = held.querySelector(".hero-def"), knop = held.querySelector(".hero-knop"), mark = held.querySelector("[data-mark]"), lijnen = [].slice.call(mark.querySelectorAll(".lines path")), beeldvak = held.querySelector(".hero-beeld");
+  var letters = [].slice.call(held.querySelectorAll("h1 i")), zin = held.querySelector(".hero-def"), info = held.querySelector(".hero-nu"), knop = held.querySelector(".hero-doe"), mark = held.querySelector("[data-mark]"), lijnen = [].slice.call(mark.querySelectorAll(".lines path")), beeldvak = held.querySelector(".hero-beeld");
   var top0, weg, nu = 0, bezig = false, los = false, aantal = 5;
 
   function meet() {
-    maat(); sectie.style.setProperty("--over", Math.min(H, sectie.offsetHeight + H * .11).toFixed(0) + "px"); weg = (begin.offsetHeight - H) * .88; top0 = begin.getBoundingClientRect().top + scrollY; aantal = W > H * 2 ? 7 : W > H ? 5 : 4;
+    maat(); var z = parseFloat(getComputedStyle(d).getPropertyValue("--groot")) || 1; sectie.style.setProperty("--over", (Math.min(H, sectie.getBoundingClientRect().height + H * .11) / z).toFixed(0) + "px"); /* z: op een heel breed scherm staat alles groter (css/style.css) */ weg = (begin.offsetHeight - H) * .88; top0 = begin.getBoundingClientRect().top + scrollY; aantal = W > H * 2 ? 7 : W > H ? 5 : 4;
     zet(nu = doel(), performance.now()); trek();
   }
   function doel() { return tussen((scrollY - top0) / weg); }
@@ -61,6 +61,7 @@
     letters.forEach(function (e, i) { var t = tussen((p - (3 - i) * .035) / .3), z = t * t * (3 - 2 * t); e.style.translate = (z * (.1 + i * .09)).toFixed(3) + "em " + (-z * (.62 + (i % 2) * .22)).toFixed(3) + "em"; e.style.rotate = (z * (i - 1.2) * 11).toFixed(2) + "deg"; e.style.opacity = (1 - Math.pow(t, 1.6)).toFixed(3); });
     var a = tussen((p - .03) / .24), b = tussen((p - .0) / .2); a = a * a * (3 - 2 * a); b = b * b * (3 - 2 * b);
     zin.style.clipPath = "inset(-20% " + (a * 104).toFixed(1) + "% -30% -4%)"; zin.style.translate = (a * 26).toFixed(1) + "px 0";
+    var c = tussen((p - .015) / .22); c = c * c * (3 - 2 * c); info.style.opacity = (1 - c).toFixed(3); info.style.translate = (-c * 40).toFixed(1) + "px 0";
     knop.style.opacity = (1 - b).toFixed(3); knop.style.scale = (1 - b * .3).toFixed(3); knop.style.translate = "0 " + (b * 34).toFixed(1) + "px"; knop.style.pointerEvents = b > .4 ? "none" : "";
     [3, 2, 1, 0].forEach(function (n, i) { var t = tussen((p - .02 - i * .055) / .2); lijnen[n].style.strokeDashoffset = (t * t * (3 - 2 * t)).toFixed(3); });
     var m = tussen(p / .42); mark.style.translate = "0 " + (-m * 7).toFixed(2) + "%"; mark.style.rotate = (m * 5).toFixed(2) + "deg";

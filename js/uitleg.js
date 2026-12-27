@@ -15,25 +15,25 @@
 
     stempel: ["Stempelkaart", "Het kartonnen kaartje van vroeger, maar dan op de gsm van de gast. Bij elk bezoek geef jij één stempel. Bij sommige stempels hoort een klein cadeautje."],
     stappen: ["Zo gaat het", "De gast doet het eerste, jij het laatste. Alleen jij kan een stempel geven, zo kan niemand er thuis verzamelen."],
-    wacht: ["Wie wil nu een stempel", "Hier staan de gasten die net op hun gsm op Ik ben er tikten. Je ziet hun naam en hun kaart. Staat die gast voor jou, geef dan de stempel.", ["Geef de stempel|Er komt een stempel bij. Hoort er een cadeautje bij, dan geef je dat nu mee.", "Cadeautje later|De stempel telt al, het cadeautje blijft op de kaart staan voor een volgende keer.", "Deze gast is niet hier|De naam gaat weg en er gebeurt niets."]],
+    wacht: ["Wie wil nu een stempel", "Hier staan de gasten die net op hun gsm op Ik ben er tikten. Je ziet hun naam en hun kaart. Staat die gast voor jou, geef dan de stempel. Wie geen Google gebruikt, kan twee kaarten maken. Zie je dezelfde naam twee keer, dan staat dat erbij.", ["Geef de stempel|Er komt een stempel bij. Hoort er een cadeautje bij, dan geef je dat nu mee.", "Cadeautje later|De stempel telt al, het cadeautje blijft op de kaart staan voor een volgende keer.", "Deze gast is niet hier|De naam gaat weg en er gebeurt niets."]],
     gedaan: ["Vandaag gestempeld", "Wie vandaag al een stempel kreeg. Een gast krijgt er hooguit één per dag."],
 
 
     sollicitaties: ["Sollicitaties", "Wie op de jobpagina solliciteert, staat hier met alles wat die invulde. Wat je nog moet bekijken staat bovenaan, wie je afhandelde zakt naar onder."],
     fiche: ["Waar sta je met deze persoon", "Duid aan hoe ver je bent. Alleen jij ziet dit. Op de datum onderaan wissen we de fiche vanzelf, zoals de wet vraagt.", ["Nog te bekijken|Je deed er nog niets mee.", "Gesprek|Je belt of je sprak af.", "Aangenomen|Deze persoon begint.", "Niet nu|Er is nu geen plaats."]],
 
-    klanten: ["Klanten", "Iedereen met een stempelkaart op de gsm. De lijst is van jullie. Je kan ze downloaden en openen in Excel."],
+    klanten: ["Klanten", "Iedereen met een stempelkaart op de gsm. De lijst is van jullie. Je kan ze downloaden en openen in Excel. Wie een kaart zonder Google heeft, staat er zonder e-mailadres in."],
     cijfers: ["De cijfers", "Kijk vooral naar het tweede getal: hoeveel gasten kwamen terug. Gaat dat omhoog, dan werkt de stempelkaart."],
     klantlijst: ["De lijst", "Wie het vaakst komt, staat bovenaan. Vraagt iemand om vergeten te worden, tik dan op Wis. Dat moet je altijd doen als een gast het vraagt."],
 
     site: ["De site", "Je ziet hier jullie echte website, als kopie. Je kan niets stukmaken: bezoekers zien pas iets als jij op Publiceer tikt."],
     sitebalk: ["De knoppen", "Kies welke pagina je ziet, en of je ze ziet zoals op een computer of op een gsm. Ernaast staat hoeveel je al veranderde.", ["Maak ongedaan|Je laatste aanpassing gaat weg. Ook net na het publiceren kan je nog terug.", "Publiceer|Eerst zie je alles nog eens op een rij. Zeg je ja, dan staat het op de echte website."]],
     kopie: ["De kopie van jullie site", "Bij elke tekst en elke foto staat een potloodje.", ["Een tekst|Tik op het potlood, typ, en tik op Klaar.", "Een foto|Tik op Foto en kies er een van je toestel.", "Uren en gerechten|Tik op de groene knop die erbij staat."]],
-    lijsten: ["Liever in een lijst", "Dezelfde dingen, maar onder elkaar. Handig als je de hele kaart vernieuwt of een vakantie toevoegt."],
+    lijsten: ["Liever in een lijst", "Dezelfde dingen, maar onder elkaar. Handig als je de hele kaart vernieuwt of een vakantie toevoegt.", ["Prijzen en allergenen|Per gerecht een prijs, vegetarisch of vegan, en wat erin zit. Vul je niets in, dan staat er niets.", "Vragen van gasten|Over honden, rolstoelen en kinderstoelen. Je antwoord staat op de infopagina.", "Engelse teksten|Gasten kunnen de site in het Engels lezen. Verander je een tekst, zet dan hier het Engels."]],
     versies: ["Vorige versies", "Elke keer dat iemand publiceert, bewaren we hoe de site eruitzag. Beviel het niet? Tik op Zet terug. Ook dat kan je weer terugdraaien."],
 
     instellingen: ["Instellingen", "Dit stel je één keer goed in en daarna kom je hier bijna nooit meer."],
-    cadeaus: ["Wat een gast krijgt", "Per stempel kies je wat er klaarstaat. Enkel een stempel mag ook. Hou het klein, zo kost het weinig en blijft het leuk."],
+    cadeaus: ["Wat een gast krijgt", "Per stempel kies je wat er klaarstaat. Enkel een stempel mag ook. Hou het klein, zo kost het weinig en blijft het leuk. Mag een gast een kaart maken zonder Google, dan doen er meer mensen mee, maar kan iemand ook een tweede kaart maken."],
     code: ["De code voor op tafel", "Een gast scant ze met de gsm en komt op de welkompagina. Print ze en leg ze op tafel of bij de rekening."],
     resinst: ["Online reserveren", "Hiermee bepaal je hoeveel er via de site kan. Een tafel die je zelf toevoegt, mag er altijd bij.", ["Stoelen|Hoeveel stoelen je vrijgeeft voor wie online reserveert. Hou er een paar over voor wie binnenloopt.", "Hoe lang bezet|Na die tijd is de tafel vanzelf weer vrij. Gewoon is twee uur."]],
     jobinst: ["Jobs", "Zoek je niemand, vink het dan uit. De jobpagina zegt dan dat er nu geen plaats is."],

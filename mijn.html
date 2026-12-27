@@ -11,8 +11,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="img/app-180.png">
 <meta name="apple-mobile-web-app-title" content="Stek">
-<link rel="stylesheet" href="css/style.css?v=62fc7cb0">
-<link rel="stylesheet" href="css/systeem.css?v=62fc7cb0">
+<link rel="preload" as="font" type="font/woff2" href="fonts/bricolage-grotesque-latin-standard-normal.woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=eee45e9b">
+<link rel="stylesheet" href="css/systeem.css?v=eee45e9b">
 </head>
 <body class="mijn-pagina">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-leaf" viewBox="0 0 180 172"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M89 5 L152.5 105 L89.5 155.5 L33 103 C46 72 64 40 89 5 Z"/><path d="M89.5 5 L90 166"/><path d="M90 111 L133 75"/></g></symbol></svg>
@@ -20,13 +21,14 @@
 
 <main class="mijn" data-mijn hidden>
   <section class="mijn-plant" aria-label="Je stekje">
-    <div class="mijn-kop"><a class="brand" href="index.html" aria-label="Stek, naar de site"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span>stek</span></a><button type="button" class="link" data-naar-mij>Mijn gegevens</button></div>
+    <div class="mijn-kop"><a class="brand" href="index.html" aria-label="Stek, naar de site"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span>stek</span></a><span class="film-r"><a class="nav-taal" href="?lang=en" hreflang="en" data-taal aria-label="English">EN</a><button type="button" class="link" data-naar-mij>Mijn gegevens</button></span></div>
     <div class="mijn-fig" data-plant></div>
   </section>
   <section class="mijn-in">
     <div class="mijn-kaart" data-stand aria-live="polite"></div>
     <div data-bewaar="blok"></div>
     <div data-open></div>
+    <div data-veilig></div>
     <section class="mijn-blok" data-bezoeken></section>
     <div data-lijsten></div>
     <section class="mijn-blok" id="ik">
@@ -41,13 +43,14 @@
   </section>
 </main>
 
-<script src="js/data.js?v=62fc7cb0"></script>
-<script src="js/instelling.js?v=62fc7cb0"></script>
-<script src="js/main.js?v=62fc7cb0"></script>
-<script src="js/systeem.js?v=62fc7cb0"></script>
-<script src="js/plant.js?v=62fc7cb0"></script>
-<script src="js/kalender.js?v=62fc7cb0"></script>
-<script src="js/bewaar.js?v=62fc7cb0"></script>
-<script src="js/mijn.js?v=62fc7cb0"></script>
+<script src="js/data.js?v=eee45e9b"></script>
+<script src="js/instelling.js?v=eee45e9b"></script>
+<script src="js/taal.js?v=eee45e9b"></script>
+<script src="js/main.js?v=eee45e9b"></script>
+<script src="js/systeem.js?v=eee45e9b"></script>
+<script src="js/plant.js?v=eee45e9b"></script>
+<script src="js/kalender.js?v=eee45e9b"></script>
+<script src="js/bewaar.js?v=eee45e9b"></script>
+<script src="js/mijn.js?v=eee45e9b"></script>
 </body>
 </html>
