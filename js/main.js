@@ -1,3 +1,28 @@
+/* Staat er een nieuwe versie online? Dan ververst de pagina zichzelf, ook in een tabblad dat open bleef. Nooit terwijl iemand iets aan het invullen is. */
+(function () {
+  "use strict";
+  var ik = ((document.currentScript && document.currentScript.src) || "").split("?v=")[1] || "", geraakt = false, getypt = false;
+  window.STEK_V = ik ? "?v=" + ik : "";
+  if (!ik || window.top !== window || !window.fetch) return;
+  ["pointerdown", "keydown"].forEach(function (n) { addEventListener(n, function () { geraakt = true; }, true); });
+  addEventListener("input", function () { getypt = true; }, true);
+  function druk() {
+    if (window.STEK_VUIL && window.STEK_VUIL()) return true;
+    if (geraakt && document.querySelector("dialog[open]")) return true;
+    return getypt && [].some.call(document.querySelectorAll("input,textarea"), function (x) { return /checkbox|radio/.test(x.type) ? x.checked !== x.defaultChecked : x.value !== x.defaultValue; });
+  }
+  function kijk() {
+    if (document.hidden) return;
+    fetch("versie.txt?" + Date.now(), { cache: "no-store" }).then(function (a) { return a.ok ? a.text() : ""; }).then(function (t) {
+      t = t.trim(); if (!/^[0-9a-f]{8}$/.test(t) || t === ik || druk()) return;
+      var al = (sessionStorage.getItem("stek-v") || "").split("|"); if (al[0] === t && Date.now() - al[1] < 6e4) return;
+      sessionStorage.setItem("stek-v", t + "|" + Date.now()); location.reload();
+    }).catch(function () { /* geen verbinding: volgende keer */ });
+  }
+  kijk(); setInterval(kijk, 9e5);
+  document.addEventListener("visibilitychange", kijk); addEventListener("focus", kijk); addEventListener("pageshow", function (e) { if (e.persisted) kijk(); });
+})();
+
 /* Algemeen: demobalk, links, het menu dat wegschuift, uren met feestdagen, bladschaduw, regels, binnenkomen bij het scrollen. */
 (function () {
   "use strict";

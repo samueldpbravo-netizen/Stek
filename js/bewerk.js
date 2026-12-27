@@ -20,7 +20,7 @@
   function plek(o, p) { return p.split("/").reduce(function (x, k) { return x == null ? x : x[k]; }, o); }
 
   document.documentElement.classList.add("bewerkt"); document.documentElement.classList.remove("laadt", "laadtw");
-  ["css/systeem.css", "css/bewerk.css"].forEach(function (h) { if (document.querySelector('link[href="' + h + '"]')) return; var st = document.createElement("link"); st.rel = "stylesheet"; st.href = h; st.onload = straks; document.head.appendChild(st); });
+  ["css/systeem.css", "css/bewerk.css"].forEach(function (h) { if (document.querySelector('link[href^="' + h + '"]')) return; var st = document.createElement("link"); st.rel = "stylesheet"; st.href = h + (window.STEK_V || ""); st.onload = straks; document.head.appendChild(st); });
   laag = S.maak('<div class="bw-laag"></div>'); document.body.appendChild(laag);
 
   /* ---------- wat kan je aanpassen ---------- */

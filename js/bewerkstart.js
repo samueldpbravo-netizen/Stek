@@ -3,6 +3,6 @@
   "use strict";
   if (!/[?&]bewerk\b/.test(location.search)) return;
   var s = document.createElement("script");
-  s.src = "js/systeem.js";
+  s.src = "js/systeem.js" + (window.STEK_V || "");
   document.body.appendChild(s);
 })();

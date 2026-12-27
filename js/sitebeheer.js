@@ -12,6 +12,7 @@ window.STEK_SITEBEHEER = function (B) {
   function vorm(g) { return JSON.stringify([g.hours, g.special, g.menu, g.rules], function (k, v) { return typeof v === "string" && !/^\d\d:\d\d$/.test(v) ? (v ? 1 : 0) : v; }); }
   function vers() { W = {}; was = {}; stapel = []; G = kloon(D.gegevens); }
   function vuil() { return D && (Object.keys(W).length || DELEN.some(function (k) { return !gelijk(G[k], D.gegevens[k]); })); }
+  window.STEK_VUIL = vuil;
   addEventListener("beforeunload", function (e) { if (vuil()) e.preventDefault(); });
 
   /* ---------- het scherm ---------- */

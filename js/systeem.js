@@ -5,7 +5,7 @@
   function $(s, el) { return (el || document).querySelector(s); }
   function maak(html) { var t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function script(src) { return new Promise(function (ok, nee) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = function () { nee(new Error("Kon niet laden.")); }; document.head.appendChild(s); }); }
+  function script(src) { return new Promise(function (ok, nee) { var s = document.createElement("script"); s.src = src + (window.STEK_V || ""); s.onload = ok; s.onerror = function () { nee(new Error("Kon niet laden.")); }; document.head.appendChild(s); }); }
 
   function roep(pad, lijf, vraag) {
     var p = DEMO
