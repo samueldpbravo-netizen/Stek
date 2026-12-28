@@ -15,7 +15,7 @@
 
     stempel: ["Stempelkaart", "Het kartonnen kaartje van vroeger, maar dan op de gsm van de gast. Bij elk bezoek geef jij één stempel. Bij sommige stempels hoort een klein cadeautje."],
     stappen: ["Zo gaat het", "De gast doet het eerste, jij het laatste. Alleen jij kan een stempel geven, zo kan niemand er thuis verzamelen."],
-    wacht: ["Wie wil nu een stempel", "Hier staan de gasten die net op hun gsm op Ik ben er tikten. Je ziet hun naam en hun kaart. Staat die gast voor jou, geef dan de stempel. Wie geen Google gebruikt, kan twee kaarten maken. Zie je dezelfde naam twee keer, dan staat dat erbij.", ["Geef de stempel|Er komt een stempel bij. Hoort er een cadeautje bij, dan geef je dat nu mee.", "Cadeautje later|De stempel telt al, het cadeautje blijft op de kaart staan voor een volgende keer.", "Deze gast is niet hier|De naam gaat weg en er gebeurt niets."]],
+    wacht: ["Wie wil nu een stempel", "Hier staan de gasten die nu aan de kassa hun gsm tonen. Je ziet dezelfde naam als op hun scherm. Staat die gast voor jou, geef dan de stempel. Staat er Samen met, kijk dan of die twee hier echt samen zijn. Wie geen Google gebruikt, kan twee kaarten maken. Zie je dezelfde naam twee keer, dan staat dat erbij.", ["Geef de stempel|Er komt een stempel bij. Hoort er een cadeautje bij, dan geef je dat nu mee.", "Cadeautje later|De stempel telt al, het cadeautje blijft op de kaart staan voor een volgende keer.", "Deze gast is niet hier|De naam gaat weg en er gebeurt niets."]],
     gedaan: ["Vandaag gestempeld", "Wie vandaag al een stempel kreeg. Een gast krijgt er hooguit één per dag."],
 
 
@@ -33,8 +33,8 @@
     versies: ["Vorige versies", "Elke keer dat iemand publiceert, bewaren we hoe de site eruitzag. Beviel het niet? Tik op Zet terug. Ook dat kan je weer terugdraaien."],
 
     instellingen: ["Instellingen", "Dit stel je één keer goed in en daarna kom je hier bijna nooit meer."],
-    cadeaus: ["Wat een gast krijgt", "Per stempel kies je wat er klaarstaat. Enkel een stempel mag ook. Hou het klein, zo kost het weinig en blijft het leuk. Mag een gast een kaart maken zonder Google, dan doen er meer mensen mee, maar kan iemand ook een tweede kaart maken."],
-    code: ["De code voor op tafel", "Een gast scant ze met de gsm en komt op de welkompagina. Print ze en leg ze op tafel of bij de rekening."],
+    cadeaus: ["Wat een gast krijgt", "Per stempel kies je wat er klaarstaat. Enkel een stempel mag ook. Hou het klein, zo kost het weinig en blijft het leuk. Mag een gast een kaart maken zonder Google, dan doen er meer mensen mee, maar kan iemand ook een tweede kaart maken. Brengt een gast een vriend mee die nog geen kaart had, dan krijgen ze allebei korting. Het systeem geeft dat enkel als ze op dezelfde dag allebei aan de kassa staan."],
+    code: ["De code voor op tafel", "Een gast scant ze met de gsm en ziet meteen wat er te krijgen valt. Print ze en leg ze op tafel of bij de rekening."],
     resinst: ["Online reserveren", "Hiermee bepaal je hoeveel er via de site kan. Een tafel die je zelf toevoegt, mag er altijd bij.", ["Stoelen|Hoeveel stoelen je vrijgeeft voor wie online reserveert. Hou er een paar over voor wie binnenloopt.", "Hoe lang bezet|Na die tijd is de tafel vanzelf weer vrij. Gewoon is twee uur."]],
     jobinst: ["Jobs", "Zoek je niemand, vink het dan uit. De jobpagina zegt dan dat er nu geen plaats is."],
     team: ["Wie mag in dit beheer", "Iedereen gebruikt het eigen Google-account. Gaat er iemand weg? Tik op Weg, dan kan die meteen niet meer binnen.", ["Eigenaar|Ziet en mag alles.", "Team|Ziet de reservaties en geeft stempels.", "Websitebouwer|Past de site en de instellingen aan. Ziet geen gasten."]],

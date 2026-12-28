@@ -4,61 +4,60 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Welkom bij Stek</title>
-<meta name="description" content="Log in, krijg korting op je rekening en spaar bij elk bezoek een stempel.">
+<meta name="description" content="Log in, krijg korting op je rekening en spaar bij elk bezoek.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#a5522f">
+<meta name="theme-color" content="#efe6d7">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="img/app-180.png">
 <meta name="apple-mobile-web-app-title" content="Stek">
 <link rel="preload" as="font" type="font/woff2" href="fonts/bricolage-grotesque-latin-standard-normal.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="fonts/instrument-serif-latin-400-italic.woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=eee45e9b">
-<link rel="stylesheet" href="css/systeem.css?v=eee45e9b">
+<link rel="stylesheet" href="css/style.css?v=a69ad0c1">
+<link rel="stylesheet" href="css/systeem.css?v=a69ad0c1">
+<link rel="stylesheet" href="css/app.css?v=a69ad0c1">
 </head>
-<body class="welkom">
+<body class="app app-welkom">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-leaf" viewBox="0 0 180 172"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M89 5 L152.5 105 L89.5 155.5 L33 103 C46 72 64 40 89 5 Z"/><path d="M89.5 5 L90 166"/><path d="M90 111 L133 75"/></g></symbol></svg>
-<div class="demo" id="demo" role="note" data-hulp>Voorstel van Samuel, <b>geen officiële site</b> van Stek. <button type="button" aria-label="Melding sluiten" data-close-demo>&times;</button></div>
+<div class="demo" id="demo" role="note" data-hulp><span>Voorstel, <b>geen officiële site</b></span> <button type="button" aria-label="Melding sluiten" data-close-demo>&times;</button></div>
 
-<main class="film-wrap">
-  <section class="film" data-film data-s="0" aria-label="Wat je krijgt als je inlogt">
-    <div class="film-korrel" aria-hidden="true"></div>
-    <div class="film-plant" data-plant></div>
-    <div class="film-kop">
-      <div class="film-merk"><span class="brand"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span>stek</span></span><span class="film-r"><a class="nav-taal" href="?lang=en" hreflang="en" data-taal aria-label="English">EN</a><button type="button" class="film-stop" data-stop aria-label="Pauze"></button></span></div>
-    </div>
-    <div class="film-boven" data-boven>
-      <div data-strook></div>
-      <div class="film-tekst" data-tekst aria-live="off"></div>
-    </div>
-    <div class="paneel" data-paneel>
-      <div class="inloggen" data-inloggen="klant"></div>
-      <p>Gratis. We bewaren je naam en wanneer je komt, en met Google ook je e-mailadres. <a href="privacy.html">Privacy</a></p>
-      <div data-bewaar="klein"></div>
-    </div>
-  </section>
-  <section class="hoe" aria-labelledby="hoe-t">
-    <div class="wrap">
-      <h2 class="h2" id="hoe-t">Wat krijg je <em>wanneer?</em></h2>
-      <div data-kalender></div>
-      <ol class="zo">
-        <li><div><b>Maak je kaart</b><span>Met één tik via Google, of enkel met je naam. Geen app en geen wachtwoord.</span></div></li>
-        <li><div><b>Tik op "Ik ben er"</b><span>Doe dat als je afrekent. De bar ziet je naam verschijnen.</span></div></li>
-        <li><div><b>Je krijgt een stempel</b><span>En bij sommige stempels krijg je iets van ons.</span></div></li>
-      </ol>
-      <p class="kleintjes" data-regel></p>
-    </div>
-  </section>
+<main class="app-in" data-intro hidden>
+  <header class="app-kop"><button type="button" class="app-terug" data-terug aria-label="Terug" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="brand" data-merk><svg aria-hidden="true"><use href="#i-leaf"/></svg><span>stek</span></span><a class="nav-taal" href="?lang=en" hreflang="en" data-taal aria-label="English">EN</a></header>
+  <div class="stappen">
+
+    <section class="stap stap-kaart" data-stap="kaart" hidden>
+      <div class="stap-t"><p class="app-vriend" data-nodigt hidden></p><h1 class="app-h" data-titel></h1><p class="app-p" data-sub></p></div>
+      <div class="bollen-vak" data-bollen></div>
+      <div class="stap-doe"><button type="button" class="btn btn-klei app-knop" data-verder></button></div>
+    </section>
+
+    <section class="stap stap-login" data-stap="login" hidden>
+      <div class="login-bol" data-grotebol aria-hidden="true"></div>
+      <div class="kom"><h1 class="app-h" data-login-t></h1><p class="app-p" data-login-p></p></div>
+      <div class="stap-doe kom kom-2">
+        <div class="stap-doe" style="width:100%" data-knoppen><button type="button" class="btn-google" data-google><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.33-1.58-5.04-3.7H.96v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.96 10.71a5.4 5.4 0 0 1 0-3.42V4.96H.96a9 9 0 0 0 0 8.08l3-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.59A9 9 0 0 0 .96 4.96l3 2.33C4.67 5.16 6.66 3.58 9 3.58z"/></svg>Doorgaan met Google</button><button type="button" class="link" data-zonder>Liever zonder Google</button></div>
+        <form data-naam hidden><label class="veld"><span>Voornaam en achternaam</span><input name="naam" maxlength="60" required autocomplete="name" enterkeyhint="done"></label><label class="lok" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><p class="fout" role="alert" hidden></p><button class="btn btn-klei app-knop">Klaar</button><button type="button" class="link" data-heeft-code>Ik heb al een kaartcode</button></form>
+        <form data-code hidden><label class="veld"><span>Kaartcode</span><input name="code" maxlength="20" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH-JKMN"></label><p class="fout" role="alert" hidden></p><button class="btn btn-klei app-knop">Open mijn kaart</button></form>
+        <p class="app-klein">We bewaren je naam, je e-mail en wanneer je komt. <a href="privacy.html">Privacy</a></p>
+      </div>
+    </section>
+
+    <section class="stap stap-vriend" data-stap="vriend" hidden>
+      <div class="duo-bol" data-duo aria-hidden="true"></div>
+      <div class="kom"><h1 class="app-h">Neem een vriend mee</h1><p class="app-p" data-vriend-p></p></div>
+      <div class="stap-doe kom kom-2"><a class="btn btn-klei app-knop" href="mijn.html">Naar mijn kaart</a><button type="button" class="link" data-nodig>Nodig nu iemand uit</button></div>
+    </section>
+
+  </div>
 </main>
 
-<script src="js/data.js?v=eee45e9b"></script>
-<script src="js/instelling.js?v=eee45e9b"></script>
-<script src="js/taal.js?v=eee45e9b"></script>
-<script src="js/main.js?v=eee45e9b"></script>
-<script src="js/systeem.js?v=eee45e9b"></script>
-<script src="js/plant.js?v=eee45e9b"></script>
-<script src="js/kalender.js?v=eee45e9b"></script>
-<script src="js/bewaar.js?v=eee45e9b"></script>
-<script src="js/welkom.js?v=eee45e9b"></script>
+<script src="js/data.js?v=a69ad0c1"></script>
+<script src="js/instelling.js?v=a69ad0c1"></script>
+<script src="js/taal.js?v=a69ad0c1"></script>
+<script src="js/main.js?v=a69ad0c1"></script>
+<script src="js/systeem.js?v=a69ad0c1"></script>
+<script src="js/qr.js?v=a69ad0c1"></script>
+<script src="js/bollen.js?v=a69ad0c1"></script>
+<script src="js/kaart.js?v=a69ad0c1"></script>
+<script src="js/intro.js?v=a69ad0c1"></script>
 </body>
 </html>

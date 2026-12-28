@@ -84,7 +84,7 @@
   }
   function paint() {
     var now = new Date(), s = status(now);
-    $$("[data-status]").forEach(function (pill) { pill.classList.toggle("closed", !s.open); $("[data-status-text]", pill).textContent = s.text; });
+    $$("[data-status]").forEach(function (pill) { pill.classList.toggle("closed", !s.open); $("[data-status-text]", pill).textContent = pill.dataset.status === "kort" ? s.text.replace(/ \(.*\)$/, "") : s.text; });
   }
   var wk = $("[data-week]");
   if (wk) {

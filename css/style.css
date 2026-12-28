@@ -359,7 +359,7 @@ footer { background: var(--ink); color: var(--cream); padding: 60px 0 50px; }
 @media (min-width: 2300px) { :root { --groot: 1.2; } }
 @media (min-width: 3000px) { :root { --groot: 1.42; } }
 @media (min-width: 2300px) {
-  body:not(.beheer):not(.welkom) > :is(main, footer, .nav, .demo, .hero, .werk-feiten, .menublad, .vens) { zoom: var(--groot); }
+  body:not(.beheer):not(.app) > :is(main, footer, .nav, .demo, .hero, .werk-feiten, .menublad, .vens) { zoom: var(--groot); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
