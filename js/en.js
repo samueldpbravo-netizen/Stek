@@ -8,7 +8,7 @@ window.STEK_EN = {
   "Kaart": "Menu", "De kaart": "The menu", "Uren": "Hours", "Langskomen": "Visit us", "Werken": "Jobs", "Reserveer": "Book", "Reserveren": "Book", "Reserveer een tafel": "Book a table", "Stempelkaart": "Stamp card",
   "Bel": "Call", "Mail": "Email", "E-mail": "Email", "Telefoon": "Phone", "Route": "Directions", "Instagram": "Instagram", "Menu": "Menu", "Sluiten": "Close", "Hoofdmenu": "Main menu", "Onderaan": "Footer", "Snel": "Quick links", "Stek, naar boven": "Stek, to the top",
   "Alles over Stek": "All about Stek", "Werken bij Stek": "Work at Stek", "Juridische info": "Legal info", "Privacy": "Privacy", "Cookies": "Cookies", "Beheer": "Admin", "Stek. Website: voorstel van Samuel.": "Stek. Website: proposal by Samuel.",
-  "Voorstel van Samuel,": "Proposal by Samuel,", "geen officiële site": "not the official site", "van Stek.": "of Stek.", "Melding sluiten": "Close message", "Volgende dag": "Next day", "Begin opnieuw": "Start over", "De site": "The site", "Pauze": "Pause",
+  "Voorstel van Samuel,": "Proposal by Samuel,", "geen officiële site": "not the official site", "van Stek.": "of Stek.", "Een tafel hier is nog niet echt.": "A table booked here is not real yet.", "Melding sluiten": "Close message", "Volgende dag": "Next day", "Begin opnieuw": "Start over", "De site": "The site", "Pauze": "Pause",
   "Stek, naar de startpagina": "Stek, to the home page", "Stek, naar de site": "Stek, to the site", "Terug naar de website": "Back to the website", "Het logo van Stek": "The Stek logo", "Nederkouter": "Nederkouter", "Gent": "Ghent", "Nederkouter 129, 9000 Gent": "Nederkouter 129, 9000 Ghent", "9000 Gent": "9000 Ghent",
 
   /* startpagina */
